@@ -7,7 +7,7 @@ import html, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Discord-Einladung: leer lassen, solange nicht freigegeben
-DISCORD = ""
+DISCORD = "https://discord.gg/UuJ4Jqtdx2"
 
 AELT = "https://seeker315.github.io/aeltharyn"
 DRIVE_GT = "https://drive.google.com/file/d/1OaZ_FRNrJwYB1bRKFwbzDlx5xZFZvl07/view"
