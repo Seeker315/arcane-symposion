@@ -18,7 +18,7 @@ html{background:var(--bg);scrollbar-color:rgba(var(--gold),.35) var(--bg);scroll
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(var(--gold),.28);border:3px solid var(--bg)}
 ::selection{background:rgba(var(--violet),.38);color:#fff}
 body{margin:0;color:var(--ink);font:500 20px/1.6 var(--text);caret-color:rgb(var(--gold));overflow-x:clip;
- background:radial-gradient(ellipse 58% 62% at 50% -8%,rgba(118,108,224,.24) 0%,rgba(40,36,92,.10) 48%,transparent 76%) no-repeat,var(--bg);
+ background:var(--bg);
  font-variant-numeric:oldstyle-nums;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-color:rgba(var(--gold),.45);text-underline-offset:.22em;text-decoration-thickness:1px}
 a:hover{text-decoration-color:rgb(var(--gold))}
@@ -60,11 +60,9 @@ p{margin:0 0 14px}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 
 /* Startseite */
-.hero{text-align:center;padding:64px 0 10px}
-.sigil{width:140px;height:140px;margin:18px auto 50px;border:1px solid rgba(var(--gold),.45);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 20px 60px -12px rgba(var(--violet),.35),0 0 34px rgba(var(--gold),.07) inset;animation:wake 2.4s cubic-bezier(.16,1,.3,1) both}
+.hero{text-align:center;padding:40px 0 10px}
+.sigil{position:relative;width:140px;height:140px;border:1px solid rgba(var(--gold),.45);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 20px 60px -12px rgba(var(--violet),.35),0 0 34px rgba(var(--gold),.07) inset}
 .sigil svg{transform:rotate(-45deg);width:104px;height:100px;filter:drop-shadow(0 3px 10px rgba(255,224,150,.4))}
-@keyframes wake{from{filter:blur(8px) brightness(.3);clip-path:inset(50% 0 50% 0)}to{filter:none;clip-path:inset(0)}}
-@media(prefers-reduced-motion:reduce){.sigil{animation:none}}
 .hero h1{margin:0 0 20px}
 .hero .voice{font-size:23px;max-width:40ch;margin:0 auto 30px}
 
@@ -136,3 +134,42 @@ footer .line{font:500 11px/1.8 var(--display);letter-spacing:.24em;text-transfor
 nav a.navjoin{color:rgb(var(--gold));border:1px solid rgba(var(--gold),.45);padding:8px 14px}
 nav a.navjoin:hover{border-color:rgb(var(--gold))}
 .quiet-sec h2{font-size:22px;color:var(--soft)}
+
+/* Zauber: Lichtkegel, Staub, Siegel, Einblenden. Alles aus, wenn Bewegung reduziert ist. */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(ellipse 58% 62% at 50% -8%,rgba(118,108,224,.24) 0%,rgba(40,36,92,.10) 48%,transparent 76%) no-repeat}
+.motes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.top,main,footer{position:relative;z-index:1}
+.seal-wrap{position:relative;width:260px;height:260px;margin:0 auto 26px;display:grid;place-items:center}
+.seal-wrap .ring{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+@media(max-width:480px){.seal-wrap{width:220px;height:220px}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(var(--gold),.16) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.btn:hover::after{transform:translateX(120%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+
+@media (prefers-reduced-motion:no-preference){
+ body::before{animation:cone 11s ease-in-out infinite alternate}
+ @keyframes cone{from{opacity:.78;transform:scaleX(.97)}to{opacity:1;transform:scaleX(1.03)}}
+ .seal-wrap .ring{animation:turn 240s linear infinite,ringin 2.6s cubic-bezier(.16,1,.3,1) both}
+ @keyframes turn{to{transform:rotate(360deg)}}
+ @keyframes ringin{from{opacity:0;filter:blur(6px)}to{opacity:.9;filter:none}}
+ .sigil{animation:sealin 2.2s .35s cubic-bezier(.16,1,.3,1) both,breathe 7s 2.6s ease-in-out infinite}
+ @keyframes sealin{from{clip-path:inset(50% 0 50% 0);filter:brightness(.2) blur(6px)}to{clip-path:inset(0);filter:none}}
+ @keyframes breathe{0%,100%{box-shadow:0 20px 60px -12px rgba(var(--violet),.35),0 0 34px rgba(var(--gold),.07) inset}50%{box-shadow:0 22px 80px -8px rgba(var(--violet),.55),0 0 46px rgba(var(--gold),.16) inset}}
+ .sigil svg{animation:kindle 7s 2.6s ease-in-out infinite}
+ @keyframes kindle{0%,100%{filter:drop-shadow(0 3px 10px rgba(255,224,150,.4))}50%{filter:drop-shadow(0 3px 18px rgba(255,224,150,.75))}}
+ /* Titel: Buchstaben glimmen nacheinander auf */
+ .glyphs span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.12em);animation:letter 1.6s cubic-bezier(.16,1,.3,1) forwards}
+ .glyphs .sp{width:.28em}
+ @keyframes letter{to{opacity:1;filter:none;transform:none}}
+ /* Abschnitte tauchen beim Scrollen aus dem Dunkel auf */
+ .js [data-reveal]{opacity:0;filter:blur(5px);transform:translateY(18px);transition:opacity 1.4s cubic-bezier(.16,1,.3,1),filter 1.4s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1)}
+ .js [data-reveal].on{opacity:1;filter:none;transform:none}
+ .js .orn::before,.js .orn::after{transform:scaleX(0);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+ .js .orn::before{transform-origin:right}.js .orn::after{transform-origin:left}
+ .js .orn i{opacity:0;transition:opacity 1s .2s}
+ .js .orn.on::before,.js .orn.on::after{transform:none}.js .orn.on i{opacity:1}
+ .hero .voice,.hero .btn,.hero>p{animation:rise 1.8s 1.3s cubic-bezier(.16,1,.3,1) both}
+ .hero .btn{animation-delay:1.7s}
+ @keyframes rise{from{opacity:0;filter:blur(4px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+}
