@@ -7,7 +7,7 @@ import html, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Discord-Einladung: leer lassen, solange nicht freigegeben
-DISCORD = ""
+DISCORD = "https://discord.gg/AWpTPvu4r5"
 
 AELT = "https://seeker315.github.io/aeltharyn"
 DRIVE_GT = "https://drive.google.com/file/d/1OaZ_FRNrJwYB1bRKFwbzDlx5xZFZvl07/view"
@@ -30,7 +30,7 @@ GATHERINGS = [
 NAV = [("", "The Symposion"), ("works/", "Works"), ("gatherings/", "Gatherings"),
        ("proceedings/", "Proceedings"), ("about/", "About")]
 
-SEAL = '<svg aria-hidden="true" viewBox="0 0 100 100"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="16.5" r="10.2" fill="#000"/></mask></defs><g fill="#ffe096"><circle cx="50" cy="22" r="12" mask="url(#m)"/><path d="M21,47.5 H79 C77.5,59 65.5,67 50,67 C34.5,67 22.5,59 21,47.5 Z"/><path d="M46.6,66 H53.4 L52.4,77 H47.6 Z"/><path d="M36,84 C38,78.5 44,76.5 50,76.5 C56,76.5 62,78.5 64,84 Z"/></g><g fill="none" stroke="#ffe096" stroke-width="2.8" stroke-linecap="round"><path d="M24.5,53 C15,55.5 9,51 10.5,45.5 C11.8,41 17.5,41 18.2,45.2"/><path d="M75.5,53 C85,55.5 91,51 89.5,45.5 C88.2,41 82.5,41 81.8,45.2"/></g></svg>'
+SEAL = '<svg aria-hidden="true" viewBox="6 4 88 84"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="13" r="12.4" fill="#000"/></mask></defs><g fill="#ffe096"><circle cx="50" cy="20" r="14.5" mask="url(#m)"/><path d="M21,47.5 H79 C77.5,59 65.5,67 50,67 C34.5,67 22.5,59 21,47.5 Z"/><path d="M46.6,66 H53.4 L52.4,77 H47.6 Z"/><path d="M36,84 C38,78.5 44,76.5 50,76.5 C56,76.5 62,78.5 64,84 Z"/></g><g fill="none" stroke="#ffe096" stroke-width="2.8" stroke-linecap="round"><path d="M24.5,53 C15,55.5 9,51 10.5,45.5 C11.8,41 17.5,41 18.2,45.2"/><path d="M75.5,53 C85,55.5 91,51 89.5,45.5 C88.2,41 82.5,41 81.8,45.2"/></g></svg>'
 
 ORN = '<div class="orn" aria-hidden="true"><i></i></div>'
 e = html.escape
@@ -42,6 +42,7 @@ def page(slug, title, desc, body, script=""):
     nav = "".join(
         f'<li><a href="{up}{href}"{" aria-current=page" if href == slug else ""}>{label}</a></li>'
         for href, label in NAV)
+    join = (f'<li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join</a></li>' if DISCORD else "")
     full = "The Arcane Symposion" if not slug else f"{title} · The Arcane Symposion"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -60,7 +61,7 @@ def page(slug, title, desc, body, script=""):
 <body>
 <header class="top">
 <a class="mark" href="{up}">{SEAL}The Arcane Symposion</a>
-<nav aria-label="Main"><ul>{nav}</ul></nav>
+<nav aria-label="Main"><ul>{nav}{join}</ul></nav>
 </header>
 <main>
 {body}
@@ -103,12 +104,12 @@ const L=document.querySelector('[data-upcoming]');if(L&&!L.querySelector('.entry
 
 
 def home():
-    invite = (f'<a class="btn" href="{e(DISCORD)}" rel="noopener">Join the Symposion on Discord</a>'
+    invite = (f'<a class="btn join" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a>'
               if DISCORD else
               '<p class="soft small">Invitations are given in Dalaran. Ask any member for a seat.</p>')
     body = f"""
 <section class="hero">
-<img class="sigil" src="assets/medallion.webp" width="240" height="240" alt="The seal of the Symposion: a kylix beneath a crescent moon, ringed with glyphs">
+<div class="sigil" role="img" aria-label="The seal of the Symposion: a kylix beneath a crescent moon">{SEAL}</div>
 <h1>The Arcane Symposion</h1>
 <p class="voice">The first symposion was a drinking party where people argued about great questions until the wine ran out. Ours is much the same, with more magic and slightly less wine.</p>
 {invite}
@@ -119,17 +120,12 @@ def home():
 <div class="ledger" data-upcoming data-hide-past>{gathering_entries()}</div>
 </section>
 <section class="split">
-<header><h2>Works</h2><p>Some members' research has grown beyond the table.</p><a class="btn quiet" href="works/">The library</a></header>
-<div class="instruments">
-<a class="inst" href="works/#treatises"><div><h3>A General Theory of the Arcane</h3><p>Concerning the Weave of Possible Forms. A treatise of the High Order.</p></div><span class="go">Read</span></a>
-<a class="inst" href="works/#treatises"><div><h3>On Sound and Silence</h3><p>The nature of sound and the arcane means of its governance.</p></div><span class="go">Read</span></a>
-<a class="inst" href="{AELT}/weave/projection/"><div><h3>The Projection</h3><p>How the Weave unfolds, shown as it was shown at the table.</p></div><span class="go">Open</span></a>
-<a class="inst" href="{AELT}/rheography/"><div><h3>The Leyline Rheography Project</h3><p>Where the ley lines run, estimated, read in the field and corrected.</p></div><span class="go">Open</span></a>
-</div>
-</section>
-<section class="split">
 <header><h2>Proceedings</h2><p>What was said, argued and left unresolved.</p></header>
 <div><p class="measure">After each gathering an account is written down. The accounts are collected here, so that an argument begun at one table can be taken up at the next.</p><a class="btn quiet" href="proceedings/">Read the proceedings</a></div>
+</section>
+<section class="split quiet-sec">
+<header><h2>Works</h2></header>
+<div><p class="measure soft">Treatises, maps and instruments written by members are kept in the <a href="works/">library</a>. Bring your own; there is room on the shelf.</p></div>
 </section>
 """
     return page("", "The Arcane Symposion",
