@@ -60,7 +60,9 @@ def page(slug, title, desc, body, script="", css=None):
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
 <meta name="theme-color" content="#030307">
-<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}favicon.svg?v={v("favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="{up}favicon-32.png?v={v("favicon-32.png")}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css?v={v("assets/site.css")}">
 <link rel="stylesheet" href="{up}assets/header.css?v={v("assets/header.css")}">{css_link}
