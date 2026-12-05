@@ -2,7 +2,7 @@
 .record{margin:8px auto 96px}
 .record .entry h3{margin:0 0 4px}
 .record .entry h3 a{color:inherit;text-decoration:none;transition:color .3s,text-shadow .3s}
-.record .entry h3 a:hover,.record .entry h3 a:focus-visible{color:#fff;text-shadow:0 0 18px rgba(var(--gold),.35)}
+.record .entry h3 a:hover,.record .entry h3 a:focus-visible{color:#fff;text-shadow:0 0 18px rgba(var(--violet),.5)}
 .record .entry .when{font-size:12px}
 .account .meta{margin:14px 0 0;font-style:italic;color:var(--dim)}
 .prose a:not(.btn){color:rgb(var(--gold))}
