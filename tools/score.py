@@ -1,4 +1,4 @@
-"""Bilder aus der echten Hausschrift (Partitur), für Zauberkreis, Wandinschrift und Wirken.
+"""Bilder aus der echten Hausschrift, für Glyphenring ums Siegel, Wandinschrift und Wirken.
 Quelle: tools/score-src/*.png, gesetzt vom Leywielder-Tablett (Seeker315/aeltharyn, partiturCanvas)
 aus den Formeln der bekannten Zauber. Keine plain hand, keine erfundenen Zeichen.
 Aufruf: python3 tools/score.py  (schreibt assets/score/ring.png, walls.png, funke.png)"""
@@ -98,9 +98,44 @@ def funke():
     gold(alpha("glyph_funke")).save(OUT / "funke.png", optimize=True)
 
 
+DOTS = {0: [], 1: [(61, 35)], 2: [(51, 34), (71, 34)], 3: [(43, 32), (61, 35), (79, 32)],
+        4: [(36, 30), (53, 35), (70, 35), (87, 30)]}   # wie im Tablett (leyCondition)
+
+
+def bowl(n):
+    """Schale der Hausschrift mit n Punkten: wie gesammelt (0 locker bis 4 ganz)."""
+    a = alpha("glyph_bowl").copy()
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    for x, y in DOTS[n]:
+        a = np.maximum(a, np.clip(6.5 - np.hypot(xx - (x - 4), yy - (y - 4)), 0, 1))
+    return a
+
+
+def glyph_ring(size=1216, view=304, r0=124.0, h_units=13.0):
+    """Schlichter Glyphenring wie ein Siegel: zwölf einzelne Zeichen in gleichem Abstand.
+    Gelesen im Uhrzeigersinn ist es der Lauf eines Wirkens: sammeln, Funke, lösen, lauschen."""
+    B = lambda n: (bowl(n), h_units)
+    seq = [B(0), B(1), B(2), B(3), B(4), (alpha("glyph_funke"), h_units * 1.55),
+           B(4), B(3), B(2), B(1), B(0), (alpha("glyph_psi"), h_units * 1.7)]
+    px = size / view
+    canvas = Image.new("L", (size, size), 0)
+    for i, (a, hu) in enumerate(seq):
+        im = Image.fromarray((a * 255).astype(np.uint8))
+        sc = hu * px / im.height
+        im = im.resize((max(1, round(im.width * sc)), max(1, round(im.height * sc))), Image.LANCZOS)
+        ang = i * 360 / len(seq)
+        rot = im.rotate(-ang, resample=Image.BICUBIC, expand=True)
+        cx = size / 2 + r0 * px * math.sin(math.radians(ang))
+        cy = size / 2 - r0 * px * math.cos(math.radians(ang))
+        layer = Image.new("L", (size, size), 0)
+        layer.paste(rot, (round(cx - rot.width / 2), round(cy - rot.height / 2)))
+        canvas = Image.fromarray(np.maximum(np.asarray(canvas), np.asarray(layer)))
+    gold(np.asarray(canvas).astype(np.float32) / 255).save(OUT / "ring.png", optimize=True)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    print("ring band inward/outward:", ring())
+    glyph_ring()
     walls()
     funke()
     for f in sorted(OUT.iterdir()):
