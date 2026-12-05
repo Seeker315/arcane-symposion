@@ -40,7 +40,7 @@ def about():
 <p>To speak, step forward into the circle. Listening is just as welcome, and most of us began that way.</p>
 <p>Nobody will test what you know, and coming once commits you to nothing.</p>
 <p>When a symposion ends, the next question is put to a vote.</p>
-<p class="ooc">WoW Forever EU, Alliance, everything in English. Neutral characters are welcome; the Horde cannot reach Stormwind or Dalaran, so we cannot host it. Out-of-character remarks in chat go in double brackets. The vote on the next question runs on Discord.</p>
+<p class="ooc">The vote runs on our <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p>
 </div>
 </section>
 {pano("symposion-i-portal", "Guests in robes and armour stand in loose groups beside the violet-ringed portal of the Wizard's Sanctum, one with a staff raised.", "Arcane Symposion I, 27 November 2026.", up="../", pos="30% 50%")}

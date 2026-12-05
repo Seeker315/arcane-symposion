@@ -20,8 +20,8 @@
 <link rel="icon" href="../favicon-32.png?v=d53c6326" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=e3cab5fe">
-<link rel="stylesheet" href="../assets/header.css?v=2520a022">
+<link rel="stylesheet" href="../assets/site.css?v=73cedd15">
+<link rel="stylesheet" href="../assets/header.css?v=a3770a3e">
 <link rel="stylesheet" href="../assets/pages/about.css?v=701ec05e">
 </head>
 <body data-page="about">
@@ -50,7 +50,7 @@
 <p>To speak, step forward into the circle. Listening is just as welcome, and most of us began that way.</p>
 <p>Nobody will test what you know, and coming once commits you to nothing.</p>
 <p>When a symposion ends, the next question is put to a vote.</p>
-<p class="ooc">WoW Forever EU, Alliance, everything in English. Neutral characters are welcome; the Horde cannot reach Stormwind or Dalaran, so we cannot host it. Out-of-character remarks in chat go in double brackets. The vote on the next question runs on Discord.</p>
+<p class="ooc">The vote runs on our <a href="https://discord.gg/AWpTPvu4r5" rel="noopener">Discord</a>.</p>
 </div>
 </section>
 <figure class="pano"><div class="frame"><img src="../assets/img/symposion-i-portal-1400.webp" srcset="../assets/img/symposion-i-portal-800.webp 800w, ../assets/img/symposion-i-portal-1400.webp 1400w, ../assets/img/symposion-i-portal-2200.webp 2200w" sizes="(min-width:1200px) 1160px, 100vw" width="5120" height="1440" loading="lazy" decoding="async" alt="Guests in robes and armour stand in loose groups beside the violet-ringed portal of the Wizard&#x27;s Sanctum, one with a staff raised." style="object-position:30% 50%"></div><figcaption>Arcane Symposion I, 27 November 2026.</figcaption></figure>
@@ -86,7 +86,8 @@
 <script>(()=>{const d=document.querySelector('nav .more details');if(!d)return;
 document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=false});
 d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
-d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.open=false});})();</script>
+d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.open=false});})();
+(()=>{const t=document.querySelector('.top');if(!t)return;const f=()=>t.classList.toggle('stuck',scrollY>8);f();addEventListener('scroll',f,{passive:true})})();</script>
 <script src="../assets/arcane.js?v=043569ea" defer></script>
 <script src="../assets/sound.js?v=fba8a8dd" defer></script>
 </body>
