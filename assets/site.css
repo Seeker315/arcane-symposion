@@ -148,14 +148,16 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
  background:radial-gradient(ellipse 58% 62% at 50% -8%,rgba(118,108,224,.24) 0%,rgba(40,36,92,.10) 48%,transparent 76%) no-repeat}
 .motes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .top,main,footer{position:relative;z-index:1}
-.seal-wrap{position:relative;width:320px;height:320px;margin:0 auto 22px;display:grid;place-items:center;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.seal-wrap{position:relative;width:320px;height:320px;margin:0 auto 22px;display:grid;place-items:center}
 .seal-wrap .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring .ink{fill:none;stroke:#c9d6ff;stroke-opacity:.42;stroke-width:.8}
 .ring .ink.faint{stroke-opacity:.26}
 .seal-wrap .score{position:absolute;inset:0;opacity:.62}
+.ring .nd{fill:var(--bg);stroke:var(--ink-ring);stroke-width:.95;stroke-linejoin:round;stroke-opacity:.9}
+.outer,.inner{transform-box:view-box;transform-origin:0 0}
 .ring .dots{fill:none;stroke:var(--ink-ring);stroke-opacity:.35;stroke-width:1;stroke-linecap:round;stroke-dasharray:0 4.2}
 .seal-wrap .score i{position:absolute;inset:0;background:var(--ink-ring);-webkit-mask:url(score/ring.png) center/100% 100% no-repeat;mask:url(score/ring.png) center/100% 100% no-repeat}
-.sigil{background:radial-gradient(circle at 50% 50%,#0d0c22,var(--bg) 72%);transform:translateZ(46px) rotate(45deg)}
+.sigil{background:radial-gradient(circle at 50% 50%,#0d0c22,var(--bg) 72%);transform:rotate(45deg)}
 @media(max-width:480px){.seal-wrap{width:260px;height:260px}.sigil{width:116px;height:116px}.sigil svg{width:86px;height:84px}}
 
 /* Die Wandinschrift: nur dort sichtbar, wo das Licht der Hand hinfällt */
@@ -185,11 +187,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 @media (prefers-reduced-motion:no-preference){
  body::before{animation:cone 11s ease-in-out infinite alternate}
  @keyframes cone{from{opacity:.78;transform:scaleX(.97)}to{opacity:1;transform:scaleX(1.03)}}
- .seal-wrap .score{animation:turn 300s linear infinite,write 3.2s .4s cubic-bezier(.45,0,.2,1) both}
+ .outer,.seal-wrap .score{animation:turn 240s linear infinite}
+ .inner{animation:turn 170s linear infinite reverse}
+ .ring .nd{opacity:0;animation:glyph 1s 1.5s cubic-bezier(.16,1,.3,1) forwards}
+ .seal-wrap .score{animation:turn 240s linear infinite,write 3.2s .4s cubic-bezier(.45,0,.2,1) both}
  @keyframes turn{to{transform:rotate(360deg)}}
  /* Der Kreis zeichnet sich selbst, dann werden die Formeln ringsum geschrieben */
  .ring .ink{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s var(--d,0s) cubic-bezier(.16,1,.3,1) forwards}
  @keyframes draw{to{stroke-dashoffset:0}}
+ @keyframes glyph{to{opacity:1}}
  /* die Formeln werden rings um den Kreis geschrieben, im Uhrzeigersinn */
  @keyframes write{from{--w:0deg}to{--w:360deg}}
  .seal-wrap .score{-webkit-mask-image:conic-gradient(#000 var(--w),transparent 0);mask-image:conic-gradient(#000 var(--w),transparent 0)}
@@ -203,8 +209,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
  .sigil svg{animation:kindle 7s 2.6s ease-in-out infinite}
  @keyframes kindle{0%,100%{filter:drop-shadow(0 3px 10px rgba(var(--blue),.45))}50%{filter:drop-shadow(0 3px 18px rgba(var(--blue),.8))}}
  /* Titel: Buchstaben glimmen nacheinander auf */
- .glyphs span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.12em);animation:letter 1.6s cubic-bezier(.16,1,.3,1) forwards}
- .glyphs .sp{width:.28em}
+ .glyphs .wd{display:inline-block;white-space:nowrap;opacity:1;filter:none;transform:none;animation:none}
+ .glyphs .wd span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.12em);animation:letter 1.6s cubic-bezier(.16,1,.3,1) forwards}
  @keyframes letter{to{opacity:1;filter:none;transform:none}}
  /* Abschnitte tauchen beim Scrollen aus dem Dunkel auf */
  .js [data-reveal]{opacity:0;filter:blur(5px);transform:translateY(18px);transition:opacity 1.4s cubic-bezier(.16,1,.3,1),filter 1.4s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1)}
