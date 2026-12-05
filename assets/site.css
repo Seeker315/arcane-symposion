@@ -32,6 +32,7 @@ img{display:block;max-width:100%}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto;padding:22px max(4vw,16px)}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 14px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--ivory)}
 .mark svg{width:30px;height:30px;flex:none}
+.bowl{fill:var(--bowl,#b49cff)}.bowl-h{stroke:var(--bowl,#b49cff)}
 nav ul{display:flex;gap:4px clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
 nav a{font:500 12px/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:8px 0;display:block;transition:color .3s,text-shadow .3s}
 nav a:hover{color:var(--lilac)}
