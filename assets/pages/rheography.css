@@ -3,11 +3,11 @@
 .rh-by{max-width:52ch;margin:0 auto;color:var(--dim);font-style:italic;font-size:18px}
 
 .rh-still{display:block;margin:0 0 22px;border:1px solid var(--rule);background:#000;box-shadow:0 24px 60px -24px rgba(var(--violet),.35);transition:border-color .4s}
-.rh-still:hover{border-color:rgba(var(--gold),.5)}
+.rh-still:hover{border-color:rgba(var(--violet),.6)}
 .rh-still img{display:block;width:100%;height:auto}
 .rh-acts{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
 .ooc a{color:var(--soft)}
-.ooc a:hover{color:rgb(var(--gold))}
+.ooc a:hover{color:var(--lilac)}
 
 /* Mitmachen: der Kern der Seite */
 .rh-add{padding:40px clamp(18px,4vw,48px) 44px;border:1px solid rgba(var(--gold),.32);background:rgba(8,8,26,.55);box-shadow:0 0 60px -20px rgba(var(--gold),.12) inset}
