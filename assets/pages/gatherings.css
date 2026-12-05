@@ -1,0 +1,10 @@
+/* gatherings: seitenspezifische Regeln */
+[hidden]{display:none!important}
+.hero .intro-ooc{max-width:60ch;margin:-14px auto 10px}
+.hero .intro-ooc a{color:var(--soft);text-underline-offset:4px}
+.coming .empty p{margin:0}
+.coming .empty .ooc{margin-top:6px;font-style:normal}
+.coming .empty a{color:inherit;text-underline-offset:4px;text-decoration-color:rgba(var(--gold),.45)}
+.entry .access{font-style:normal;color:var(--soft)}
+.entry .access::before{content:"\00b7";margin:0 .5em;color:var(--dim)}
+.entry .ooc{margin-top:8px}

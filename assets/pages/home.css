@@ -1,0 +1,16 @@
+/* home: seitenspezifische Regeln */
+[hidden]{display:none!important}
+.hero .hero-ooc{max-width:52ch;margin:-14px auto 28px}
+.more{margin:16px 0 0;font-size:17px}
+.more a{color:var(--soft);text-decoration-color:rgba(var(--gold),.4);text-underline-offset:4px}
+.more a:hover{color:var(--ivory)}
+.coming .empty p{margin:0}
+.coming .empty .ooc{margin-top:6px;font-style:normal}
+.coming .empty a,.entry h3 a{color:inherit;text-underline-offset:4px;text-decoration-color:rgba(var(--gold),.45)}
+.entry h3 a:hover{color:#fff}
+.entry .access{font-style:normal;color:var(--soft)}
+.entry .access::before{content:"\00b7";margin:0 .5em;color:var(--dim)}
+.asides{max-width:68ch;margin:84px auto 0;text-align:center;color:var(--soft);font-size:17px}
+.asides p{margin:0 0 10px}
+.asides .lead{font:600 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--gold));margin-right:.3em}
+.asides a{color:var(--ink);text-underline-offset:4px;text-decoration-color:rgba(var(--gold),.45)}
