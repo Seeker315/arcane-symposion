@@ -54,7 +54,7 @@ def _day(d):
 
 def _entry(g, up, past, hide=False):
     d = _start(g)
-    small = e(g["kind"]) if past else f"{d:%H:%M} server time (CET)"
+    small = e(g["kind"]) if past else f"{d:%H:%M}\u00a0server time\u00a0(CET)"
     acc = (f' <a href="{up}{g["account"]}">Read the account</a>' if g.get("account") else "")
     return (f'<article class="entry{" past" if past else ""}" data-start="{g["start"]}" data-kind="{e(g["kind"])}"{" hidden" if hide else ""}>'
             f'<div class="when"><time datetime="{g["start"]}">{_day(d)}</time><small>{small}</small></div>'

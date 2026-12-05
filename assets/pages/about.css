@@ -9,7 +9,7 @@
 .channels li{display:grid;grid-template-columns:minmax(0,17.5rem) minmax(0,1fr);gap:4px 28px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .channels .ch{font:600 13px/1.5 var(--display);letter-spacing:.08em;color:rgb(var(--gold));overflow-wrap:anywhere}
 .channels .what{color:var(--soft)}
-.join{margin:28px 0 0}
+.join{margin:28px 0}
 @media(max-width:600px){.channels li{grid-template-columns:1fr}}
 
 .privacy h2{font-size:clamp(18px,2vw,22px)}
