@@ -166,7 +166,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
  -webkit-mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,62%) var(--my,30%),#000 0,rgba(0,0,0,.55) 30%,transparent 100%),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06));
  mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,62%) var(--my,30%),#000 0,rgba(0,0,0,.55) 30%,transparent 100%),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))}
 
-.walls::before{content:"";position:absolute;inset:-20%;transform:translate(var(--wx,0px),var(--wy,0px)) rotate(var(--wr,0deg));transform-origin:50% 35%;background:var(--ink-walls);-webkit-mask:url(score/walls.png) 0 calc(var(--sy,0px) * -.12)/1600px 1150px repeat;mask:url(score/walls.png) 0 calc(var(--sy,0px) * -.12)/1600px 1150px repeat}
+.walls::before,.walls::after{content:"";position:absolute;inset:0;background:var(--ink-walls)}
+.walls::before{-webkit-mask:url(score/walls-line.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat;mask:url(score/walls-line.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat}
+.walls::after{-webkit-mask:url(score/walls-glyphs.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat;mask:url(score/walls-glyphs.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat}
 
 /* Überschriften bekommen eine eingeritzte Linie, Einträge eine Silberader beim Überfahren */
 .split>header h2::after{content:"";display:block;width:64px;height:1px;margin-top:16px;background:linear-gradient(90deg,rgba(var(--gold),.85),rgba(var(--gold),0))}
@@ -182,12 +184,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 @media (prefers-reduced-motion:reduce){.walls{-webkit-mask-image:radial-gradient(circle 420px at 62% 22%,rgba(0,0,0,.5),transparent),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06));mask-image:radial-gradient(circle 420px at 62% 22%,rgba(0,0,0,.5),transparent),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))}}
 
 /* Jede Seite zeigt die Wandformeln in eigener Anordnung: die Projektion konfiguriert sich je Menüpunkt neu */
-body[data-page=gatherings]{--wx:-340px;--wy:120px;--wr:-7deg}
-body[data-page=proceedings]{--wx:260px;--wy:-180px;--wr:5deg}
-body[data-page=rheography]{--wx:-120px;--wy:-300px;--wr:11deg}
-body[data-page=library]{--wx:420px;--wy:220px;--wr:-4deg}
-body[data-page=about]{--wx:-520px;--wy:-60px;--wr:8deg}
-body[data-page=contact]{--wx:180px;--wy:340px;--wr:-10deg}
+body[data-page=gatherings]{--wx:-340px;--wy:120px}
+body[data-page=proceedings]{--wx:260px;--wy:-180px}
+body[data-page=rheography]{--wx:-120px;--wy:-300px}
+body[data-page=library]{--wx:420px;--wy:220px}
+body[data-page=about]{--wx:-520px;--wy:-60px}
+body[data-page=contact]{--wx:180px;--wy:340px}
+@property --wl{syntax:'<length>';inherits:false;initial-value:1720px}
 @property --lr{syntax:'<length>';inherits:true;initial-value:300px}
 @property --w{syntax:'<angle>';inherits:false;initial-value:360deg}
 @media (prefers-reduced-motion:no-preference){
@@ -205,16 +208,18 @@ body[data-page=contact]{--wx:180px;--wy:340px;--wr:-10deg}
  /* Seitenwechsel als Projektion: die alte Anordnung dreht sich weg und verlischt, die neue dreht sich ein,
     kurz ganz sichtbar, dann zieht sich das Licht wieder auf die Hand zurück. Der Inhalt löst sich auf und verdichtet sich neu. */
  @view-transition{navigation:auto}
- .walls{view-transition-name:walls;animation:unveil 2.4s cubic-bezier(.4,0,.2,1) both}
+ .walls{view-transition-name:walls;animation:unveil 3.4s cubic-bezier(.4,0,.2,1) both}
  main{view-transition-name:page}
  .top{view-transition-name:top}
- @keyframes unveil{from{--lr:140vmax;opacity:.42}45%{--lr:140vmax;opacity:.34}}
- .walls::before{animation:settle 2.4s cubic-bezier(.16,.8,.2,1) both}
- @keyframes settle{from{transform:translate(calc(var(--wx,0px) * .6),calc(var(--wy,0px) * .6)) rotate(calc(var(--wr,0deg) - 16deg)) scale(1.1);filter:blur(1.5px)}}
+ @keyframes unveil{from{--lr:140vmax;opacity:.4}60%{--lr:140vmax;opacity:.34}}
+ /* Die Formeln schreiben sich an Ort und Stelle: erst ziehen sich die Linien, dann folgen die Zeichen, von links nach rechts */
+ .walls::before{-webkit-mask:url(score/walls-line.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 140px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;-webkit-mask-composite:source-in;mask:url(score/walls-line.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 140px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;mask-composite:intersect;animation:write-in 1.3s .2s cubic-bezier(.45,0,.3,1) both}
+ .walls::after{-webkit-mask:url(score/walls-glyphs.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 140px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;-webkit-mask-composite:source-in;mask:url(score/walls-glyphs.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 140px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;mask-composite:intersect;animation:write-in 1.9s .8s cubic-bezier(.4,0,.35,1) both}
+ @keyframes write-in{from{--wl:0px}to{--wl:1720px}}
  ::view-transition-group(walls),::view-transition-group(page){animation:none}
- ::view-transition-old(walls){animation:wall-out .9s cubic-bezier(.4,0,.2,1) both}
+ ::view-transition-old(walls){animation:wall-out .6s cubic-bezier(.4,0,.2,1) both}
  ::view-transition-new(walls){animation:none}
- @keyframes wall-out{to{opacity:0;transform:rotate(12deg) scale(.92);filter:blur(3px)}}
+ @keyframes wall-out{to{opacity:0}}
  ::view-transition-old(page){animation:page-out .42s cubic-bezier(.4,0,1,1) both}
  ::view-transition-new(page){animation:page-in 1s .22s cubic-bezier(.16,1,.3,1) both}
  @keyframes page-out{to{opacity:0;filter:blur(6px);transform:scale(.985) translateY(-10px)}}
