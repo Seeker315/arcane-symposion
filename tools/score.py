@@ -1,7 +1,7 @@
 """Bilder aus der echten Hausschrift, für Glyphenring ums Siegel, Wandinschrift und Wirken.
 Quelle: tools/score-src/*.png, gesetzt vom Leywielder-Tablett (Seeker315/aeltharyn, partiturCanvas)
 aus den Formeln der bekannten Zauber. Keine plain hand, keine erfundenen Zeichen.
-Aufruf: python3 tools/score.py  (schreibt assets/score/ring.png, walls-line.png, walls-glyphs.png, funke.png)"""
+Aufruf: python3 tools/score.py  (schreibt assets/score/ring.png, walls-line.png, walls-glyphs.png, funke.png, glyphs.png)"""
 import math, pathlib
 import numpy as np
 from PIL import Image
@@ -175,10 +175,31 @@ def glyph_ring(size=1216, view=304, r0=124.0, h_units=17.0):
     gold(canvas).save(OUT / "ring.png", optimize=True)
 
 
+SPRITES = ["A07", "A08", "A12", "A13", "B03", "B04", "B05", "B06", "B07", "HANG", "RISE", "TAIL",
+           "bowl", "fermate", "funke", "psi"]
+
+
+def sprites(cell=96, pad=8):
+    """Zeichenbogen 4x4 für die Glyphen am Mauszeiger (arcane.js): je Zelle eine echte Glyphe des Tabletts."""
+    T = np.zeros((cell * 4, cell * 4), np.float32)
+    for i, n in enumerate(SPRITES):
+        a = alpha(f"glyph_{n}")
+        ys, xs = np.nonzero(a > .05)
+        a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        sc = (cell - 2 * pad) / max(a.shape)
+        im = Image.fromarray((a * 255).astype(np.uint8)).resize((max(1, int(a.shape[1] * sc)), max(1, int(a.shape[0] * sc))), Image.LANCZOS)
+        A = np.asarray(im).astype(np.float32) / 255
+        x0 = (i % 4) * cell + (cell - A.shape[1]) // 2
+        y0 = (i // 4) * cell + (cell - A.shape[0]) // 2
+        T[y0:y0 + A.shape[0], x0:x0 + A.shape[1]] = A
+    gold(T).save(OUT / "glyphs.png", optimize=True)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     glyph_ring(r0=126.0, h_units=14.0)
     walls()
     funke()
+    sprites()
     for f in sorted(OUT.iterdir()):
         print(f.name, f.stat().st_size)
