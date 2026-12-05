@@ -54,14 +54,30 @@ const SHAPES=[
 function rune(){return{x:W*(.15+Math.random()*.7),y:H*(.08+Math.random()*.6),k:Math.floor(Math.random()*SHAPES.length),life:0,dur:5+Math.random()*4,rot:(Math.random()-.5)*.6,sc:1+Math.random()*1.2}}
 let nextRune=2,lastVar='';
 
-// Fäden des Weave: wenige, sehr leise Strömungen quer durch den Saal
-const THREADS=7;
-function thread(i,T,sy){const gap=H/THREADS,yb=((i+.5)*gap-sy*.06)%H,base=yb<0?yb+H:yb,pts=[];
- for(let x=-30;x<=W+30;x+=22){let y=base+26*Math.sin(x*.0036+T*.21+i*1.7)+11*Math.sin(x*.0105-T*.33+i*2.3);
-  const dx=x-hand.x,dy=y-hand.y,d=Math.hypot(dx,dy),RR=240;
-  if(d<RR){const k=(1-d/RR)**2;y+=(hand.y-y)*.42*k*(.4+.6*hand.glow)}
-  pts.push(x,y)}
- const p=new Path2D();p.moveTo(pts[0],pts[1]);for(let j=2;j<pts.length;j+=2)p.lineTo(pts[j],pts[j+1]);return p}
+// Das Weave über die ganze Seite: Schussfäden quer, Kettfäden schräg in beide Richtungen.
+// Fäden laufen ins Siegel zusammen und schnüren sich an jeder Überschrift zu einem Knoten.
+const WEFT=7,WARP=5;
+const knotEls=[...document.querySelectorAll('.seal-wrap, .split>header h2, .orn i')];
+if(!document.querySelector('.seal-wrap')){const h1=document.querySelector('main h1');if(h1)knotEls.unshift(h1)}
+let knots=[];
+function readKnots(){knots=[];for(const el of knotEls){const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>H+200)continue;
+ if(el.classList.contains('seal-wrap'))knots.push({x:r.left+r.width/2,y:r.top+r.height/2,R:Math.max(300,r.width*1.1),k:.8,seal:1});
+ else if(el.tagName==='I')knots.push({x:r.left+r.width/2,y:r.top+r.height/2,R:200,k:.6});
+ else if(el.tagName==='H1')knots.push({x:r.left+r.width/2,y:r.top+r.height/2,R:Math.max(220,r.width*.7),k:.4});
+ else knots.push({x:r.left+Math.min(r.width,260)*.12,y:r.bottom+16,R:210,k:.62})}}
+function pull(x,y){for(const n of knots){const dx=x-n.x,dy=y-n.y,d=Math.hypot(dx,dy);if(d<n.R){const k=(1-d/n.R)**2*n.k;x+=(n.x-x)*k;y+=(n.y-y)*k}}
+ const dx=x-hand.x,dy=y-hand.y,d=Math.hypot(dx,dy),RR=240;
+ if(d<RR){const k=(1-d/RR)**2*.42*(.4+.6*hand.glow);x+=(hand.x-x)*k;y+=(hand.y-y)*k}return[x,y]}
+function line(ox,oy,ang,i,T){const ux=Math.cos(ang),uy=Math.sin(ang),L=Math.hypot(W,H)*.75,p=new Path2D();let first=true;
+ for(let t=-L;t<=L;t+=22){const w=24*Math.sin(t*.0036+T*.21+i*1.7)+10*Math.sin(t*.0105-T*.33+i*2.3);
+  let x=ox+ux*t-uy*w,y=oy+uy*t+ux*w;if(x<-60||x>W+60||y<-60||y>H+60){first=true;continue}
+  [x,y]=pull(x,y);if(first){p.moveTo(x,y);first=false}else p.lineTo(x,y)}return p}
+function weave(T,sy){const out=[],gap=H/WEFT;
+ for(let i=0;i<WEFT;i++){let y=((i+.5)*gap-sy*.06)%H;if(y<0)y+=H;out.push({p:line(W/2,y,0,i,T),w:1})}
+ const span=(W+H)/WARP,drift=(sy*.04+T*3)%span;
+ for(let i=0;i<WARP;i++){const x=i*span+drift-H*.5;
+  out.push({p:line(x,H/2,1.05,i+11,T),w:.7});out.push({p:line(x+span*.5,H/2,Math.PI-1.05,i+23,T),w:.7})}
+ return out}
 
 function f(now){if(!run)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const T=now/1000;
  // ohne Zeiger wandert die Hand
@@ -75,11 +91,14 @@ function f(now){if(!run)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const
    if(r.bottom>0){seal.style.setProperty('--ry',(sx*16).toFixed(2)+'deg');seal.style.setProperty('--rx',(-syy*16).toFixed(2)+'deg')}}}
  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
  // Fäden: erst leise violett, dann im Licht der Hand golden
- const sy=scrollY,paths=[];for(let i=0;i<THREADS;i++)paths.push(thread(i,T,sy));
- cx.lineWidth=1;cx.strokeStyle=`rgba(${BLUE},.075)`;for(const p of paths)cx.stroke(p);
+ readKnots();const th=weave(T,scrollY);
+ for(const o of th){cx.lineWidth=o.w;cx.strokeStyle=`rgba(${BLUE},${o.w===1?.09:.06})`;cx.stroke(o.p)}
+ // Knoten glimmen golden, wo die Fäden zusammenlaufen
+ for(const n of knots){const r=n.seal?n.R*.7:n.R*.8,g=cx.createRadialGradient(n.x,n.y,0,n.x,n.y,r),pulse=.75+.25*Math.sin(T*.8+n.x*.01);
+  g.addColorStop(0,`rgba(${GOLD},${(n.seal?.3:.5)*pulse})`);g.addColorStop(1,`rgba(${GOLD},0)`);cx.strokeStyle=g;cx.lineWidth=.9;for(const o of th)cx.stroke(o.p)}
  const lg=cx.createRadialGradient(hand.x,hand.y,0,hand.x,hand.y,300);
  lg.addColorStop(0,`rgba(${GOLD},${.4*hand.glow})`);lg.addColorStop(.45,`rgba(${GOLD},${.16*hand.glow})`);lg.addColorStop(1,`rgba(${GOLD},0)`);
- cx.strokeStyle=lg;cx.lineWidth=1.2;for(const p of paths)cx.stroke(p);
+ cx.strokeStyle=lg;cx.lineWidth=1.2;for(const o of th)cx.stroke(o.p);
  // Staub: im Umkreis der Hand kreist er und wird heller
  for(const p of P){p.y-=p.v*dt;p.a+=dt*p.s;p.x+=Math.sin(p.a)*.25;
   const dx=p.x-hand.x,dy=p.y-hand.y,d=Math.hypot(dx,dy)||1;let near=0;
