@@ -19,8 +19,6 @@
 .cover.typeset small{font:500 8.5px/1.2 var(--display);letter-spacing:.16em;text-transform:uppercase;color:#4a4f78;margin-top:6px}
 
 /* Instrumente: zwei Zeilen statt Raster */
-.inst p.ooc{margin:6px 0 0;color:var(--dim);font-size:16px}
 
 /* Eigene Werke */
 #add .ooc{margin:12px 0 0}
-#add .ooc a{color:rgb(var(--gold))}

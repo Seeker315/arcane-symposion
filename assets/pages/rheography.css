@@ -6,8 +6,6 @@
 .rh-still:hover{border-color:rgba(var(--violet),.6)}
 .rh-still img{display:block;width:100%;height:auto}
 .rh-acts{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
-.ooc a{color:var(--soft)}
-.ooc a:hover{color:var(--lilac)}
 
 /* Mitmachen: der Kern der Seite */
 .rh-add{padding:40px clamp(18px,4vw,48px) 44px;border:1px solid rgba(var(--gold),.32);background:rgba(8,8,26,.55);box-shadow:0 0 60px -20px rgba(var(--gold),.12) inset}
@@ -16,8 +14,6 @@
 .rh-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:30px;padding-top:26px;border-top:1px solid var(--rule)}
 .rh-ways h3{margin:0 0 10px}
 .rh-ways p{margin:0 0 12px;color:var(--soft)}
-.rh-ways .ooc{color:var(--dim)}
-.rh-ways .ooc a{color:var(--soft)}
 .rh-fmt{font:600 clamp(17px,2.2vw,22px)/1.3 var(--display);letter-spacing:.08em;color:rgb(var(--gold))!important;font-variant-numeric:lining-nums;padding:14px 0;margin:6px 0 0!important}
 @media(max-width:760px){.rh-ways{grid-template-columns:1fr}}
 

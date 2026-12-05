@@ -18,7 +18,7 @@ def library():
 <div class="meta">Magister Ael'tharyn Leywielder</div>
 <p>Ael'tharyn's account of what magic acts upon: the Weave of every way a thing can be, and the tension that holds it. The theory behind the Projection and the Rheography.</p>
 <div class="acts"><a class="btn" href="{DRIVE_GT}" rel="noopener">Read</a></div>
-<p class="ooc">(( PDF on Google Drive, about 58 MB ))</p></div>
+<p class="ooc">PDF on Google Drive, about 58 MB</p></div>
 </article>
 <article class="work">
 <div class="cover typeset" role="img" aria-label="Title page of On Sound and Silence"><div class="tp"><b>On Sound<br>and Silence</b><span class="rule" aria-hidden="true"></span><i>A Treatise of the High Order</i><small>Ael'tharyn Leywielder</small></div></div>
@@ -26,7 +26,7 @@ def library():
 <div class="meta">Magister Ael'tharyn Leywielder</div>
 <p>Being an inquiry into the nature of sound, the medium through which it passes, and the arcane means of its governance.</p>
 <div class="acts"><a class="btn" href="{DRIVE_SS}" rel="noopener">Read</a></div>
-<p class="ooc">(( PDF on Google Drive ))</p></div>
+<p class="ooc">PDF on Google Drive</p></div>
 </article>
 </div>
 </section>
@@ -34,14 +34,14 @@ def library():
 <header><h2>Instruments</h2><p>Works that are better shown than written.</p></header>
 <div class="instruments">
 <a class="inst" href="../rheography/"><div><h3>The Leyline Rheography Project</h3><p>The Projection and the board of readings now live with the project itself.</p></div><span class="go">Visit</span></a>
-<a class="inst" href="{AELT}/" rel="noopener"><div><h3>The Leywielder Tablet</h3><p>Choose what a working should do, and the tablet writes its formula in the script of the Weave.</p><p class="ooc">(( opens on Ael'tharyn's own pages ))</p></div><span class="go">Open</span></a>
+<a class="inst" href="{AELT}/" rel="noopener"><div><h3>The Leywielder Tablet</h3><p>Choose what a working should do, and the tablet writes its formula in the script of the Weave.</p><p class="ooc">opens on Ael'tharyn's own pages</p></div><span class="go">Open</span></a>
 </div>
 </section>
 <section id="add" class="split">
 <header><h2>Add your own work</h2><p>The shelf takes any member's writing.</p></header>
 <div class="measure">
 <p>Write it in character: a treatise, a field report, a letter to the Symposion. Send it in, and the Convener will give it a place on the shelf. Footnotes are welcome; so are dissenting ones.</p>
-<p class="ooc">(( Share it in #publications on our <a href="{e(DISCORD)}" rel="noopener">Discord</a>, as a PDF or a link. ))</p>
+<p class="ooc">Share it in #publications on our <a href="{e(DISCORD)}" rel="noopener">Discord</a>, as a PDF or a link.</p>
 </div>
 </section>
 """

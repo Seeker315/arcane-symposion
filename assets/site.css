@@ -127,7 +127,7 @@ footer .line{font:500 11px/1.8 var(--display);letter-spacing:.24em;text-transfor
 .argued dt{margin-top:22px}
 .argued dd{margin:4px 0 0;color:var(--soft)}
 .sign{margin-top:36px;font:600 15px/1.4 var(--display);letter-spacing:.1em;color:var(--ivory)}
-.ooc{font-size:16px;color:var(--dim)}
+.ooc{font-size:16px;color:var(--dim)}/* überschrieben unten: OOC-Absatz */
 .entry p a{color:rgb(var(--gold));white-space:nowrap}
 .btn.join{min-height:52px;padding:0 30px;font-size:13px}
 .quiet-sec h2{font-size:22px;color:var(--soft)}
@@ -252,3 +252,12 @@ section[id]{scroll-margin-top:32px}
 .pano figcaption{margin-top:12px;font:italic 500 16px/1.45 var(--text);color:var(--dim);text-align:center}
 .pano figcaption a{color:var(--soft)}
 @media(max-width:720px){.pano img{aspect-ratio:4/3}}
+
+/* Out of character: ein eigener, schlichter Absatz unter dem IC-Text, ohne Klammern.
+   Sans statt Garamond, hell genug zum Lesen, mit feiner violetter Linie abgesetzt. */
+.ooc{font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-style:normal;letter-spacing:.01em;
+ color:#c3c7dc;border-left:2px solid rgba(var(--violet),.55);padding:2px 0 2px 14px;margin:18px 0 0}
+.ooc a{color:#dfe3f5;text-decoration-color:rgba(var(--violet),.6)}
+.ooc a:hover{color:var(--lilac)}
+p.ooc+p.ooc{margin-top:8px}
+.hero .ooc{display:inline-block;text-align:left;max-width:70ch}
