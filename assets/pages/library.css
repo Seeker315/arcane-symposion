@@ -22,3 +22,10 @@
 
 /* Eigene Werke */
 #add .ooc{margin:12px 0 0}
+
+/* Autoren: Name, Rolle, darunter Werke nach Art */
+.author{border-top:1px solid var(--rule);padding-top:26px}
+.author .aname{margin:0;font-size:26px}
+.author .arole{margin:4px 0 0;font-style:italic;color:var(--soft)}
+.author .kind{margin:34px 0 16px;font:600 12px/1 var(--display);letter-spacing:.22em;text-transform:uppercase;color:rgb(var(--gold))}
+.more-voices{margin:28px 0 0;font-style:italic;color:var(--soft)}
