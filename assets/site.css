@@ -238,3 +238,8 @@ body[data-page=contact]{--wx:180px;--wy:340px}
 
 
 /* Menü: More mit Aufklappliste */
+
+section[id]{scroll-margin-top:32px}
+/* Kommende Termine: Tag und Uhrzeit hell, sie sind die wichtigste Angabe */
+.entry:not(.past) .when{font-size:15px;color:var(--lilac);text-shadow:0 0 16px rgba(var(--violet),.7)}
+.entry:not(.past) .when small{color:var(--ivory);font-size:18px;text-shadow:0 0 12px rgba(var(--gold),.35)}

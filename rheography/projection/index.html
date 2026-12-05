@@ -66,6 +66,8 @@ body.proj{overflow:hidden;background:#000}
 body.proj .wrap{max-width:none;padding:0;height:100vh;height:100dvh}
 body.proj h1,body.proj .sub,body.proj .chap,body.proj .pbar,body.proj .txt,body.proj #playHead,body.proj .dcap{display:none!important}
 body.proj .fig{height:100vh;height:100dvh;min-height:0;border-radius:0}
+/* Der Seitenkopf steht über der Bühne: die Bühne ist so hoch wie der Rest des Fensters (--toph setzt das Skript unten) */
+body.proj:not(.show) .wrap,body.proj:not(.show) .fig{height:calc(100vh - var(--toph,74px));height:calc(100dvh - var(--toph,74px))}
 body.proj .fig canvas{inset:0 0 auto 0;height:calc(100% - 3.2vh - min(9vh,64px)*1.75 - 92px);z-index:1;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,#000 88%,transparent 100%)}
 body.proj.play .fig canvas{-webkit-mask-image:none;mask-image:none}
 body.hidecur,body.hidecur *{cursor:none!important}
@@ -198,7 +200,7 @@ body{font-size:18px}
 #foot a{color:rgba(255,224,150,.8);border-bottom-color:rgba(255,224,150,.35)}#foot a:hover{color:#ffefc6}
 #vcta small a{color:rgb(255,224,150)}
 </style>
-<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=1eb97514"><!--/topcss-->
+<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=4c2e61eb"><!--/topcss-->
 </head>
 <body class="proj ui">
 <!--top--><header class="top">
@@ -209,6 +211,7 @@ body{font-size:18px}
 document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=false});
 d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.open=false});})();</script><!--/top-->
+<script>(()=>{const t=document.querySelector('.top');if(!t)return;const f=()=>document.body.style.setProperty('--toph',t.offsetHeight+'px');f();addEventListener('resize',f)})();</script>
 <div class="wrap">
 <h1>How the Weave Comes to Be</h1>
 <p class="sub">An account in moving pictures, set down by Ael'tharyn Leywielder. It runs of itself, chapter by chapter; beneath each picture stands what happens, and why. At the end, or whenever you skip, the Weave is handed to you to try for yourself.</p>
