@@ -1,0 +1,5 @@
+/* On Craft: OOC-Seite, Stichpunkte in der OOC-Schrift */
+.ooc-points{list-style:none;margin:22px 0;padding:0;font:400 16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#d3d7ea}
+.ooc-points li{position:relative;padding:0 0 0 22px;margin:0 0 14px}
+.ooc-points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border:1px solid rgba(var(--violet),.8);transform:rotate(45deg)}
+.ooc-points b{color:var(--ivory);font-weight:600}

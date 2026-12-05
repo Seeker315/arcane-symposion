@@ -4,9 +4,9 @@ Aufruf: python3 tools/build.py  (die Bilder der Hausschrift: python3 tools/score
 Gemeinsames (Kopf, Menü, Fuß) in tools/common.py, jede Seite in tools/pages/<name>.py."""
 import re
 from common import ROOT, header, footer, v, MORE_JS
-from pages import home, gatherings, proceedings, rheography, library, about
+from pages import home, gatherings, proceedings, rheography, library, about, craft
 
-PAGES = [home, gatherings, proceedings, rheography, library, about]
+PAGES = [home, gatherings, proceedings, rheography, library, about, craft]
 
 
 # Die Rheography-Seiten sind feste Kopien (Projektion, Board, Register). Sie bekommen denselben Kopf wie
