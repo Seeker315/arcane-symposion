@@ -1,0 +1,66 @@
+"""Gemeinsame Teile aller Seiten: Kopf, Menü, Fuß, Hilfen.
+Jede Seite liegt in tools/pages/<name>.py und liefert files() -> {pfad: html}.
+Seitenspezifisches CSS gehört nach assets/pages/<name>.css (page(..., css="<name>"))."""
+import html, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+DISCORD = "https://discord.gg/AWpTPvu4r5"
+AELT = "https://seeker315.github.io/aeltharyn"
+DRIVE_GT = "https://drive.google.com/file/d/1OaZ_FRNrJwYB1bRKFwbzDlx5xZFZvl07/view"
+DRIVE_SS = "https://drive.google.com/file/d/1B_tLDK62ZnaPobY9Mwptr5u-EirUbgNt/view"
+
+NAV = [("gatherings/", "Gatherings"), ("proceedings/", "Proceedings"), ("rheography/", "Rheography"),
+       ("library/", "Library"), ("about/", "About")]
+FOOTER = NAV + [("about/#rules", "Rules"), ("about/#contact", "Contact")]
+
+SEAL = '<svg aria-hidden="true" viewBox="6 4 88 84"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="13" r="12.4" fill="#000"/></mask></defs><g fill="#ffe096"><circle cx="50" cy="20" r="14.5" mask="url(#m)"/><path d="M21,47.5 H79 C77.5,59 65.5,67 50,67 C34.5,67 22.5,59 21,47.5 Z"/><path d="M46.6,66 H53.4 L52.4,77 H47.6 Z"/><path d="M36,84 C38,78.5 44,76.5 50,76.5 C56,76.5 62,78.5 64,84 Z"/></g><g fill="none" stroke="#ffe096" stroke-width="2.8" stroke-linecap="round"><path d="M24.5,53 C15,55.5 9,51 10.5,45.5 C11.8,41 17.5,41 18.2,45.2"/><path d="M75.5,53 C85,55.5 91,51 89.5,45.5 C88.2,41 82.5,41 81.8,45.2"/></g></svg>'
+
+ORN = '<div class="orn" aria-hidden="true"><i></i></div>'
+e = html.escape
+
+
+def page(slug, title, desc, body, script="", css=None):
+    depth = slug.count("/")
+    up = "../" * depth
+    nav = "".join(
+        f'<li><a href="{up}{href}"{" aria-current=page" if slug.startswith(href) and href else ""}>{label}</a></li>'
+        for href, label in NAV)
+    css_link = f'\n<link rel="stylesheet" href="{up}assets/pages/{css}.css">' if css else ""
+    foot = " · ".join(f'<a href="{up}{h}">{l}</a>' for h, l in FOOTER)
+    full = "The Arcane Symposion" if not slug else f"{title} · The Arcane Symposion"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(full)}">
+<meta property="og:description" content="{e(desc)}">
+<meta name="theme-color" content="#030307">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{up}assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}assets/site.css">{css_link}
+</head>
+<body>
+<div class="walls" aria-hidden="true"></div>
+<canvas class="motes" aria-hidden="true"></canvas>
+<header class="top">
+<a class="mark" href="{up}">{SEAL}The Arcane Symposion</a>
+<nav aria-label="Main"><ul>{nav}<li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Discord</a></li></ul></nav>
+</header>
+<main>
+{body}
+</main>
+<footer>
+<nav class="footnav" aria-label="Footer">{foot}</nav>
+<div class="line">The Arcane Symposion · WoW Forever EU · Alliance</div>
+<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>
+</footer>
+{script}
+<script src="{up}assets/arcane.js" defer></script>
+</body>
+</html>
+"""
+

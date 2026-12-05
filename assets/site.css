@@ -33,7 +33,7 @@ nav ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;margin:0;padding:0;
 nav a{font:500 12px/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:8px 0;display:block;transition:color .3s,text-shadow .3s}
 nav a:hover{color:var(--ivory)}
 nav a[aria-current=page]{color:rgb(var(--gold));text-shadow:0 0 14px rgba(var(--gold),.4)}
-@media(max-width:760px){.top{flex-direction:column;gap:10px}nav ul{justify-content:center}}
+@media(max-width:760px){.top{flex-direction:column;gap:6px;padding-block:14px}nav ul{justify-content:center;gap:4px 16px}nav a{padding:7px 0;letter-spacing:.18em}nav a.navjoin{padding:7px 12px}}
 
 /* Satzspiegel */
 main{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -115,6 +115,9 @@ section+section{margin-top:84px}
 
 /* Fuß */
 footer{max-width:1160px;margin:110px auto 0;padding:30px max(4vw,16px) 40px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:16px}
+footer .footnav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 22px;font:500 11px/1.8 var(--display);letter-spacing:.2em;text-transform:uppercase}
+footer .footnav a{color:var(--soft);text-decoration:none;padding:6px 0}
+footer .footnav a:hover{color:rgb(var(--gold))}
 footer .line{font:500 11px/1.8 var(--display);letter-spacing:.24em;text-transform:uppercase}
 
 /* Berichte */
