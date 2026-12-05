@@ -21,7 +21,7 @@ else els.forEach(el=>el.classList.add('on'));
 const root=document.documentElement,cv=document.querySelector('.motes');
 if(!cv||still)return;
 const cx=cv.getContext('2d');let W,H,D,P=[],R=[],S=[],t0=performance.now(),run=true;
-const GOLD='255,224,150',VIO='176,166,255',BLUE='150,170,236';
+const GOLD='186,212,255',VIO='184,152,255',BLUE='150,200,255'; // arkane Variante: GOLD trägt Silberblau
 const hand={x:0,y:0,tx:0,ty:0,last:-1e9,glow:0};
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
 function mote(fresh){const top=Math.random()<.55;return{x:top?W*(.5+(Math.random()-.5)*.7):Math.random()*W,y:fresh?Math.random()*H:H+10,

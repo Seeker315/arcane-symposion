@@ -1,5 +1,5 @@
 /* The Arcane Symposion
-   Welt: ein dunkler Saal in Dalaran, ein einzelner Lichtkegel von oben, Elfenbein und Gold auf Schwarz.
+   Welt: ein dunkler Saal in Dalaran, ein einzelner Lichtkegel von oben, Silber, Hellblau und Violett auf Schwarz.
    Eckig, keine runden Kanten. Eine Raute als einziges Ornament. */
 [hidden]{display:none!important}
 @font-face{font-family:Cinzel;src:url(fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -9,9 +9,10 @@
 :root{
  color-scheme:dark;
  --bg:#030307;--panel:#08081a;
- --ink:#ece4cf;--ivory:#f6edd5;--soft:#b7b1c2;--dim:#8a8799;
- --gold:255,224,150;--blue:176,196,236;--violet:150,140,255;
- --rule:rgba(226,210,170,.17);
+ --ink:#e3e6f2;--ivory:#f3f5fc;--soft:#b3b7d0;--dim:#8b8eab;
+ --gold:172,206,255;--blue:150,200,255;--violet:172,146,255;
+ /* Arkane Variante: --gold heißt aus Gründen der Verträglichkeit weiter so, trägt aber Silberblau. */
+ --rule:rgba(196,206,240,.17);
  --display:Cinzel,"Trajan Pro",serif;--text:"Cormorant Garamond",Garamond,Georgia,serif;
 }
 *{box-sizing:border-box;min-width:0}
@@ -44,7 +45,7 @@ h1{font-size:clamp(40px,7vw,76px);line-height:1.02;text-shadow:0 0 34px rgba(var
 h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;margin:0 0 14px}
 h3{font-size:22px;line-height:1.2;margin:0 0 6px}
 p{margin:0 0 14px}
-.voice{font-style:italic;color:#ddd5c2;text-shadow:0 0 18px rgba(var(--gold),.14)}
+.voice{font-style:italic;color:#d4d8ec;text-shadow:0 0 18px rgba(var(--gold),.14)}
 .soft{color:var(--soft)}
 .small{font-size:17px}
 
@@ -55,7 +56,7 @@ p{margin:0 0 14px}
 
 /* Knopf */
 .btn{display:inline-flex;align-items:center;min-height:46px;font:600 12px/1 var(--display);letter-spacing:.22em;text-transform:uppercase;color:rgb(var(--gold));border:1px solid rgba(var(--gold),.45);padding:0 24px;text-decoration:none;background:rgba(10,10,30,.75);transition:border-color .3s,box-shadow .3s,color .3s}
-.btn:hover{border-color:rgba(var(--gold),.85);color:#ffefc6;box-shadow:0 6px 22px -6px rgba(var(--gold),.25)}
+.btn:hover{border-color:rgba(var(--gold),.85);color:#eef3ff;box-shadow:0 6px 22px -6px rgba(var(--gold),.25)}
 .btn.quiet{color:var(--soft);border-color:var(--rule)}
 .btn.quiet:hover{color:var(--ivory);border-color:rgba(var(--gold),.5)}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
@@ -63,7 +64,7 @@ p{margin:0 0 14px}
 /* Startseite */
 .hero{text-align:center;padding:40px 0 10px}
 .sigil{position:relative;width:140px;height:140px;border:1px solid rgba(var(--gold),.45);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 20px 60px -12px rgba(var(--violet),.35),0 0 34px rgba(var(--gold),.07) inset}
-.sigil svg{transform:rotate(-45deg);width:104px;height:100px;filter:drop-shadow(0 3px 10px rgba(255,224,150,.4))}
+.sigil svg{transform:rotate(-45deg);width:104px;height:100px;filter:drop-shadow(0 3px 10px rgba(var(--blue),.45))}
 .hero h1{margin:0 0 20px}
 .hero .voice{font-size:23px;max-width:40ch;margin:0 auto 30px}
 
@@ -86,11 +87,11 @@ section+section{margin-top:84px}
 /* Werke */
 .treatises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px}
 .work{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
-.cover{aspect-ratio:707/1000;background:#e8d8b0;box-shadow:0 22px 40px -18px rgba(0,0,0,.9),0 8px 30px -8px rgba(var(--gold),.12);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
+.cover{aspect-ratio:707/1000;background:#dfe3ef;box-shadow:0 22px 40px -18px rgba(0,0,0,.9),0 8px 30px -8px rgba(var(--gold),.12);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
 .work:hover .cover{transform:translateY(-4px);box-shadow:0 30px 50px -18px rgba(0,0,0,.95),0 12px 40px -8px rgba(var(--gold),.22)}
-.cover.typeset{display:grid;place-items:center;text-align:center;padding:14px;background:linear-gradient(160deg,#f0e2bd,#dcc79a);color:#2a2116;outline:1px solid rgba(80,60,20,.35);outline-offset:-7px}
+.cover.typeset{display:grid;place-items:center;text-align:center;padding:14px;background:linear-gradient(160deg,#e9ecf5,#c9cfe2);color:#1b1d33;outline:1px solid rgba(44,48,96,.35);outline-offset:-7px}
 .cover.typeset b{font:600 15px/1.2 var(--display);letter-spacing:.06em}
-.cover.typeset i{font:italic 12px/1.3 var(--text);color:#5a4a33}
+.cover.typeset i{font:italic 12px/1.3 var(--text);color:#3b3f63}
 .work .meta{font:italic 17px/1.4 var(--text);color:var(--dim);margin-bottom:10px}
 .work .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:480px){.work{grid-template-columns:1fr}.work .cover{width:150px}}
@@ -146,10 +147,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .top,main,footer{position:relative;z-index:1}
 .seal-wrap{position:relative;width:320px;height:320px;margin:0 auto 22px;display:grid;place-items:center;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
 .seal-wrap .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ring .ink{fill:none;stroke:#ffe096;stroke-opacity:.42;stroke-width:.8}
+.ring .ink{fill:none;stroke:#c9d6ff;stroke-opacity:.42;stroke-width:.8}
 .ring .ink.faint{stroke-opacity:.26}
-.ring .g,.ring .nd{fill:none;stroke:#ffe096;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.78}
-.ring .fill{fill:#ffe096;stroke:none;fill-opacity:.78}
+.ring .g,.ring .nd{fill:none;stroke:#c9d6ff;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.78}
+.ring .fill{fill:#c9d6ff;stroke:none;fill-opacity:.78}
 .ring .nd{fill:var(--bg);stroke-opacity:.9}
 .outer,.inner{transform-box:fill-box;transform-origin:center}
 .sigil{background:radial-gradient(circle at 50% 50%,#0d0c22,var(--bg) 72%);transform:translateZ(46px) rotate(45deg)}
@@ -163,9 +164,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 
 /* Ein Wirken beim Klick: ein Kreis blüht auf und verlischt */
 .bloom{position:fixed;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none;z-index:3;overflow:visible}
-.bloom *{fill:none;stroke:#ffe096;stroke-width:1}
+.bloom *{fill:none;stroke:#a9d2ff;stroke-width:1}
 
-/* Überschriften bekommen eine eingeritzte Linie, Einträge eine Goldader beim Überfahren */
+/* Überschriften bekommen eine eingeritzte Linie, Einträge eine Silberader beim Überfahren */
 .split>header h2::after{content:"";display:block;width:64px;height:1px;margin-top:16px;background:linear-gradient(90deg,rgba(var(--gold),.85),rgba(var(--gold),0))}
 .entry,.inst{position:relative}
 .entry::after,.inst::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,rgba(var(--gold),.95),rgba(var(--gold),.25) 55%,rgba(var(--gold),0));transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1);pointer-events:none}
@@ -198,7 +199,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
  @keyframes sealin{from{clip-path:inset(50% 0 50% 0);filter:brightness(.2) blur(6px)}to{clip-path:inset(0);filter:none}}
  @keyframes breathe{0%,100%{box-shadow:0 20px 60px -12px rgba(var(--violet),.35),0 0 34px rgba(var(--gold),.07) inset}50%{box-shadow:0 22px 80px -8px rgba(var(--violet),.55),0 0 46px rgba(var(--gold),.16) inset}}
  .sigil svg{animation:kindle 7s 2.6s ease-in-out infinite}
- @keyframes kindle{0%,100%{filter:drop-shadow(0 3px 10px rgba(255,224,150,.4))}50%{filter:drop-shadow(0 3px 18px rgba(255,224,150,.75))}}
+ @keyframes kindle{0%,100%{filter:drop-shadow(0 3px 10px rgba(var(--blue),.45))}50%{filter:drop-shadow(0 3px 18px rgba(var(--blue),.8))}}
  /* Titel: Buchstaben glimmen nacheinander auf */
  .glyphs span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.12em);animation:letter 1.6s cubic-bezier(.16,1,.3,1) forwards}
  .glyphs .sp{width:.28em}

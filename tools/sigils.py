@@ -4,7 +4,7 @@ Daraus entstehen der Zauberkreis um das Siegel (Startseite) und die verborgene W
 Alle Zeichen in einem 12er-Kasten um (0,0), oben = nach außen."""
 import math, random
 
-GOLD = "#ffe096"
+GOLD = "#bdb6ff"  # arkane Variante: Silberviolett
 
 
 def f(x):
