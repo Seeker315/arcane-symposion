@@ -83,9 +83,6 @@ section+section{margin-top:84px}
 .work{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
 .cover{aspect-ratio:707/1000;background:#dfe3ef;box-shadow:0 22px 40px -18px rgba(0,0,0,.9),0 8px 30px -8px rgba(var(--gold),.12);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
 .work:hover .cover{transform:translateY(-4px);box-shadow:0 30px 50px -18px rgba(0,0,0,.95),0 12px 40px -8px rgba(var(--violet),.3)}
-.cover.typeset{display:grid;place-items:center;text-align:center;padding:14px;background:linear-gradient(160deg,#e9ecf5,#c9cfe2);color:#1b1d33;outline:1px solid rgba(44,48,96,.35);outline-offset:-7px}
-.cover.typeset b{font:600 15px/1.2 var(--display);letter-spacing:.06em}
-.cover.typeset i{font:italic 12px/1.3 var(--text);color:#3b3f63}
 .work .meta{font:italic 17px/1.4 var(--text);color:var(--dim);margin-bottom:10px}
 .work .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:480px){.work{grid-template-columns:1fr}.work .cover{width:150px}}
@@ -267,3 +264,8 @@ footer .footnav{gap:6px 14px;letter-spacing:.16em}
 @media(min-width:1000px){footer .footnav{flex-wrap:nowrap;justify-content:space-between;white-space:nowrap}}
 footer .footnav{gap:4px 20px}
 @media(min-width:1000px){footer .footnav{gap:0}footer .footnav a:not(:last-child)::after{content:"\00B7";margin-left:14px;color:var(--dim)}}
+/* Prüfrunde 2: Umbrüche, Abstände */
+footer .line span{white-space:nowrap}
+.voice,.measure>p,.sig{text-wrap:pretty}
+.split>header p,.hero>.voice,.sig{text-wrap:balance}
+.pano{margin:56px auto 84px}

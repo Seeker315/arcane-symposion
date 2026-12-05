@@ -111,3 +111,8 @@ footer.sitefoot a{color:inherit}
 /* Der Hinweis zum Vorführmodus überdeckte im Vorspiel den Titel (Seeker 05.12.) */
 body.pre #hint{display:none!important}
 #foot a{white-space:nowrap}
+/* OOC-Zeile und Steuerleiste über dem Fuß */
+@media(min-width:641px){#ooc{bottom:38px}}
+@media(min-width:641px) and (max-width:1100px){#glyphs{bottom:46px!important}#ooc{bottom:48px}}
+@media(pointer:coarse),(max-width:640px){#hint{display:none}}
+.lede{text-wrap:pretty}

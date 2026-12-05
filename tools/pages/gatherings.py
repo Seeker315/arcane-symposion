@@ -114,7 +114,7 @@ def gatherings():
 <div class="ledger" data-held{"" if hl else " hidden"}>{hl}</div>
 </section>
 <section class="split">
-<header><h2>How we gather</h2></header>
+<header><h2>How we gather</h2><p>Two kinds of evening.</p></header>
 <div class="ledger">
 <div class="entry"><div class="when">Symposion</div><div><h3>The large evening</h3><p>An open debate on one question. Anyone may step forward and speak; everyone else is welcome to listen.</p><p class="ooc">The question is chosen by vote on Discord.</p></div></div>
 <div class="entry"><div class="when">Colloquium</div><div><h3>The smaller circle</h3><p>One presenter and a few seats, for a topic that needs room to breathe.</p></div></div>

@@ -12,7 +12,9 @@ def library():
 <section id="authors" class="split">
 <header><h2>Authors</h2><p>Those whose work stands on the shelf.</p></header>
 <div>
-<div class="author" id="leywielder"><h3 class="aname">Magister Ael'tharyn Leywielder</h3><p class="arole">Convener of the Symposion</p>
+<details class="author" id="leywielder">
+<summary><span class="who"><h3 class="aname">Magister Ael'tharyn Leywielder</h3><span class="arole">Convener of the Symposion</span></span><span class="open-hint"><span class="when-closed">Show works</span><span class="when-open">Hide works</span><span class="mark" aria-hidden="true"></span></span></summary>
+<div class="works-in">
 <h4 class="kind">Treatises</h4>
 <div class="treatises" id="treatises">
 <article class="work">
@@ -23,11 +25,11 @@ def library():
 <p class="ooc">PDF on Google Drive, about 58 MB</p></div>
 </article>
 <article class="work">
-<div class="cover typeset" role="img" aria-label="Title page of On Sound and Silence"><div class="tp"><b>On Sound<br>and Silence</b><span class="rule" aria-hidden="true"></span><i>A Treatise of the High Order</i><small>Ael'tharyn Leywielder</small></div></div>
+<img class="cover" src="../assets/covers/sound-and-silence.jpg" width="150" height="212" alt="Title page of On Sound and Silence" loading="lazy">
 <div><h3>On Sound and Silence</h3>
 <p>Being an inquiry into the nature of sound, the medium through which it passes, and the arcane means of its governance.</p>
 <div class="acts"><a class="btn" href="{DRIVE_SS}" rel="noopener">Read</a></div>
-<p class="ooc">PDF on Google Drive</p></div>
+<p class="ooc">PDF on Google Drive, about 20 MB</p></div>
 </article>
 </div>
 <h4 class="kind">Instruments</h4>
@@ -36,6 +38,7 @@ def library():
 <a class="inst" href="{AELT}/" rel="noopener"><div><h3>The Leywielder Tablet</h3><p>Choose what a working should do, and the tablet writes its formula in the script of the Weave.</p><p class="ooc">opens on Ael'tharyn's own pages</p></div><span class="go">Open</span></a>
 </div>
 </div>
+</details>
 <p class="more-voices">More voices to come. The shelf has room.</p>
 </div>
 </section>
@@ -46,6 +49,7 @@ def library():
 <p class="ooc">Share it in #publications on our <a href="{e(DISCORD)}" rel="noopener">Discord</a>, as a PDF or a link.</p>
 </div>
 </section>
+<script>(function(){{function o(){{var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);var d=t&&t.closest("details");if(d&&!d.open){{d.open=true;t.scrollIntoView();}}}}o();addEventListener("hashchange",o);}})();</script>
 """
     return page("library/", "Library", DESC, body, css="library")
 

@@ -25,13 +25,17 @@ css.textContent=`.snd{position:fixed;right:max(16px,env(safe-area-inset-right));
 @keyframes snd-ring{0%{opacity:.2;transform:scale(.7)}30%{opacity:1}100%{opacity:1;transform:scale(1)}}
 .snd .w{transform-origin:12px 12px;transform-box:view-box}
 @media(prefers-reduced-motion:reduce){.snd.ring .w{animation:none}}
-@media print{.snd{display:none}}`;
+@media print{.snd{display:none}}
+.snd{transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .35s,border-color .2s,color .2s}
+.snd.away{transform:translateY(90px);opacity:0;pointer-events:none}`;
 document.head.appendChild(css);
 const btn=document.createElement('button');
 btn.className='snd';btn.type='button';
 btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path class="d" d="M12 6.5 17.5 12 12 17.5 6.5 12Z"/><path class="w" d="M3.2 9a6.5 6.5 0 0 0 0 6M20.8 9a6.5 6.5 0 0 1 0 6" stroke-opacity=".7"/><path class="w" d="M.6 7a10 10 0 0 0 0 10M23.4 7a10 10 0 0 1 0 10" stroke-opacity=".35"/></svg>';
 function label(){btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Sound on. Turn off':'Sound off. Turn on');btn.title=on?'Sound on':'Sound off'}
 label();if(!NOTOG)document.body.appendChild(btn);
+// Auf schmalen Schirmen beim Runterscrollen ausweichen, damit er keinen Text verdeckt
+{const mq=matchMedia('(max-width:720px)');let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,end=n+innerHeight>=document.documentElement.scrollHeight-40;btn.classList.toggle('away',mq.matches&&n>y+2&&!end&&n>80);if(n<y-2||end||!mq.matches)btn.classList.remove('away');y=n},{passive:true})}
 
 // ---- Klang
 const BASE=293.66; // D4

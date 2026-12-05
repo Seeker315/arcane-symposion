@@ -31,11 +31,11 @@ ACCOUNTS = [
 <p>From the groves we came to the druids, and from there to what the Convener means by the Weave.</p>
 <ul class="points">
 <li><b>Druids.</b> Is their magic arcane at all? Most of the table thought not, or not wholly, though separate forces can still intertwine. The Convener's own brother chose that path over the arcane, so the Convener is not neutral. This one deserves its own evening.</li>
-<li><b>The Weave, as proposed by Magister Ael'tharyn Leywielder.</b> The proposal runs thus: everything can be otherwise than it is, and those conditions lie near or far from each other, ice near water, fire far from it. The art makes nothing; it moves a thing from one condition to another and pays for the distance. If so, that would be why water is cheap to conjure in a storm and dear in a desert.</li>
+<li><b>The Weave, as proposed by Magister Ael'tharyn Leywielder.</b> The proposal runs thus: everything can be otherwise than it is, and the conditions it might be in lie near or far from each other, ice near water, fire far from it. The art makes nothing; it moves a thing from one condition to another and pays for the distance. If so, that would be why water is cheap to conjure in a storm and dear in a desert.</li>
 <li><b>Elementals.</b> How would this account for beings made wholly of arcane? The Convener's guess: where the Weave is drawn very taut, the tension can hold a shape, as a pulled string holds a note. A lorekeeper at the table said it better: the arcane seeks to order itself, but without guidance its order is messy. A ley line is the arcane ordering itself well; an elemental is the same urge with nothing to follow; and we are the guidance.</li>
-<li><b>Chaos or order.</b> One called the arcane chaos and pointed to the Sundering. Volatile, yes. Chaos lies beyond it, in the Nether, where the order runs out.</li>
-<li><b>Severed lines.</b> How can ley lines run on for ten thousand years in a land torn into the elemental planes? Distance in the world is not distance in the Weave. But the better answer came from across the table: when a river cuts off a bend, it leaves a pond behind. The likeness has been stolen, gratefully.</li>
-<li><b>Novice and master.</b> If the distance is the same for everyone, why does the novice struggle? The road is the same, but the novice wanders, overshoots and pays for every wrong step. Skill is not more power, but more exactness.</li>
+<li><b>Chaos or order.</b> One called the arcane chaos and pointed to the Sundering. Volatile, yes, the Convener granted, but not chaos: on this view chaos lies beyond the Weave, in the Nether, where the order runs out.</li>
+<li><b>Severed lines.</b> How can ley lines run on for ten thousand years in a land torn into the elemental planes? The Convener's answer: distance in the world is not distance in the Weave. But the better answer came from across the table: when a river cuts off a bend, it leaves a pond behind. The likeness has been stolen, gratefully.</li>
+<li><b>Novice and master.</b> If the distance is the same for everyone, why does the novice struggle? In the Convener's reading, the road is the same, but the novice wanders, overshoots and pays for every wrong step. Skill would then be not more power, but more exactness.</li>
 <li><b>Simply arcane magic?</b> One arcanist held to the end that we were only describing arcane magic under another name. Perhaps we were. Better to leave that open than to close it badly.</li>
 </ul>
 <h2>IV. What follows</h2>
@@ -60,7 +60,7 @@ ACCOUNTS = [
 <ul class="points">
 <li><b>Feeling or intellect.</b> One voice held that only the intellect can govern the art. Another answered that whoever forgets feeling forgets himself. A third wanted both, talent and understanding. This one deserves its own evening, and will have it.</li>
 <li><b>Gift or cage.</b> We ended up at the Well of Eternity, as one does. If the arcane is a gift, the Highborne erred in how they received it; if a cage, in how they broke out. Perhaps both. The Highborne of old would have disagreed with all of this, at length.</li>
-<li><b>Light and arcane.</b> Is a ward of the Light the same thing as a ward drawn from the ley lines? One held the Light to be a gift and the spell a work of faith. As the difference, the Convener proposed the gift of the one who works, the source, and the trust placed in the working.</li>
+<li><b>Light and arcane.</b> Is a ward of the Light the same thing as a ward drawn from the ley lines? One held the Light to be a gift and the spell a work of faith. The Convener proposed that the difference lies in the source: a gift comes from another, a working from the one who works, and each rests on a different trust.</li>
 <li><b>Arcane or elemental.</b> When a trogg throws fire, what exactly is he doing? Nobody wanted to call troggs magi. Nobody could quite say why not.</li>
 <li><b>Cause and effect.</b> If the arcane leads from cause to effect without the steps between, does it skip them or only hide them? We did not decide.</li>
 <li><b>Responsibility.</b> Fire warms or burns, and the fire does not choose. The same was said of a knife and the hand that holds it. Laws stand between the gift and its misuse, and the scholar's hunger presses against them.</li>
@@ -77,7 +77,7 @@ ACCOUNTS = [
 <h2>III. What follows</h2>
 <ul class="points">
 <li><b>The next question.</b> Those who attended are choosing the question and the place of the next gathering.</li>
-<li><b>The next place.</b> On the place, they are already overwhelmingly in favour of Dalaran, which switched towards Stormwind recently.</li>
+<li><b>The next place.</b> On the place, opinion already leans heavily towards Dalaran, which has lately drawn closer to Stormwind.</li>
 <li><b>One question per evening.</b> From now on, every gathering takes up one question.</li>
 <li><b>Open to all.</b> Anyone is welcome, to argue or to listen.</li>
 </ul>

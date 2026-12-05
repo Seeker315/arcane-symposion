@@ -12,9 +12,9 @@
 <link rel="icon" href="../favicon-32.png?v=d53c6326" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=83c199d5">
-<link rel="stylesheet" href="../assets/header.css?v=4c2e61eb">
-<link rel="stylesheet" href="../assets/pages/library.css?v=9941b471">
+<link rel="stylesheet" href="../assets/site.css?v=70165d6e">
+<link rel="stylesheet" href="../assets/header.css?v=2520a022">
+<link rel="stylesheet" href="../assets/pages/library.css?v=b034c8f8">
 </head>
 <body data-page="library">
 <div class="walls" aria-hidden="true"></div>
@@ -31,7 +31,9 @@
 <section id="authors" class="split">
 <header><h2>Authors</h2><p>Those whose work stands on the shelf.</p></header>
 <div>
-<div class="author" id="leywielder"><h3 class="aname">Magister Ael'tharyn Leywielder</h3><p class="arole">Convener of the Symposion</p>
+<details class="author" id="leywielder">
+<summary><span class="who"><h3 class="aname">Magister Ael'tharyn Leywielder</h3><span class="arole">Convener of the Symposion</span></span><span class="open-hint"><span class="when-closed">Show works</span><span class="when-open">Hide works</span><span class="mark" aria-hidden="true"></span></span></summary>
+<div class="works-in">
 <h4 class="kind">Treatises</h4>
 <div class="treatises" id="treatises">
 <article class="work">
@@ -42,11 +44,11 @@
 <p class="ooc">PDF on Google Drive, about 58 MB</p></div>
 </article>
 <article class="work">
-<div class="cover typeset" role="img" aria-label="Title page of On Sound and Silence"><div class="tp"><b>On Sound<br>and Silence</b><span class="rule" aria-hidden="true"></span><i>A Treatise of the High Order</i><small>Ael'tharyn Leywielder</small></div></div>
+<img class="cover" src="../assets/covers/sound-and-silence.jpg" width="150" height="212" alt="Title page of On Sound and Silence" loading="lazy">
 <div><h3>On Sound and Silence</h3>
 <p>Being an inquiry into the nature of sound, the medium through which it passes, and the arcane means of its governance.</p>
 <div class="acts"><a class="btn" href="https://drive.google.com/file/d/1B_tLDK62ZnaPobY9Mwptr5u-EirUbgNt/view" rel="noopener">Read</a></div>
-<p class="ooc">PDF on Google Drive</p></div>
+<p class="ooc">PDF on Google Drive, about 20 MB</p></div>
 </article>
 </div>
 <h4 class="kind">Instruments</h4>
@@ -55,6 +57,7 @@
 <a class="inst" href="https://seeker315.github.io/aeltharyn/" rel="noopener"><div><h3>The Leywielder Tablet</h3><p>Choose what a working should do, and the tablet writes its formula in the script of the Weave.</p><p class="ooc">opens on Ael'tharyn's own pages</p></div><span class="go">Open</span></a>
 </div>
 </div>
+</details>
 <p class="more-voices">More voices to come. The shelf has room.</p>
 </div>
 </section>
@@ -65,11 +68,12 @@
 <p class="ooc">Share it in #publications on our <a href="https://discord.gg/AWpTPvu4r5" rel="noopener">Discord</a>, as a PDF or a link.</p>
 </div>
 </section>
+<script>(function(){function o(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);var d=t&&t.closest("details");if(d&&!d.open){d.open=true;t.scrollIntoView();}}o();addEventListener("hashchange",o);})();</script>
 
 </main>
 <footer>
 <nav class="footnav" aria-label="Footer"><a href="../gatherings/">Gatherings</a><a href="../proceedings/">Proceedings</a><a href="../rheography/">Rheography</a><a href="../library/">Library</a><a href="../about/">About</a><a href="../about/#rules">Rules</a><a href="../craft/">On Craft</a><a href="../about/#contact">Contact</a></nav>
-<div class="line">The Arcane Symposion · WoW Forever EU · Alliance</div>
+<div class="line"><span>The Arcane Symposion ·</span> <span>WoW Forever EU ·</span> <span>Alliance</span></div>
 <div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>
 </footer>
 
@@ -78,6 +82,6 @@ document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=
 d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.open=false});})();</script>
 <script src="../assets/arcane.js?v=29690195" defer></script>
-<script src="../assets/sound.js?v=c05db986" defer></script>
+<script src="../assets/sound.js?v=60295a1f" defer></script>
 </body>
 </html>

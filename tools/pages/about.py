@@ -27,7 +27,7 @@ def about():
 <p class="voice">You do not need to be an expert. You need a question.</p></section>
 {ORN}
 <section class="split">
-<header><h2>What the Symposion is</h2></header>
+<header><h2>What the Symposion is</h2><p>A circle for those who ask how magic works.</p></header>
 <div class="measure"><p>The Arcane Symposion is a roleplay circle on WoW Forever EU, on the Alliance side, for anyone who cares about how magic works: mages, priests, druids, warlocks, scholars, and people who simply like a good argument.</p>
 <p>We meet on two kinds of evening, the large symposion and the smaller colloquium. <a href="../gatherings/">Gatherings</a> describes both and says when and where the next one is held.</p>
 <p>Between the evenings the argument goes on in letters, rumours and essays.</p></div>
@@ -50,7 +50,7 @@ def about():
 <p class="closing voice">A place at the Symposion confers no rank, title, or obligation whatsoever, which several guests have found to be its chief attraction.</p></div>
 </section>
 <section class="split" id="contact">
-<header><h2>Reaching the Convener</h2></header>
+<header><h2>Reaching the Convener</h2><p>One name to write to.</p></header>
 <div class="measure">
 <p>The Convener is Magister Ael'tharyn Leywielder. Write to the Magister with a question, an evening you would like to hold with us, or a work you wish to place before the Symposion. Every letter is answered, though none is gone looking for.</p>
 <p class="ooc">Whisper Aeltharyn Leywielder in game, without the apostrophe, or join our Discord and ask there. There is no e-mail address and no form.</p>
@@ -58,11 +58,11 @@ def about():
 </div>
 </section>
 <section class="split">
-<header><h2>A note on the Golem</h2></header>
+<header><h2>A note on the Golem</h2><p>The construct that keeps the notices.</p></header>
 <div class="measure"><p>The Arcane Golem posts questions, reminders and announcements. It cannot read messages, see the member list or store anything. Replies are for each other, not for it. Questions about the server go to <a href="#contact">the Convener</a>.</p></div>
 </section>
 <section class="split privacy" id="privacy">
-<header><h2>Privacy</h2></header>
+<header><h2>Privacy</h2><p>What this site keeps, which is nothing.</p></header>
 <div class="measure"><p class="ooc">This site sets no cookies, runs no trackers and loads nothing from other servers. It is hosted on GitHub Pages, which keeps the usual server logs. Links to Discord and Google Drive follow those services' own rules.</p></div>
 </section>
 """
