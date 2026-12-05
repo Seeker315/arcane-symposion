@@ -29,6 +29,7 @@ def about():
 <section class="split">
 <header><h2>What the Symposion is</h2><p>A circle for those who ask how magic works.</p></header>
 <div class="measure"><p>The Arcane Symposion is a roleplay circle on WoW Forever EU, on the Alliance side, for anyone who cares about how magic works: mages, priests, druids, warlocks, scholars, and people who simply like a good argument.</p>
+<p>It is not a guild. The Symposion is an open circle across guilds: come as you are, and keep your own guild.</p>
 <p>We meet on two kinds of evening, the large symposion and the smaller colloquium. <a href="../gatherings/">Gatherings</a> describes both and says when and where the next one is held.</p>
 <p>Between the evenings the argument goes on in letters, rumours and essays.</p></div>
 </section>
