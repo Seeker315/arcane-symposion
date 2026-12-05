@@ -40,7 +40,7 @@ def header(up, slug):
     more = "".join(f'<li><a href="{up}{h}"{cur(h)}>{l}</a></li>' for h, l in MORE)
     nav += (f'<li class="more"><details><summary{" class=cur" if in_more else ""}>More<i aria-hidden="true"></i></summary>'
             f'<ul class="drop">{more}</ul></details></li>')
-    return (f'<header class="top">\n<a class="mark" href="{up}">{SEAL}The Arcane Symposion</a>\n'
+    return (f'<header class="top">\n<a class="mark" href="{up}">{SEAL.replace("<svg ", '<svg width="30" height="30" ', 1)}The Arcane Symposion</a>\n'
             f'<nav aria-label="Main"><ul><li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join Discord</a></li>{nav}</ul></nav>\n</header>')
 
 
