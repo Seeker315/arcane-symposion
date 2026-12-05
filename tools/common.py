@@ -53,6 +53,11 @@ def footer(up, cls=""):
             '<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>\n</footer>')
 
 
+SITE = "https://arcane-symposion.org"
+OG_INVITE = ("An open circle for arcane debate on WoW Forever EU. "
+             "Every lawful practitioner of the Alliance is invited to take a seat.")
+
+
 def page(slug, title, desc, body, script="", css=None):
     depth = slug.count("/")
     up = "../" * depth
@@ -66,7 +71,15 @@ def page(slug, title, desc, body, script="", css=None):
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
-<meta property="og:description" content="{e(desc)}">
+<meta property="og:description" content="{e(OG_INVITE if not slug else desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Arcane Symposion">
+<meta property="og:url" content="{SITE}/{slug}">
+<meta property="og:image" content="{SITE}/assets/og.jpg?v={v("assets/og.jpg")}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Arcane Symposion: an open circle for arcane debate on WoW Forever EU, Alliance.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#030307">
 <link rel="icon" href="{up}favicon.svg?v={v("favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="{up}favicon-32.png?v={v("favicon-32.png")}" type="image/png" sizes="32x32">
