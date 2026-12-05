@@ -6,9 +6,10 @@ document.documentElement.classList.add('js');
 // Titel in Buchstaben zerlegen
 const h=document.querySelector('.hero h1');
 if(h&&!still){const txt=h.textContent;h.setAttribute('aria-label',txt);h.classList.add('glyphs');h.textContent='';
- [...txt].forEach((ch,i)=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');
-  if(ch===' '){s.className='sp';s.innerHTML='&nbsp;'}else s.textContent=ch;
-  s.style.animationDelay=(1.0+i*0.05)+'s';h.appendChild(s)})}
+ let i=0;txt.trim().split(/\s+/).forEach((w,k)=>{if(k)h.appendChild(document.createTextNode(' '));
+  const wd=document.createElement('span');wd.className='wd';wd.setAttribute('aria-hidden','true');
+  [...w].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;s.style.animationDelay=(1.0+i++*0.05)+'s';wd.appendChild(s)});
+  i++;h.appendChild(wd)})}
 
 // Abschnitte beim Scrollen
 const els=[...document.querySelectorAll('main section, .orn')].filter(el=>!el.classList.contains('hero'));
