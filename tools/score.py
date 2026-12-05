@@ -111,26 +111,61 @@ def bowl(n):
     return a
 
 
-def glyph_ring(size=1216, view=304, r0=124.0, h_units=13.0):
-    """Schlichter Glyphenring wie ein Siegel: zwölf einzelne Zeichen in gleichem Abstand.
-    Gelesen im Uhrzeigersinn ist es der Lauf eines Wirkens: sammeln, Funke, lösen, lauschen."""
-    B = lambda n: (bowl(n), h_units)
-    seq = [B(0), B(1), B(2), B(3), B(4), (alpha("glyph_funke"), h_units * 1.55),
-           B(4), B(3), B(2), B(1), B(0), (alpha("glyph_psi"), h_units * 1.7)]
+def compose(parts, w, h):
+    """Zeichen übereinanderlegen wie im Tablett: parts = [(name oder Feld, x, y)]."""
+    C = np.zeros((h, w), np.float32)
+    for g, x, y in parts:
+        a = alpha(g) if isinstance(g, str) else g
+        ys, xs = max(0, y), max(0, x)
+        ye, xe = min(h, y + a.shape[0]), min(w, x + a.shape[1])
+        C[ys:ye, xs:xe] = np.maximum(C[ys:ye, xs:xe], a[ys - y:ye - y, xs - x:xe - x])
+    return C
+
+
+def warm(n):
+    """Schale mit Wärmestrich darüber (˄), wie leyCondition: Strich über der Mitte der Schale."""
+    return compose([(bowl(n), 0, 99), ("glyph_RISE", 62 - 18, 0)], 124, 167)
+
+
+def cool(n):
+    """Schale mit Haken darunter (˅)."""
+    return compose([(bowl(n), 0, 0), ("glyph_HANG", 62 - 13, 72)], 124, 159)
+
+
+def stage(ticks):
+    """Stufenstrich mit Kerben darüber (Schläge), wie leyStage."""
+    return compose([("glyph_STROKE", 0, 56)] + [("glyph_TICK", 35 + i * 28, 4) for i in range(ticks)], 223, 110)
+
+
+# Glyphenring nach dem Discord-Icon des Symposion, im Uhrzeigersinn ab oben
+ICON_RING = [(lambda: warm(0), 1.15), (lambda: alpha("glyph_TAIL"), .9), (lambda: alpha("glyph_B05"), 1.1),
+             (lambda: stage(3), 1.05), (lambda: cool(1), 1.1), (lambda: alpha("glyph_B04"), 1.0),
+             (lambda: alpha("glyph_A12"), 1.0), (lambda: alpha("glyph_A08"), .95), (lambda: warm(1), 1.15),
+             (lambda: alpha("glyph_B06"), 1.0), (lambda: alpha("glyph_A07"), .9), (lambda: stage(3), 1.05),
+             (lambda: warm(3), 1.15), (lambda: alpha("glyph_B03"), 1.0), (lambda: alpha("glyph_A13"), 1.0),
+             (lambda: alpha("glyph_B07"), 1.0)]
+
+
+def glyph_ring(size=1216, view=304, r0=124.0, h_units=17.0):
+    """Glyphenring wie das Siegel im Discord-Icon: sechzehn Zeichen der Hausschrift in gleichem Abstand,
+    oben nach außen gestellt. Kein Schriftband, kein plain hand."""
     px = size / view
-    canvas = Image.new("L", (size, size), 0)
-    for i, (a, hu) in enumerate(seq):
+    canvas = np.zeros((size, size), np.float32)
+    n = len(ICON_RING)
+    for i, (make, rel) in enumerate(ICON_RING):
+        a = make()
         im = Image.fromarray((a * 255).astype(np.uint8))
-        sc = hu * px / im.height
+        longest = max(im.width, im.height)
+        sc = h_units * rel * px / longest
         im = im.resize((max(1, round(im.width * sc)), max(1, round(im.height * sc))), Image.LANCZOS)
-        ang = i * 360 / len(seq)
+        ang = i * 360 / n
         rot = im.rotate(-ang, resample=Image.BICUBIC, expand=True)
         cx = size / 2 + r0 * px * math.sin(math.radians(ang))
         cy = size / 2 - r0 * px * math.cos(math.radians(ang))
-        layer = Image.new("L", (size, size), 0)
-        layer.paste(rot, (round(cx - rot.width / 2), round(cy - rot.height / 2)))
-        canvas = Image.fromarray(np.maximum(np.asarray(canvas), np.asarray(layer)))
-    gold(np.asarray(canvas).astype(np.float32) / 255).save(OUT / "ring.png", optimize=True)
+        x0, y0 = round(cx - rot.width / 2), round(cy - rot.height / 2)
+        A = np.asarray(rot).astype(np.float32) / 255
+        canvas[y0:y0 + A.shape[0], x0:x0 + A.shape[1]] = np.maximum(canvas[y0:y0 + A.shape[0], x0:x0 + A.shape[1]], A)
+    gold(canvas).save(OUT / "ring.png", optimize=True)
 
 
 if __name__ == "__main__":

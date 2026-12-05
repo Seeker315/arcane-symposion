@@ -149,13 +149,14 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .seal-wrap .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring .ink{fill:none;stroke:#ffe096;stroke-opacity:.42;stroke-width:.8}
 .ring .ink.faint{stroke-opacity:.26}
-.seal-wrap .score{position:absolute;inset:0;opacity:.7}
+.seal-wrap .score{position:absolute;inset:0;opacity:.62}
+.ring .dots{fill:none;stroke:var(--ink-ring);stroke-opacity:.35;stroke-width:1;stroke-linecap:round;stroke-dasharray:0 4.2}
 .seal-wrap .score i{position:absolute;inset:0;background:var(--ink-ring);-webkit-mask:url(score/ring.png) center/100% 100% no-repeat;mask:url(score/ring.png) center/100% 100% no-repeat}
 .sigil{background:radial-gradient(circle at 50% 50%,#0d0c22,var(--bg) 72%);transform:translateZ(46px) rotate(45deg)}
 @media(max-width:480px){.seal-wrap{width:260px;height:260px}.sigil{width:116px;height:116px}.sigil svg{width:86px;height:84px}}
 
 /* Die Wandinschrift: nur dort sichtbar, wo das Licht der Hand hinfällt */
-.walls{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;
+.walls{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;
  
  -webkit-mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,62%) var(--my,30%),#000 0,rgba(0,0,0,.55) 30%,transparent 100%),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06));
  mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,62%) var(--my,30%),#000 0,rgba(0,0,0,.55) 30%,transparent 100%),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))}
