@@ -5,6 +5,7 @@
 // bestimmt aus seinem Namen, immer auf derselben Leiter D E Fis A H in reiner Stimmung.
 (()=>{
 const KEY='symposion-sound';
+const ME=document.currentScript,NOTOG=ME&&ME.dataset.toggle==='hidden'; // Rheography-Werkzeuge: eigene Bedienelemente in den Ecken
 const store={get(){try{return localStorage.getItem(KEY)}catch(e){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}}};
 const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
 let on=store.get()!=='off',ac=null,master,dry,verb;
@@ -30,7 +31,7 @@ const btn=document.createElement('button');
 btn.className='snd';btn.type='button';
 btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path class="d" d="M12 6.5 17.5 12 12 17.5 6.5 12Z"/><path class="w" d="M3.2 9a6.5 6.5 0 0 0 0 6M20.8 9a6.5 6.5 0 0 1 0 6" stroke-opacity=".7"/><path class="w" d="M.6 7a10 10 0 0 0 0 10M23.4 7a10 10 0 0 1 0 10" stroke-opacity=".35"/></svg>';
 function label(){btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Sound on. Turn off':'Sound off. Turn on');btn.title=on?'Sound on':'Sound off'}
-label();document.body.appendChild(btn);
+label();if(!NOTOG)document.body.appendChild(btn);
 
 // ---- Klang
 const BASE=293.66; // D4
@@ -66,17 +67,18 @@ btn.addEventListener('click',()=>{on=!on;store.set(on?'on':'off');label();wake()
  btn.classList.remove('ring');void btn.offsetWidth;if(on)btn.classList.add('ring')});
 
 // ---- Was klingt
-const SEL='.top a,footer a,.btn,.inst,.rh-still,main button';
+// Alles, was man klicken kann
+const SEL='a[href],button,summary,[role=button],[role=tab],select,label[for],input[type=checkbox],input[type=radio],input[type=submit],input[type=button],[data-sound]';
 const last=new WeakMap();let lastAny=0;
 function hover(el){const now=performance.now();if(now-(last.get(el)||0)<150||now-lastAny<50)return;last.set(el,now);lastAny=now;const f=noteOf(el);
  if(ac&&ac.state==='running')play('hover',f);else if(!navigator.userActivation||navigator.userActivation.hasBeenActive){wake();ac.resume().then(()=>play('hover',f)).catch(()=>{})}}
 document.addEventListener('pointerover',e=>{if(!on||e.pointerType==='touch')return;const el=e.target.closest(SEL);
- if(el&&!(e.relatedTarget&&el.contains(e.relatedTarget)))hover(el)},{passive:true});
+ if(el&&!el.matches(':disabled,.snd')&&!(e.relatedTarget&&el.contains(e.relatedTarget)))hover(el)},{passive:true});
 document.addEventListener('focusin',e=>{if(!on)return;const el=e.target.closest(SEL);if(el&&el.matches(':focus-visible'))hover(el)});
 // Erste Geste weckt den Klang (Browser erlauben Ton erst danach)
 const first=()=>{if(on)wake()};
 addEventListener('pointerdown',first,{passive:true,capture:true});addEventListener('keydown',first,{capture:true});
-document.addEventListener('click',e=>{if(!on)return;const el=e.target.closest(SEL);if(!el||e.target.closest('.snd'))return;
+document.addEventListener('click',e=>{if(!on)return;const el=e.target.closest(SEL);if(!el||el.matches(':disabled')||e.target.closest('.snd'))return;
  const f=noteOf(el);if(wake())play('click',f);else ac.resume().then(()=>play('click',f)).catch(()=>{});
  if(el.tagName==='A'&&el.origin===location.origin){try{sessionStorage.setItem(KEY+'-arrive',String(noteOf(el)))}catch(_){}}});
 // Ankommen auf der neuen Seite: leiser Nachklang, falls der Browser Ton schon zulässt
