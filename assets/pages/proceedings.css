@@ -2,8 +2,13 @@
 .record{margin:8px auto 96px}
 .record .entry h3{margin:0 0 4px}
 .record .entry h3 a{color:inherit;text-decoration:none;transition:color .3s,text-shadow .3s}
-.record .entry h3 a:hover,.record .entry h3 a:focus-visible{color:#fff;text-shadow:0 0 18px rgba(var(--gold),.35)}
+.record .entry h3 a:hover,.record .entry h3 a:focus-visible{color:#fff;text-shadow:0 0 18px rgba(var(--violet),.5)}
 .record .entry .when{font-size:12px}
 .account .meta{margin:14px 0 0;font-style:italic;color:var(--dim)}
 .prose a:not(.btn){color:rgb(var(--gold))}
 .prose .back{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
+.prose h2{margin-top:2.2em}
+.prose ul.points{list-style:none;margin:0 0 1.2em;padding:0}
+.prose ul.points li{position:relative;padding:0 0 0 1.4em;margin:0 0 .9em}
+.prose ul.points li::before{content:"";position:absolute;left:.15em;top:.62em;width:6px;height:6px;transform:rotate(45deg);border:1px solid rgba(var(--gold),.8)}
+.prose ul.points b{color:var(--ivory);font-weight:600}

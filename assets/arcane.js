@@ -21,7 +21,7 @@ else els.forEach(el=>el.classList.add('on'));
 const root=document.documentElement,cv=document.querySelector('.motes');
 if(!cv||still)return;
 const cx=cv.getContext('2d');let W,H,D,P=[],S=[],t0=performance.now(),run=true;
-const GOLD='255,224,150',VIO='176,166,255',BLUE='150,170,236';
+const GOLD='186,212,255',VIO='184,152,255',BLUE='150,200,255'; // arkane Variante: GOLD trägt Silberblau
 const hand={x:0,y:0,tx:0,ty:0,last:-1e9,glow:0};
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
 function mote(fresh){const top=Math.random()<.55;return{x:top?W*(.5+(Math.random()-.5)*.7):Math.random()*W,y:fresh?Math.random()*H:H+10,
@@ -69,7 +69,7 @@ function f(now){if(!run)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const
  // Funken eines Wirkens
  S=S.filter(s=>(s.life+=dt)<s.dur);
  for(const s of S){s.vx*=1-dt*3;s.vy*=1-dt*3;s.vy-=dt*20;s.x+=s.vx*dt;s.y+=s.vy*dt;const al=(1-s.life/s.dur)*.9;
-  const g=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,5);g.addColorStop(0,`rgba(${GOLD},${al})`);g.addColorStop(1,`rgba(${GOLD},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(s.x,s.y,5,0,7);cx.fill()}
+  const g=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,5);g.addColorStop(0,`rgba(${VIO},${al})`);g.addColorStop(1,`rgba(${VIO},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(s.x,s.y,5,0,7);cx.fill()}
  cx.globalCompositeOperation='source-over';requestAnimationFrame(f)}
 requestAnimationFrame(f);
 })();
