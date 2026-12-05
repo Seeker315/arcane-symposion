@@ -44,6 +44,7 @@ def about():
 <p>We meet on two kinds of evening, the large symposion and the smaller colloquium. <a href="../gatherings/">Gatherings</a> describes both and says when and where the next one is held.</p>
 <p>Between the evenings the argument goes on in letters, rumours and essays.</p></div>
 </section>
+{pano("symposion-i-hall", "The long hall of the Wizard's Sanctum with tall windows and candles, guests in robes scattered across the floor, the green portal glowing at the far end.", "The Wizard's Sanctum, Stormwind, on the evening of the first symposion.", up="../", pos="62% 50%")}
 <section class="split" id="first-evening">
 <header><h2>Your first evening</h2><p>Less is required of you than you fear.</p></header>
 <div class="measure first">
@@ -59,6 +60,7 @@ def about():
 <div><ul class="channels">{chan}</ul>
 <p class="join"><a class="btn" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a></p></div>
 </section>
+{pano("symposion-i-portal", "Guests in robes and armour stand in loose groups beside the violet-ringed portal of the Wizard's Sanctum, one with a staff raised.", "Arcane Symposion I, 27 November 2026.", up="../", pos="30% 50%")}
 <section class="split" id="rules">
 <header><h2>Rules of the Symposion</h2><p>The Symposion asks very little of its guests. What it does ask, it asks in earnest.</p></header>
 <div><ol class="rules">{rules}</ol>

@@ -25,7 +25,7 @@ def home():
 <p class="ooc hero-ooc">(( A World of Warcraft roleplay circle on WoW Forever EU, Alliance. We meet in game and talk on Discord. ))</p>
 <div class="hero-btns"><a class="btn join" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a><a class="btn join quiet" href="about/">Discover the Symposion</a></div>
 </section>
-{ORN}
+{pano("symposion-i-circle", "Some twenty figures in robes stand in a wide circle on the stone floor of the Wizard's Sanctum, before a swirling green portal, while one speaker stands in the light at its centre.", 'The first Arcane Symposion, Wizard\'s Sanctum, Stormwind, 27 November 2026. <a href="proceedings/symposion-i/">Read the account</a>', pos="40% 50%")}
 <section class="split">
 <header><h2>Gatherings</h2><p>Symposia for the great debates, colloquia for the smaller circle.</p></header>
 <div>{coming_block(limit=2)}<p class="more"><a href="gatherings/">All gatherings</a></p></div>
