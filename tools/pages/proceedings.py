@@ -71,19 +71,33 @@ ACCOUNTS = [
 ]
 
 
-def proceedings():
-    items = "\n".join(
+def _entries(accs):
+    return "\n".join(
         f'<article class="entry"><div class="when"><time datetime="{a["iso"]}">{e(a["date"])}</time><small>{e(a["kind"])}</small></div>'
         f'<div><h3><a href="{a["slug"]}/">{e(a["title"])}</a></h3><p class="place">{e(a["place"])}</p><p>{e(a["sub"])}.</p></div></article>'
-        for a in ACCOUNTS)
+        for a in accs)
+
+
+GROUPS = [("Symposion", "symposia", "Symposia", "The large evenings: one question, an open floor."),
+          ("Colloquium", "colloquia", "Colloquia", "The smaller circle: one presenter, one piece of work.")]
+
+
+def proceedings():
+    secs = ""
+    for prefix, sid, head, line in GROUPS:
+        accs = [a for a in ACCOUNTS if a["kind"].startswith(prefix)]
+        if not accs:
+            continue
+        secs += f"""<section class="split" id="{sid}">
+<header><h2>{head}</h2><p>{line}</p></header>
+<div class="ledger">{_entries(accs)}</div>
+</section>
+"""
     body = f"""
 <section class="hero" style="padding-bottom:0"><h1>Proceedings</h1>
 <p class="voice">After each gathering, one of us writes down what was argued and what was left open. Nothing here is settled, and the next table is free to take any of it up again.</p></section>
 {ORN}
-<section class="measure record">
-<div class="ledger">{items}</div>
-</section>
-"""
+{secs}"""
     return page("proceedings/", "Proceedings", "Accounts of the gatherings of the Arcane Symposion.", body, css="proceedings")
 
 
