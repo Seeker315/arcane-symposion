@@ -22,7 +22,7 @@ def home():
 <p class="voice">Before there were schools of magic, there were tables. In Zin-Azshari the Highborne gathered by night to drink, to dispute, and to ask what the arcane is and whence it comes, and no one rose until the question had been turned over from every side. Those halls lie beneath the sea now. The Symposion keeps the custom: one question, an open circle, and the patience to hear a voice one disagrees with. The answers have not yet been found, which is rather the point. We encourage the exchange of many views, and invite every lawful practitioner of the Alliance to take a seat.</p>
 <p class="sig">Magister Ael'tharyn Leywielder, Convener</p>
 </div>
-<p class="ooc hero-ooc">(( A World of Warcraft roleplay circle on WoW Forever EU, Alliance. We meet in game and talk on Discord. ))</p>
+<p class="ooc hero-ooc">A World of Warcraft roleplay circle on WoW Forever EU, Alliance. We meet in game and talk on Discord.</p>
 <div class="hero-btns"><a class="btn join" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a><a class="btn join quiet" href="about/">Discover the Symposion</a></div>
 </section>
 {pano("symposion-i-circle", "Some twenty figures in robes stand in a wide circle on the stone floor of the Wizard's Sanctum, before a swirling green portal, while one speaker stands in the light at its centre.", 'The first Arcane Symposion, Wizard\'s Sanctum, Stormwind, 27 November 2026. <a href="proceedings/symposion-i/">Read the account</a>', pos="40% 50%")}

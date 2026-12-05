@@ -54,7 +54,7 @@ def _day(d):
 
 def _entry(g, up, past, hide=False):
     d = _start(g)
-    small = e(g["kind"]) if past else f"{d:%H:%M}\u00a0server time\u00a0(CET)"
+    small = e(g["kind"]) if past else f"{d:%H:%M}\u00a0CET, server\u00a0time"
     acc = (f' <a href="{up}{g["account"]}">Read the account</a>' if g.get("account") else "")
     return (f'<article class="entry{" past" if past else ""}" data-start="{g["start"]}" data-kind="{e(g["kind"])}"{" hidden" if hide else ""}>'
             f'<div class="when"><time datetime="{g["start"]}">{_day(d)}</time><small>{small}</small></div>'
@@ -78,7 +78,7 @@ def coming_block(up="", limit=None, now=None):
     return (f'<div class="coming" data-coming{f" data-max={limit}" if limit else ""}>'
             f'<div class="ledger"{"" if has else " hidden"}>{items}</div>'
             f'<div class="empty"{" hidden" if has else ""}><p>The next question is being chosen.</p>'
-            f'<p class="ooc">(( The vote runs on <a href="{e(DISCORD)}" rel="noopener">Discord</a>. ))</p></div></div>')
+            f'<p class="ooc">The vote runs on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p></div></div>')
 
 
 # Nachträgliche Korrektur im Browser: seit dem Build vergangene Termine wandern zu
@@ -103,7 +103,7 @@ def gatherings():
     body = f"""
 <section class="hero" style="padding-bottom:0"><h1>Gatherings</h1>
 <p class="voice">Where and when the Symposion next sits.</p>
-<p class="ooc measure intro-ooc">(( Every gathering is also a Discord event. Times are server time (CET). Just turn up in game; no sign-up is needed unless a gathering says otherwise. New here? Read <a href="../about/#first-evening">your first evening</a>. ))</p></section>
+<p class="ooc measure intro-ooc">Every gathering is also a Discord event. Times are server time (CET). Just turn up in game; no sign-up is needed unless a gathering says otherwise. New here? Read <a href="../about/#first-evening">your first evening</a>.</p></section>
 {ORN}
 <section class="split">
 <header><h2>Coming</h2><p>The next gatherings, soonest first.</p></header>
@@ -116,7 +116,7 @@ def gatherings():
 <section class="split">
 <header><h2>How we gather</h2></header>
 <div class="ledger">
-<div class="entry"><div class="when">Symposion</div><div><h3>The large evening</h3><p>An open debate on one question. Anyone may step forward and speak; everyone else is welcome to listen.</p><p class="ooc">(( The question is chosen by vote on Discord. ))</p></div></div>
+<div class="entry"><div class="when">Symposion</div><div><h3>The large evening</h3><p>An open debate on one question. Anyone may step forward and speak; everyone else is welcome to listen.</p><p class="ooc">The question is chosen by vote on Discord.</p></div></div>
 <div class="entry"><div class="when">Colloquium</div><div><h3>The smaller circle</h3><p>One presenter and a few seats, for a topic that needs room to breathe.</p></div></div>
 </div>
 </section>

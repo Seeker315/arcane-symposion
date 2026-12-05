@@ -13,7 +13,7 @@ def rheography():
 <a class="rh-still" href="projection/"><img src="assets/projection-still.webp" width="1280" height="720" loading="lazy" alt="The Weave as a lattice of light, folded and spread above a violet crystal, with the words of the fourth chapter beneath it"></a>
 <p class="measure">The Projection shows how the Weave takes shape from a single working, why it folds, and why a ley line is a consequence that can be reckoned rather than a mystery to be stumbled upon. It runs of itself, chapter by chapter, and hands the Weave to you at the end.</p>
 <div class="rh-acts"><a class="btn" href="projection/">Watch the projection</a></div>
-<p class="ooc">(( About four minutes. Best on a large screen and in full screen: press F once it runs. <a href="projection/?show">Presenter mode</a> hides the controls, as shown at the colloquium. ))</p>
+<p class="ooc">About four minutes. Best on a large screen and in full screen: press F once it runs. <a href="projection/?show">Presenter mode</a> hides the controls, as shown at the colloquium.</p>
 </div>
 </section>
 <section class="split" id="board">
@@ -31,16 +31,16 @@ def rheography():
 <p>Wherever you feel a line beneath you, note the place and what you sensed. If you cannot feel one, look for what gathers near it: herbs said to drink the arcane, such as mageroyal, fadeleaf or dreamfoil; arcane crystal, touched ore, the water of a moonwell. Old Highborne ruins and mage towers are worth a visit too, since nobody built them at random.</p></div>
 <div><h3>Where to send it</h3>
 <p>Write a letter in character to Magister Ael'tharyn Leywielder.</p>
-<p class="ooc">(( Or post it in #letter-correspondence on <a href="{e(DISCORD)}" rel="noopener">our Discord</a>, or whisper Aeltharyn Leywielder in game. Either way, give the zone and the two numbers your map shows, in this form: ))</p>
-<p class="rh-fmt">(( Zone, 12.3, 45.6 ))</p></div>
+<p class="ooc">Or post it in #letter-correspondence on <a href="{e(DISCORD)}" rel="noopener">our Discord</a>, or whisper Aeltharyn Leywielder in game. Either way, give the zone and the two numbers your map shows, in this form:</p>
+<p class="rh-fmt">Zone, 12.3, 45.6</p></div>
 </div>
 </section>
 <section class="split" id="register">
 <header><h2>The Sealed Register</h2></header>
 <div>
-<p class="measure">The Board shows only courses, never where to dig. The places themselves are kept in a register under seal.</p>
+<p class="measure">The Board shows only courses, never where to dig. The exact places of the readings are kept in a register under seal.</p>
+<p class="ooc">Opened with the word given in character at Colloquium I.</p>
 <div class="rh-acts"><a class="btn quiet" href="board/siegel/">Open the register</a></div>
-<p class="ooc">The exact places of the readings. (( Opened with the word given in character at Colloquium I. ))</p>
 </div>
 </section>
 <section class="split" id="foundations">

@@ -12,17 +12,6 @@ RULES = [
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
 
-CHANNELS = [
-    ("announcements", "Dates, places, and the vote on the next question."),
-    ("character-profiles", "Introduce your character, before the first evening or after it."),
-    ("interview-with-the-symposion", "One question, many answers, all in character."),
-    ("lorediscussion", "Debates on lore, for whatever the evenings leave unsettled."),
-    ("lf-rp", "Find a partner for a smaller scene. Pick up the Open for RP role to be pinged."),
-    ("letter-correspondence", "Letters between characters."),
-    ("hearsay", "What is whispered in Dalaran. True or otherwise."),
-    ("publications", "Treatises and essays, written in character."),
-    ("proceedings", "The account of each gathering, with room underneath to disagree with it."),
-]
 
 
 def about():
@@ -33,7 +22,6 @@ def about():
         return x
     rules = "".join(f'<li><span class="n">{ROMAN[i]}</span><div><h3>{e(t)}</h3><p>{rule_text(i, x)}</p></div></li>'
                     for i, (t, x) in enumerate(RULES))
-    chan = "".join(f'<li><span class="ch">#{e(c)}</span><span class="what">{e(t)}</span></li>' for c, t in CHANNELS)
     body = f"""
 <section class="hero" style="padding-bottom:0"><h1>About</h1>
 <p class="voice">You do not need to be an expert. You need a question.</p></section>
@@ -48,17 +36,12 @@ def about():
 <section class="split" id="first-evening">
 <header><h2>Your first evening</h2><p>Less is required of you than you fear.</p></header>
 <div class="measure first">
-<p>Bring a character who can reach the Mage Quarter. <span class="ooc">(( WoW Forever EU, Alliance. Neutral characters are welcome. The Horde cannot reach Stormwind or Dalaran, so we cannot host it. Everything is in English. ))</span></p>
-<p>The place of each evening is given with it on <a href="../gatherings/">Gatherings</a>.</p>
-<p>To speak, step forward into the circle. Listening is just as welcome, and most of us began that way. <span class="ooc">(( Out-of-character remarks go in double brackets, like these. ))</span></p>
+<p>Bring a character who can reach the Mage Quarter. The place of each evening is given with it on <a href="../gatherings/">Gatherings</a>.</p>
+<p>To speak, step forward into the circle. Listening is just as welcome, and most of us began that way.</p>
 <p>Nobody will test what you know, and coming once commits you to nothing.</p>
-<p>When a symposion ends, the next question is put to a vote. <span class="ooc">(( The vote runs on Discord. ))</span></p>
+<p>When a symposion ends, the next question is put to a vote.</p>
+<p class="ooc">WoW Forever EU, Alliance, everything in English. Neutral characters are welcome; the Horde cannot reach Stormwind or Dalaran, so we cannot host it. Out-of-character remarks in chat go in double brackets. The vote on the next question runs on Discord.</p>
 </div>
-</section>
-<section class="split">
-<header><h2>Between the evenings</h2><p class="ooc">(( Channels on the Symposion's Discord. ))</p></header>
-<div><ul class="channels">{chan}</ul>
-<p class="join"><a class="btn" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a></p></div>
 </section>
 {pano("symposion-i-portal", "Guests in robes and armour stand in loose groups beside the violet-ringed portal of the Wizard's Sanctum, one with a staff raised.", "Arcane Symposion I, 27 November 2026.", up="../", pos="30% 50%")}
 <section class="split" id="rules">
@@ -71,9 +54,9 @@ def about():
 <div class="measure">
 <p>The Convener is Magister Ael'tharyn Leywielder, who keeps the Symposion's calendar, its rules and, when required, its peace.</p>
 <p>Write to the Magister with questions; with an evening you would like to hold with us, or to invite us to (rule V); with a work of your own you wish to place before the Symposion; and with any dispute (rule VII).</p>
-<p class="ooc">(( Whisper Aeltharyn Leywielder in game, without the apostrophe, or join our Discord and ask there. There is no e-mail address and no form. ))</p>
-<p class="join"><a class="btn" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a></p>
 <p>The Magister answers every letter but does not go looking for them. Those who wait to be addressed first have so far waited in vain.</p>
+<p class="ooc">Whisper Aeltharyn Leywielder in game, without the apostrophe, or join our Discord and ask there. There is no e-mail address and no form.</p>
+<p class="join"><a class="btn" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a></p>
 </div>
 </section>
 <section class="split">
@@ -82,7 +65,7 @@ def about():
 </section>
 <section class="split privacy" id="privacy">
 <header><h2>Privacy</h2></header>
-<div class="measure"><p class="ooc">(( This site sets no cookies, runs no trackers and loads nothing from other servers. It is hosted on GitHub Pages, which keeps the usual server logs. Links to Discord and Google Drive follow those services' own rules. ))</p></div>
+<div class="measure"><p class="ooc">This site sets no cookies, runs no trackers and loads nothing from other servers. It is hosted on GitHub Pages, which keeps the usual server logs. Links to Discord and Google Drive follow those services' own rules.</p></div>
 </section>
 """
     return page("about/", "About",
