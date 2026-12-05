@@ -20,8 +20,8 @@
 <link rel="icon" href="../../favicon-32.png?v=d53c6326" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=e3cab5fe">
-<link rel="stylesheet" href="../../assets/header.css?v=2520a022">
+<link rel="stylesheet" href="../../assets/site.css?v=73cedd15">
+<link rel="stylesheet" href="../../assets/header.css?v=a3770a3e">
 <link rel="stylesheet" href="../../assets/pages/proceedings.css?v=926dc10e">
 </head>
 <body data-page="proceedings">
@@ -82,7 +82,8 @@
 <script>(()=>{const d=document.querySelector('nav .more details');if(!d)return;
 document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=false});
 d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
-d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.open=false});})();</script>
+d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.open=false});})();
+(()=>{const t=document.querySelector('.top');if(!t)return;const f=()=>t.classList.toggle('stuck',scrollY>8);f();addEventListener('scroll',f,{passive:true})})();</script>
 <script src="../../assets/arcane.js?v=043569ea" defer></script>
 <script src="../../assets/sound.js?v=fba8a8dd" defer></script>
 </body>
