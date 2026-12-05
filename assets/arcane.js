@@ -41,7 +41,6 @@ function cast(x,y){const s=document.createElement('i');s.className='bloom';s.set
  for(let i=0;i<12;i++){const a=Math.random()*6.283,v=40+Math.random()*110;S.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,dur:.6+Math.random()*.7})}}
 
 // Siegel neigt sich zur Hand
-const seal=document.querySelector('.seal-wrap');
 
 let lastVar='';
 
@@ -52,9 +51,7 @@ function f(now){if(!run)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const
  const ease=1-Math.exp(-dt*(idle?.8:5));hand.x+=(hand.tx-hand.x)*ease;hand.y+=(hand.ty-hand.y)*ease;
  hand.glow+=((idle?.55:1)-hand.glow)*(1-Math.exp(-dt*2));
  const v=`${hand.x.toFixed(0)}|${hand.y.toFixed(0)}`;
- if(v!==lastVar){lastVar=v;root.style.setProperty('--mx',hand.x.toFixed(0)+'px');root.style.setProperty('--my',hand.y.toFixed(0)+'px');root.style.setProperty('--lr',(220+120*hand.glow).toFixed(0)+'px');
-  if(seal){const r=seal.getBoundingClientRect(),sx=(hand.x-(r.left+r.width/2))/W,syy=(hand.y-(r.top+r.height/2))/H;
-   if(r.bottom>0){seal.style.setProperty('--ry',(sx*16).toFixed(2)+'deg');seal.style.setProperty('--rx',(-syy*16).toFixed(2)+'deg')}}}
+ if(v!==lastVar){lastVar=v;root.style.setProperty('--mx',hand.x.toFixed(0)+'px');root.style.setProperty('--my',hand.y.toFixed(0)+'px');root.style.setProperty('--lr',(220+120*hand.glow).toFixed(0)+'px');}
  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
  // Fäden: erst leise violett, dann im Licht der Hand golden
  // Staub: im Umkreis der Hand kreist er und wird heller
