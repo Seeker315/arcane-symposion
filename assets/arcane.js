@@ -21,7 +21,7 @@ else els.forEach(el=>el.classList.add('on'));
 // Ihr Licht legt die Wandinschrift frei, lässt den Staub kreisen und neigt das Siegel.
 const root=document.documentElement,cv=document.querySelector('.motes');
 if(!cv||still)return;
-const cx=cv.getContext('2d');let W,H,D,P=[],S=[],t0=performance.now(),run=true;
+const cx=cv.getContext('2d');let W,H,D,P=[],t0=performance.now(),run=true;
 const GOLD='186,212,255',VIO='184,152,255',BLUE='150,200,255'; // arkane Variante: GOLD trägt Silberblau
 const hand={x:0,y:0,tx:0,ty:0,last:-1e9,glow:0};
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
@@ -31,17 +31,26 @@ size();hand.x=hand.tx=W*.62;hand.y=hand.ty=H*.3;
 const N=Math.round(Math.min(90,W*H/16000));for(let i=0;i<N;i++)P.push(mote(true));
 addEventListener('resize',size);
 document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){t0=performance.now();requestAnimationFrame(f)}});
-addEventListener('pointermove',e=>{hand.tx=e.clientX;hand.ty=e.clientY;hand.last=performance.now()},{passive:true});
-addEventListener('pointerdown',e=>{if(e.button)return;hand.tx=hand.x=e.clientX;hand.ty=hand.y=e.clientY;hand.last=performance.now();cast(e.clientX,e.clientY)},{passive:true});
+// Arkane Partikel folgen dem Mauszeiger (nur feiner Zeiger, nicht auf Touch): ein leiser Schweif, der sich einrollt und verlischt
+const fine=matchMedia('(pointer:fine)').matches,TR=[],ptr={x:0,y:0,px:null,py:null};
+addEventListener('pointermove',e=>{hand.tx=e.clientX;hand.ty=e.clientY;hand.last=performance.now();
+ if(fine&&e.pointerType!=='touch'){ptr.x=e.clientX;ptr.y=e.clientY;if(ptr.px===null){ptr.px=ptr.x;ptr.py=ptr.y}}},{passive:true});
+addEventListener('pointerleave',()=>{ptr.px=null},{passive:true});
+function trail(dt){
+ if(ptr.px!==null){let dx=ptr.x-ptr.px,dy=ptr.y-ptr.py,d=Math.hypot(dx,dy);
+  while(d>=9&&TR.length<90){const k=9/d;ptr.px+=dx*k;ptr.py+=dy*k;dx=ptr.x-ptr.px;dy=ptr.y-ptr.py;d=Math.hypot(dx,dy);
+   const a=Math.random()*6.283,sp=4+Math.random()*10;
+   TR.push({x:ptr.px+(Math.random()-.5)*6,y:ptr.py+(Math.random()-.5)*6,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-6,
+    r:.6+Math.random()*1.3,life:0,dur:.8+Math.random()*.9,spin:(Math.random()<.5?-1:1)*(1.2+Math.random()*1.6),c:Math.random()<.68?GOLD:VIO})}}
+ for(let i=TR.length-1;i>=0;i--){const t=TR[i];if((t.life+=dt)>t.dur){TR.splice(i,1);continue}
+  const c=Math.cos(t.spin*dt),s=Math.sin(t.spin*dt),vx=t.vx*c-t.vy*s;t.vy=t.vx*s+t.vy*c;t.vx=vx;   // rollt sich ein
+  t.vx*=1-dt*.8;t.vy*=1-dt*.8;t.x+=t.vx*dt;t.y+=t.vy*dt;
+  const u=t.life/t.dur,al=Math.sin(Math.PI*Math.min(1,u*1.6+.15))*.55*(1-u*.4),rr=t.r*4;
+  const g=cx.createRadialGradient(t.x,t.y,0,t.x,t.y,rr);g.addColorStop(0,`rgba(${t.c},${al})`);g.addColorStop(1,`rgba(${t.c},0)`);
+  cx.fillStyle=g;cx.beginPath();cx.arc(t.x,t.y,rr,0,7);cx.fill()}}
+addEventListener('pointerdown',e=>{if(e.button)return;hand.tx=hand.x=e.clientX;hand.ty=hand.y=e.clientY;hand.last=performance.now()},{passive:true});
 addEventListener('scroll',()=>root.style.setProperty('--sy',scrollY+'px'),{passive:true});
 
-// Ein kleines Wirken: der Funke der Hausschrift (freie Kraft) blüht auf, Funken stieben
-function cast(x,y){const s=document.createElement('i');s.className='bloom';s.setAttribute('aria-hidden','true');
- s.style.setProperty('--x',x+'px');s.style.setProperty('--y',y+'px');
- document.body.appendChild(s);setTimeout(()=>s.remove(),1200);
- for(let i=0;i<12;i++){const a=Math.random()*6.283,v=40+Math.random()*110;S.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,dur:.6+Math.random()*.7})}}
-
-// Siegel neigt sich zur Hand
 
 let lastVar='';
 
@@ -64,10 +73,7 @@ function f(now){if(!run)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const
   const al=Math.min(1,.55*tw*Math.max(0,fade)+near*.6),rr=p.r*(4+near*3);
   const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,rr);g.addColorStop(0,`rgba(${p.c},${al})`);g.addColorStop(1,`rgba(${p.c},0)`);
   cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,rr,0,7);cx.fill()}
- // Funken eines Wirkens
- S=S.filter(s=>(s.life+=dt)<s.dur);
- for(const s of S){s.vx*=1-dt*3;s.vy*=1-dt*3;s.vy-=dt*20;s.x+=s.vx*dt;s.y+=s.vy*dt;const al=(1-s.life/s.dur)*.9;
-  const g=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,5);g.addColorStop(0,`rgba(${VIO},${al})`);g.addColorStop(1,`rgba(${VIO},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(s.x,s.y,5,0,7);cx.fill()}
+ trail(dt);
  cx.globalCompositeOperation='source-over';requestAnimationFrame(f)}
 requestAnimationFrame(f);
 })();

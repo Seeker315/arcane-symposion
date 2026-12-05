@@ -49,7 +49,7 @@ def page(slug, title, desc, body, script="", css=None):
 <link rel="preload" href="{up}assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css?v={v("assets/site.css")}">{css_link}
 </head>
-<body>
+<body data-page="{slug.strip("/").split("/")[0] or "home"}">
 <div class="walls" aria-hidden="true"></div>
 <canvas class="motes" aria-hidden="true"></canvas>
 <header class="top">

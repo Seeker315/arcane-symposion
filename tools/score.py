@@ -1,7 +1,7 @@
 """Bilder aus der echten Hausschrift, für Glyphenring ums Siegel, Wandinschrift und Wirken.
 Quelle: tools/score-src/*.png, gesetzt vom Leywielder-Tablett (Seeker315/aeltharyn, partiturCanvas)
 aus den Formeln der bekannten Zauber. Keine plain hand, keine erfundenen Zeichen.
-Aufruf: python3 tools/score.py  (schreibt assets/score/ring.png, walls.png, funke.png)"""
+Aufruf: python3 tools/score.py  (schreibt assets/score/ring.png, walls-line.png, walls-glyphs.png, funke.png)"""
 import math, pathlib
 import numpy as np
 from PIL import Image
@@ -78,12 +78,17 @@ def ring(size=1216, view=304, r0=124.0):
 def walls(w=1600, h=1150, k=2):
     """Wandinschrift: wenige große Formeln, wie Zeilen an einer Saalwand. Nahtlos kachelbar."""
     T = np.zeros((h * k, w * k), np.float32)
+    L = np.zeros_like(T)   # nur die Linien, damit sie sich zuerst ziehen und die Zeichen danach geschrieben werden
     place = [("Arcane_Missiles", 120, 150, .44), ("Conjure_Water", 860, 330, .38), ("Blizzard", 60, 560, .40),
              ("Reading", 1080, 760, .42), ("Frost_Nova", 330, 930, .36), ("Candle", 980, 40, .34)]
     for name, x, y, sc in place:
         a = Image.fromarray((alpha(name) * 255).astype(np.uint8))
         a = a.resize((int(a.width * sc * k / 1), int(a.height * sc * k / 1)), Image.LANCZOS)
         A = np.asarray(a).astype(np.float32) / 255
+        cnt = (A > .5).sum(axis=1)
+        rows = cnt > .45 * cnt.max()
+        rows = rows | np.roll(rows, 1) | np.roll(rows, -1)
+        AL = A * rows[:, None]
         for dx in (-w, 0, w):
             for dy in (-h, 0, h):
                 X0, Y0 = (x + dx) * k, (y + dy) * k
@@ -91,7 +96,9 @@ def walls(w=1600, h=1150, k=2):
                 xe, ye = min(T.shape[1], X0 + A.shape[1]), min(T.shape[0], Y0 + A.shape[0])
                 if xe > xs and ye > ys:
                     T[ys:ye, xs:xe] = np.maximum(T[ys:ye, xs:xe], A[ys - Y0:ye - Y0, xs - X0:xe - X0])
-    gold(T).save(OUT / "walls.png", optimize=True)
+                    L[ys:ye, xs:xe] = np.maximum(L[ys:ye, xs:xe], AL[ys - Y0:ye - Y0, xs - X0:xe - X0])
+    gold(L).save(OUT / "walls-line.png", optimize=True)
+    gold(np.clip(T - L, 0, 1)).save(OUT / "walls-glyphs.png", optimize=True)
 
 
 def funke():
