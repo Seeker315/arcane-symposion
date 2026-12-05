@@ -136,7 +136,8 @@ footer .line{font:500 11px/1.8 var(--display);letter-spacing:.24em;text-transfor
 .entry p a{color:rgb(var(--gold));white-space:nowrap}
 .btn.join{min-height:52px;padding:0 30px;font-size:13px}
 nav a.navjoin{color:rgb(var(--gold))}
-@media(min-width:961px) and (max-width:1240px){nav a{letter-spacing:.14em}.top{gap:14px}}
+@media(min-width:961px){nav ul{flex-wrap:nowrap}nav a,.mark{white-space:nowrap}}
+@media(min-width:961px) and (max-width:1240px){nav a{letter-spacing:.12em}nav ul{gap:4px clamp(12px,1.8vw,30px)}.top{gap:14px}}
 nav a.navjoin:hover{color:var(--ivory);text-shadow:0 0 14px rgba(var(--gold),.4)}
 .quiet-sec h2{font-size:22px;color:var(--soft)}
 
