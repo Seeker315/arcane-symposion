@@ -19,8 +19,7 @@ def home():
 <div class="seal-wrap">{hero_circle()}<div class="sigil" role="img" aria-label="The seal of the Symposion: a kylix beneath a crescent moon">{SEAL}</div></div>
 <h1>The Arcane Symposion</h1>
 <div class="origin">
-<p class="voice">Before there were schools of magic, there were tables. In Zin-Azshari, long before Dalaran raised its first spire, the Highborne gathered by night to drink, to dispute, and to ask what the arcane is and whence it comes. A single question was set in the middle of the table, and no one rose until it had been turned over from every side. It is said the first such evening was held on the shore of the Well itself, and that the water listened.</p>
-<p class="voice">Those halls lie beneath the sea now, and with them, very nearly, the habit of asking. The Symposion keeps the custom: one question, an open circle, and the patience to hear a voice one disagrees with. The wine has improved since. The answers have not yet been found, which is rather the point.</p>
+<p class="voice">Before there were schools of magic, there were tables. In Zin-Azshari the Highborne gathered by night to drink, to dispute, and to ask what the arcane is and whence it comes, and no one rose until the question had been turned over from every side. Those halls lie beneath the sea now. The Symposion keeps the custom: one question, an open circle, and the patience to hear a voice one disagrees with. The answers have not yet been found, which is rather the point.</p>
 <p class="sig">Magister Ael'tharyn Leywielder, Convener</p>
 </div>
 <p class="ooc hero-ooc">(( A World of Warcraft roleplay circle on WoW Forever EU, Alliance. We meet in game and talk on Discord. ))</p>
