@@ -87,7 +87,7 @@ addEventListener('pointerdown',first,{passive:true,capture:true});addEventListen
 // verklingt; der volle Nachklang kommt erst auf der neuen Seite, wenn sie wirklich da ist.
 function leaves(e,el){if(el.tagName!=='A'||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return false;
  if(el.target&&el.target!=='_self'||el.hasAttribute('download'))return false;
- const h=el.getAttribute('href')||'';if(!h||h[0]==='#')return false;
+ const h=el.getAttribute('href');if(h===null||h[0]==='#')return false; // href="" lädt die Seite neu, gilt also als Wechsel
  return !(el.origin===location.origin&&el.pathname===location.pathname&&el.search===location.search&&el.hash)}
 document.addEventListener('click',e=>{if(!on)return;const el=e.target.closest(SEL);if(!el||el.matches(':disabled')||e.target.closest('.snd'))return;
  const f=noteOf(el),go=leaves(e,el),k=go?'tap':'click';
