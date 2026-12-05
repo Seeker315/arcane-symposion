@@ -31,7 +31,6 @@ size();hand.x=hand.tx=W*.62;hand.y=hand.ty=H*.3;
 const N=Math.round(Math.min(90,W*H/16000));for(let i=0;i<N;i++)P.push(mote(true));
 addEventListener('resize',size);
 document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){t0=performance.now();requestAnimationFrame(f)}});
-<<<<<<< HEAD
 // Arkane Partikel folgen dem Mauszeiger (nur feiner Zeiger, nicht auf Touch): ein leiser Schweif, der sich einrollt und verlischt
 const fine=matchMedia('(pointer:fine)').matches,TR=[],ptr={x:0,y:0,px:null,py:null};
 addEventListener('pointermove',e=>{hand.tx=e.clientX;hand.ty=e.clientY;hand.last=performance.now();
@@ -52,14 +51,6 @@ function trail(dt){
 addEventListener('pointerdown',e=>{if(e.button)return;hand.tx=hand.x=e.clientX;hand.ty=hand.y=e.clientY;hand.last=performance.now()},{passive:true});
 addEventListener('scroll',()=>root.style.setProperty('--sy',scrollY+'px'),{passive:true});
 
-=======
-addEventListener('pointermove',e=>{hand.tx=e.clientX;hand.ty=e.clientY;hand.last=performance.now()},{passive:true});
-addEventListener('pointerdown',e=>{if(e.button)return;hand.tx=hand.x=e.clientX;hand.ty=hand.y=e.clientY;hand.last=performance.now()},{passive:true});
-addEventListener('scroll',()=>root.style.setProperty('--sy',scrollY+'px'),{passive:true});
-
-
-// Siegel neigt sich zur Hand
->>>>>>> origin/main
 
 let lastVar='';
 
@@ -82,10 +73,7 @@ function f(now){if(!run)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const
   const al=Math.min(1,.55*tw*Math.max(0,fade)+near*.6),rr=p.r*(4+near*3);
   const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,rr);g.addColorStop(0,`rgba(${p.c},${al})`);g.addColorStop(1,`rgba(${p.c},0)`);
   cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,rr,0,7);cx.fill()}
-<<<<<<< HEAD
  trail(dt);
-=======
->>>>>>> origin/main
  cx.globalCompositeOperation='source-over';requestAnimationFrame(f)}
 requestAnimationFrame(f);
 })();
