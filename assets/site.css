@@ -7,6 +7,7 @@
 @font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond-Italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 
 :root{
+ --ink-ring:rgb(var(--gold));--ink-walls:rgb(var(--gold));--ink-spark:var(--lilac,rgb(var(--gold)));
  color-scheme:dark;
  --bg:#030307;--panel:#08081a;
  --ink:#ece4cf;--ivory:#f6edd5;--soft:#b7b1c2;--dim:#8a8799;
@@ -148,18 +149,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .seal-wrap .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring .ink{fill:none;stroke:#ffe096;stroke-opacity:.42;stroke-width:.8}
 .ring .ink.faint{stroke-opacity:.26}
-.seal-wrap .score{position:absolute;inset:0;width:100%;height:100%;opacity:.7;filter:drop-shadow(0 2px 6px rgba(255,224,150,.25))}
+.seal-wrap .score{position:absolute;inset:0;opacity:.7}
+.seal-wrap .score i{position:absolute;inset:0;background:var(--ink-ring);-webkit-mask:url(score/ring.png) center/100% 100% no-repeat;mask:url(score/ring.png) center/100% 100% no-repeat}
 .sigil{background:radial-gradient(circle at 50% 50%,#0d0c22,var(--bg) 72%);transform:translateZ(46px) rotate(45deg)}
 @media(max-width:480px){.seal-wrap{width:260px;height:260px}.sigil{width:116px;height:116px}.sigil svg{width:86px;height:84px}}
 
 /* Die Wandinschrift: nur dort sichtbar, wo das Licht der Hand hinfällt */
 .walls{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;
- background:url(score/walls.png) 0 calc(var(--sy,0px) * -.12)/1600px 1150px;
+ 
  -webkit-mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,62%) var(--my,30%),#000 0,rgba(0,0,0,.55) 30%,transparent 100%),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06));
  mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,62%) var(--my,30%),#000 0,rgba(0,0,0,.55) 30%,transparent 100%),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))}
 
 /* Ein Wirken beim Klick: ein Kreis blüht auf und verlischt */
-.bloom{position:fixed;left:0;top:0;width:66px;height:85px;margin:-42px 0 0 -33px;pointer-events:none;z-index:3}
+.walls::before{content:"";position:absolute;inset:0;background:var(--ink-walls);-webkit-mask:url(score/walls.png) 0 calc(var(--sy,0px) * -.12)/1600px 1150px repeat;mask:url(score/walls.png) 0 calc(var(--sy,0px) * -.12)/1600px 1150px repeat}
+.bloom{position:fixed;left:0;top:0;width:66px;height:85px;margin:-42px 0 0 -33px;pointer-events:none;z-index:3;background:var(--ink-spark);-webkit-mask:url(score/funke.png) center/contain no-repeat;mask:url(score/funke.png) center/contain no-repeat}
 
 /* Überschriften bekommen eine eingeritzte Linie, Einträge eine Goldader beim Überfahren */
 .split>header h2::after{content:"";display:block;width:64px;height:1px;margin-top:16px;background:linear-gradient(90deg,rgba(var(--gold),.85),rgba(var(--gold),0))}
@@ -187,7 +190,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
  @keyframes write{from{--w:0deg}to{--w:360deg}}
  .seal-wrap .score{-webkit-mask-image:conic-gradient(#000 var(--w),transparent 0);mask-image:conic-gradient(#000 var(--w),transparent 0)}
  .bloom{animation:bloom 1.1s cubic-bezier(.16,1,.3,1) forwards}
- @keyframes bloom{from{opacity:1;transform:translate(var(--x),var(--y)) scale(.3);filter:drop-shadow(0 0 0 rgba(255,224,150,0))}40%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6);filter:drop-shadow(0 4px 12px rgba(255,224,150,.6))}}
+ @keyframes bloom{from{opacity:1;transform:translate(var(--x),var(--y)) scale(.3);}40%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6)}}
  .js .split>header h2::after{transform:scaleX(0);transform-origin:left;transition:transform 1.6s .3s cubic-bezier(.16,1,.3,1)}
  .js .on>header h2::after{transform:none}
  .sigil{animation:sealin 2.2s .9s cubic-bezier(.16,1,.3,1) both,breathe 7s 2.6s ease-in-out infinite}

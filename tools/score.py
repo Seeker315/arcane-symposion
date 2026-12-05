@@ -9,7 +9,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "score-src"
 OUT = ROOT / "assets" / "score"
-GOLD = (255, 224, 150)
+INK = (255, 255, 255)   # nur Maske: die Farbe kommt aus dem CSS (--ink-ring, --ink-walls, --ink-spark)
 
 
 def alpha(name):
@@ -24,7 +24,7 @@ def line_row(a):
 def gold(a):
     h, w = a.shape
     img = np.zeros((h, w, 4), np.uint8)
-    img[:, :, 0], img[:, :, 1], img[:, :, 2] = GOLD
+    img[:, :, 0], img[:, :, 1], img[:, :, 2] = INK
     img[:, :, 3] = np.clip(a * 255, 0, 255).astype(np.uint8)
     return Image.fromarray(img, "RGBA")
 

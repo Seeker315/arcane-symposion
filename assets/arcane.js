@@ -35,8 +35,7 @@ addEventListener('pointerdown',e=>{if(e.button)return;hand.tx=hand.x=e.clientX;h
 addEventListener('scroll',()=>root.style.setProperty('--sy',scrollY+'px'),{passive:true});
 
 // Ein kleines Wirken: der Funke der Hausschrift (freie Kraft) blüht auf, Funken stieben
-const FUNKE=new URL('score/funke.png',document.currentScript?document.currentScript.src:location.href).href;
-function cast(x,y){const s=document.createElement('img');s.src=FUNKE;s.alt='';s.className='bloom';s.setAttribute('aria-hidden','true');
+function cast(x,y){const s=document.createElement('i');s.className='bloom';s.setAttribute('aria-hidden','true');
  s.style.setProperty('--x',x+'px');s.style.setProperty('--y',y+'px');
  document.body.appendChild(s);setTimeout(()=>s.remove(),1200);
  for(let i=0;i<12;i++){const a=Math.random()*6.283,v=40+Math.random()*110;S.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,dur:.6+Math.random()*.7})}}
