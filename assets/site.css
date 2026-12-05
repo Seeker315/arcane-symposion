@@ -261,3 +261,9 @@ section[id]{scroll-margin-top:32px}
 .ooc a:hover{color:var(--lilac)}
 p.ooc+p.ooc{margin-top:8px}
 .hero .ooc{display:inline-block;text-align:left;max-width:70ch}
+
+/* Fußleiste: auf breiten Schirmen eine Zeile, enger gesetzt */
+footer .footnav{gap:6px 14px;letter-spacing:.16em}
+@media(min-width:1000px){footer .footnav{flex-wrap:nowrap;justify-content:space-between;white-space:nowrap}}
+footer .footnav{gap:4px 20px}
+@media(min-width:1000px){footer .footnav{gap:0}footer .footnav a:not(:last-child)::after{content:"\00B7";margin-left:14px;color:var(--dim)}}
