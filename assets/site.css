@@ -269,3 +269,4 @@ footer .line span{white-space:nowrap}
 .voice,.measure>p,.sig{text-wrap:pretty}
 .split>header p,.hero>.voice,.sig{text-wrap:balance}
 .pano{margin:56px auto 84px}
+footer,footer.sitefoot{align-items:baseline}
