@@ -31,11 +31,11 @@ img{display:block;max-width:100%}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto;padding:22px max(4vw,16px)}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 14px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--ivory)}
 .mark svg{width:30px;height:30px;flex:none}
-nav ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
+nav ul{display:flex;gap:4px clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
 nav a{font:500 12px/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:8px 0;display:block;transition:color .3s,text-shadow .3s}
 nav a:hover{color:var(--ivory)}
 nav a[aria-current=page]{color:rgb(var(--gold));text-shadow:0 0 14px rgba(var(--gold),.4)}
-@media(max-width:760px){.top{flex-direction:column;gap:6px;padding-block:14px}nav ul{justify-content:center;gap:4px 16px}nav a{padding:7px 0;letter-spacing:.18em}nav a.navjoin{padding:7px 12px}}
+@media(max-width:960px){.top{flex-direction:column;gap:6px;padding-block:14px}nav ul{justify-content:center;gap:4px 16px}nav a{padding:7px 0;letter-spacing:.18em}}
 
 /* Satzspiegel */
 main{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -136,8 +136,9 @@ footer .line{font:500 11px/1.8 var(--display);letter-spacing:.24em;text-transfor
 .ooc{font-size:16px;color:var(--dim)}
 .entry p a{color:rgb(var(--gold));white-space:nowrap}
 .btn.join{min-height:52px;padding:0 30px;font-size:13px}
-nav a.navjoin{color:rgb(var(--gold));border:1px solid rgba(var(--gold),.45);padding:8px 14px}
-nav a.navjoin:hover{border-color:rgb(var(--gold))}
+nav a.navjoin{color:rgb(var(--gold))}
+@media(min-width:961px) and (max-width:1240px){nav a{letter-spacing:.14em}.top{gap:14px}}
+nav a.navjoin:hover{color:var(--ivory);text-shadow:0 0 14px rgba(var(--gold),.4)}
 .quiet-sec h2{font-size:22px;color:var(--soft)}
 
 /* Zauber: Lichtkegel, Staub, Siegel, Einblenden. Alles aus, wenn Bewegung reduziert ist. */

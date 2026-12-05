@@ -48,7 +48,7 @@ def page(slug, title, desc, body, script="", css=None):
 <canvas class="motes" aria-hidden="true"></canvas>
 <header class="top">
 <a class="mark" href="{up}">{SEAL}The Arcane Symposion</a>
-<nav aria-label="Main"><ul>{nav}<li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Discord</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join Discord</a></li>{nav}</ul></nav>
 </header>
 <main>
 {body}
