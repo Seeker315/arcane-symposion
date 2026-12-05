@@ -66,6 +66,7 @@ def page(slug, title, desc, body, script="", css=None):
 </footer>
 {script}
 <script src="{up}assets/arcane.js?v={v("assets/arcane.js")}" defer></script>
+<script src="{up}assets/sound.js?v={v("assets/sound.js")}" defer></script>
 </body>
 </html>
 """
