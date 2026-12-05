@@ -7,7 +7,7 @@ RULES = [
     ("Write only your own character.", "No one else's character is yours to move, wound, or decide for. Ask before your story touches someone else's."),
     ("No advertising without leave.", "Guild recruitment, other servers, and promotions require permission first. Event invitations from friends of the Symposion are generally welcome, provided one asks."),
     ("On our Discord, Discord's own rules apply.", "If you are on our Discord, its Community Guidelines and Terms of Service hold there as everywhere. The Symposion has no authority to suspend them, and no wish to."),
-    ("On disputes.", "Concerns go to the Convener in private, not into public channels. The Convener's decision is final, and is reached, as far as possible, with fairness and without haste."),
+    ("On disputes.", "Concerns go to the Convener in private, by whisper or by letter, not before the whole circle. The Convener's decision is final, and is reached, as far as possible, with fairness and without haste."),
 ]
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
