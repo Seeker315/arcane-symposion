@@ -1,6 +1,6 @@
 /* home: seitenspezifische Regeln */
 [hidden]{display:none!important}
-.hero .hero-ooc{max-width:52ch;margin:-14px auto 28px}
+.hero .hero-ooc{max-width:70ch;margin:-14px auto 28px}
 .more{margin:16px 0 0;font-size:17px}
 .more a{color:var(--soft);text-decoration-color:rgba(var(--gold),.4);text-underline-offset:4px}
 .more a:hover{color:var(--ivory)}
@@ -15,7 +15,7 @@
 .asides .lead{font:600 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--gold));margin-right:.3em}
 .asides a{color:var(--ink);text-underline-offset:4px;text-decoration-color:rgba(var(--gold),.45)}
 /* Ael'tharyns Entstehungsgeschichte unter dem Titel */
-.hero .origin{max-width:60ch;margin:0 auto 34px}
+.hero .origin{max-width:min(78ch,100%);margin:0 auto 34px}
 .hero .origin .voice{font-size:21px;line-height:1.62;max-width:none;margin:0 0 16px}
 .hero .origin .sig{margin:20px 0 0;font:600 13px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
 .hero .hero-ooc{margin:0 auto 26px}
