@@ -208,18 +208,15 @@ body[data-page=contact]{--wx:180px;--wy:340px}
  /* Seitenwechsel als Projektion: die alte Anordnung dreht sich weg und verlischt, die neue dreht sich ein,
     kurz ganz sichtbar, dann zieht sich das Licht wieder auf die Hand zurück. Der Inhalt löst sich auf und verdichtet sich neu. */
  @view-transition{navigation:auto}
- .walls{view-transition-name:walls;animation:unveil 3.4s cubic-bezier(.4,0,.2,1) both}
+ .walls{animation:unveil 5.5s cubic-bezier(.4,0,.2,1) both}
  main{view-transition-name:page}
  .top{view-transition-name:top}
- @keyframes unveil{from{--lr:140vmax;opacity:.4}60%{--lr:140vmax;opacity:.34}}
+ @keyframes unveil{from,70%{--lr:140vmax}}
  /* Die Formeln schreiben sich an Ort und Stelle: erst ziehen sich die Linien, dann folgen die Zeichen, von links nach rechts */
- .walls::before{-webkit-mask:url(score/walls-line.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 140px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;-webkit-mask-composite:source-in;mask:url(score/walls-line.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 140px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;mask-composite:intersect;animation:write-in 1.3s .2s cubic-bezier(.45,0,.3,1) both}
- .walls::after{-webkit-mask:url(score/walls-glyphs.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 140px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;-webkit-mask-composite:source-in;mask:url(score/walls-glyphs.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 140px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;mask-composite:intersect;animation:write-in 1.9s .8s cubic-bezier(.4,0,.35,1) both}
+ .walls::before{-webkit-mask:url(score/walls-line.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 24px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;-webkit-mask-composite:source-in;mask:url(score/walls-line.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 24px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;mask-composite:intersect;animation:write-in 2.4s .3s linear both}
+ .walls::after{-webkit-mask:url(score/walls-glyphs.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 48px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;-webkit-mask-composite:source-in;mask:url(score/walls-glyphs.png) var(--wx,0px) calc(var(--wy,0px) + var(--sy,0px) * -.12)/1600px 1150px repeat,linear-gradient(90deg,#000 calc(var(--wl) - 48px),transparent var(--wl)) var(--wx,0px) 0/1600px 100% repeat-x;mask-composite:intersect;animation:write-in 3.4s 1.3s linear both}
  @keyframes write-in{from{--wl:0px}to{--wl:1720px}}
- ::view-transition-group(walls),::view-transition-group(page){animation:none}
- ::view-transition-old(walls){animation:wall-out .6s cubic-bezier(.4,0,.2,1) both}
- ::view-transition-new(walls){animation:none}
- @keyframes wall-out{to{opacity:0}}
+ ::view-transition-group(page){animation:none}
  ::view-transition-old(page){animation:page-out .42s cubic-bezier(.4,0,1,1) both}
  ::view-transition-new(page){animation:page-in 1s .22s cubic-bezier(.16,1,.3,1) both}
  @keyframes page-out{to{opacity:0;filter:blur(6px);transform:scale(.985) translateY(-10px)}}
