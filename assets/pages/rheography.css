@@ -1,1 +1,24 @@
 /* rheography: seitenspezifische Regeln */
+.rh-hero .voice{margin-bottom:18px}
+.rh-by{max-width:52ch;margin:0 auto;color:var(--dim);font-style:italic;font-size:18px}
+
+.rh-still{display:block;margin:0 0 22px;border:1px solid var(--rule);background:#000;box-shadow:0 24px 60px -24px rgba(var(--violet),.35);transition:border-color .4s}
+.rh-still:hover{border-color:rgba(var(--gold),.5)}
+.rh-still img{display:block;width:100%;height:auto}
+.rh-acts{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.ooc a{color:var(--soft)}
+.ooc a:hover{color:rgb(var(--gold))}
+
+/* Mitmachen: der Kern der Seite */
+.rh-add{padding:40px clamp(18px,4vw,48px) 44px;border:1px solid rgba(var(--gold),.32);background:rgba(8,8,26,.55);box-shadow:0 0 60px -20px rgba(var(--gold),.12) inset}
+.rh-add>h2{margin:0 0 16px}
+.rh-add>.measure{font-size:21px}
+.rh-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:30px;padding-top:26px;border-top:1px solid var(--rule)}
+.rh-ways h3{margin:0 0 10px}
+.rh-ways p{margin:0 0 12px;color:var(--soft)}
+.rh-ways .ooc{color:var(--dim)}
+.rh-ways .ooc a{color:var(--soft)}
+.rh-fmt{font:600 clamp(17px,2.2vw,22px)/1.3 var(--display);letter-spacing:.08em;color:rgb(var(--gold))!important;font-variant-numeric:lining-nums;padding:14px 0;margin:6px 0 0!important}
+@media(max-width:760px){.rh-ways{grid-template-columns:1fr}}
+
+#foundations a,#board a:not(.btn),#projection .measure a{color:rgb(var(--gold))}
