@@ -44,7 +44,7 @@ def rheography():
 </div>
 </section>
 <section class="split" id="register">
-<header><h2>The Sealed Register</h2></header>
+<header><h2>The Sealed Register</h2><p>Where the readings were taken.</p></header>
 <div>
 <p class="measure">The Board shows only courses, never where to dig. The exact places of the readings are kept in a register under seal.</p>
 <p class="ooc">Opened with the word given in character at Colloquium I.</p>
@@ -52,7 +52,7 @@ def rheography():
 </div>
 </section>
 <section class="split" id="foundations">
-<header><h2>Foundations and record</h2></header>
+<header><h2>Foundations and record</h2><p>The theory beneath, and the evening it began.</p></header>
 <div>
 <p class="measure">The project rests on <a href="../library/#treatises">A General Theory of the Arcane</a>, the Magister's account of the Weave and of the tension we call the arcane. What was said and asked on the evening is set down in <a href="../proceedings/colloquium-i/">the proceedings of Colloquium I</a>; the evenings to come are listed under <a href="../gatherings/">Gatherings</a>.</p>
 </div>

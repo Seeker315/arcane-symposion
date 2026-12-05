@@ -49,7 +49,7 @@ def footer(up, cls=""):
     foot = "".join(f'<a href="{up}{h}">{l}</a>' for h, l in FOOTER)
     c = f' class="{cls}"' if cls else ""
     return (f'<footer{c}>\n<nav class="footnav" aria-label="Footer">{foot}</nav>\n'
-            '<div class="line">The Arcane Symposion · WoW Forever EU · Alliance</div>\n'
+            '<div class="line"><span>The Arcane Symposion ·</span> <span>WoW Forever EU ·</span> <span>Alliance</span></div>\n'
             '<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>\n</footer>')
 
 

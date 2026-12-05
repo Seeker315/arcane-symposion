@@ -24,7 +24,7 @@ nav summary:hover,nav details[open] summary{color:var(--lilac)}
 nav summary.cur{color:var(--lilac);text-shadow:0 0 14px rgba(var(--violet),.55)}
 nav summary i{width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
 nav details[open] summary i{transform:translateY(1px) rotate(-135deg)}
-nav .drop{position:absolute;right:-18px;top:calc(100% + 10px);z-index:20;display:flex;flex-direction:column;gap:0;min-width:200px;padding:8px 18px;background:rgba(6,6,16,.96);border:1px solid rgba(var(--gold),.28);box-shadow:0 18px 40px -12px rgba(0,0,0,.9),0 10px 30px -14px rgba(var(--violet),.45)}
+nav .drop{position:absolute;will-change:transform;right:-18px;top:calc(100% + 10px);z-index:20;display:flex;flex-direction:column;gap:0;min-width:200px;padding:8px 18px;background:#06060f;border:1px solid rgba(var(--gold),.28);box-shadow:0 18px 40px -12px rgba(0,0,0,.9),0 10px 30px -14px rgba(var(--violet),.45)}
 nav .drop a{padding:11px 0;letter-spacing:.2em}
 nav .drop li+li{border-top:1px solid rgba(var(--gold),.12)}
 @media(max-width:960px){nav .drop{right:50%;transform:translateX(50%)}nav summary{padding:7px 0;letter-spacing:.18em}}
