@@ -6,7 +6,7 @@ ACCOUNTS = [
     dict(slug="colloquium-i", title="A Writing of Currents",
          sub="An account of the first colloquium, on the Leyline Rheography Project, held in Dalaran and hosted by the Silver Covenant",
          date="4 December 2026", iso="2026-12-04", kind="Colloquium I",
-         place="Dalaran", draft=True,
+         place="Dalaran",
          author="Magister Ael'tharyn Leywielder",
          credit="Account by Ael'tharyn Leywielder, drawn from the evening itself · prose written with Claude",
          body="""
