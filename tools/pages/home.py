@@ -32,8 +32,8 @@ def home():
 <div>{latest_account()}<p class="more"><a href="proceedings/">All proceedings</a></p></div>
 </section>
 <section class="asides">
-<p><span class="lead">Now underway:</span> <a href="rheography/">the Leyline Rheography Project</a>. Members are charting the ley lines of Azeroth, one careful reading at a time.</p>
-<p>Treatises, maps and instruments written by members are kept in the <a href="library/">library</a>. Bring your own; there is room on the shelf.</p>
+<p><span class="lead">Now underway:</span> <a href="rheography/">the Leyline Rheography Project</a>. Ael'tharyn is charting where the ley lines run, and every reading brought in moves the estimate.</p>
+<p>Treatises and instruments are kept in the <a href="library/">library</a>. Bring your own; there is room on the shelf.</p>
 </section>
 """
     return page("", "The Arcane Symposion",

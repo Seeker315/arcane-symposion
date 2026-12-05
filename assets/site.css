@@ -1,6 +1,7 @@
 /* The Arcane Symposion
    Welt: ein dunkler Saal in Dalaran, ein einzelner Lichtkegel von oben, Elfenbein und Gold auf Schwarz.
    Eckig, keine runden Kanten. Eine Raute als einziges Ornament. */
+[hidden]{display:none!important}
 @font-face{font-family:Cinzel;src:url(fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond-Italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
