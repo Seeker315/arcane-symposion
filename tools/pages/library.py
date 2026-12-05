@@ -7,15 +7,17 @@ DESC = ("The library of the Arcane Symposion: treatises written in character, "
 def library():
     body = f"""
 <section class="hero" style="padding-bottom:0"><h1>Library</h1>
-<p class="voice">Treatises written in character, and the instruments built beside them. The shelf is mostly Ael'tharyn's for now. It need not stay that way.</p></section>
+<p class="voice">Treatises written in character, and the instruments built beside them, kept by author.</p></section>
 {ORN}
-<section id="treatises" class="split">
-<header><h2>Treatises</h2><p>Long arguments, written in character and set as folios.</p></header>
-<div class="treatises">
+<section id="authors" class="split">
+<header><h2>Authors</h2><p>Those whose work stands on the shelf.</p></header>
+<div>
+<div class="author" id="leywielder"><h3 class="aname">Magister Ael'tharyn Leywielder</h3><p class="arole">Convener of the Symposion</p>
+<h4 class="kind">Treatises</h4>
+<div class="treatises" id="treatises">
 <article class="work">
 <img class="cover" src="../assets/covers/general-theory.jpg" width="150" height="212" alt="Title page of A General Theory of the Arcane">
 <div><h3>A General Theory of the Arcane</h3>
-<div class="meta">Magister Ael'tharyn Leywielder</div>
 <p>Ael'tharyn's account of what magic acts upon: the Weave of every way a thing can be, and the tension that holds it. The theory behind the Projection and the Rheography.</p>
 <div class="acts"><a class="btn" href="{DRIVE_GT}" rel="noopener">Read</a></div>
 <p class="ooc">PDF on Google Drive, about 58 MB</p></div>
@@ -23,18 +25,18 @@ def library():
 <article class="work">
 <div class="cover typeset" role="img" aria-label="Title page of On Sound and Silence"><div class="tp"><b>On Sound<br>and Silence</b><span class="rule" aria-hidden="true"></span><i>A Treatise of the High Order</i><small>Ael'tharyn Leywielder</small></div></div>
 <div><h3>On Sound and Silence</h3>
-<div class="meta">Magister Ael'tharyn Leywielder</div>
 <p>Being an inquiry into the nature of sound, the medium through which it passes, and the arcane means of its governance.</p>
 <div class="acts"><a class="btn" href="{DRIVE_SS}" rel="noopener">Read</a></div>
 <p class="ooc">PDF on Google Drive</p></div>
 </article>
 </div>
-</section>
-<section id="instruments" class="split">
-<header><h2>Instruments</h2><p>Works that are better shown than written.</p></header>
+<h4 class="kind">Instruments</h4>
 <div class="instruments">
 <a class="inst" href="../rheography/"><div><h3>The Leyline Rheography Project</h3><p>The Projection and the board of readings now live with the project itself.</p></div><span class="go">Visit</span></a>
 <a class="inst" href="{AELT}/" rel="noopener"><div><h3>The Leywielder Tablet</h3><p>Choose what a working should do, and the tablet writes its formula in the script of the Weave.</p><p class="ooc">opens on Ael'tharyn's own pages</p></div><span class="go">Open</span></a>
+</div>
+</div>
+<p class="more-voices">More voices to come. The shelf has room.</p>
 </div>
 </section>
 <section id="add" class="split">
