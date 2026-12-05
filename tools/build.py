@@ -3,7 +3,7 @@
 Aufruf: python3 tools/build.py  (die Bilder der Hausschrift: python3 tools/score.py)
 Gemeinsames (Kopf, Menü, Fuß) in tools/common.py, jede Seite in tools/pages/<name>.py."""
 import re
-from common import ROOT, header, v, MORE_JS
+from common import ROOT, header, footer, v, MORE_JS
 from pages import home, gatherings, proceedings, rheography, library, about
 
 PAGES = [home, gatherings, proceedings, rheography, library, about]
@@ -18,7 +18,9 @@ def static_header(slug):
     p = ROOT / slug / "index.html"
     s = p.read_text(encoding="utf-8")
     up = "../" * slug.count("/")
-    css = f'<!--topcss--><link rel="stylesheet" href="{up}assets/header.css?v={v("assets/header.css")}"><!--/topcss-->'
+    # Nach den eigenen Stilen der Seite: Kopf und das Kleid der Website (Farben, Schriften, Knöpfe, OOC, Fuß)
+    css = (f'<!--topcss--><link rel="stylesheet" href="{up}assets/header.css?v={v("assets/header.css")}">'
+           f'<link rel="stylesheet" href="{up}assets/rheography-pages.css?v={v("assets/rheography-pages.css")}"><!--/topcss-->')
     top = f"<!--top-->{header(up, slug)}\n{MORE_JS}<!--/top-->"
     s = re.sub(r'<header class="sitebar">.*?</header>', lambda m: top, s, flags=re.S)
     s = re.sub(r"<!--top-->.*?<!--/top-->", lambda m: top, s, flags=re.S)
@@ -26,6 +28,8 @@ def static_header(slug):
         s = re.sub(r"<!--topcss-->.*?<!--/topcss-->", lambda m: css, s, flags=re.S)
     else:
         s = s.replace("</head>", css + "\n</head>", 1)
+    s = re.sub(r"<!--foot-->.*?<!--/foot-->", lambda m: f"<!--foot-->{footer(up, 'sitefoot')}<!--/foot-->", s, flags=re.S)
+    s = re.sub(r'assets/sound\.js\?v=[0-9a-f]+', f'assets/sound.js?v={v("assets/sound.js")}', s)
     p.write_text(s, encoding="utf-8")
     return slug + "index.html"
 
