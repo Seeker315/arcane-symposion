@@ -11,11 +11,8 @@ if(h&&!still){const txt=h.textContent;h.setAttribute('aria-label',txt);h.classLi
   [...w].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;s.style.animationDelay=(1.0+i++*0.05)+'s';wd.appendChild(s)});
   i++;h.appendChild(wd)})}
 
-// Abschnitte beim Scrollen
-const els=[...document.querySelectorAll('main section, .orn')].filter(el=>!el.classList.contains('hero'));
-els.forEach(el=>{if(!el.classList.contains('orn'))el.setAttribute('data-reveal','')});
-if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(el=>io.observe(el))}
-else els.forEach(el=>el.classList.add('on'));
+// Kein Einblenden beim Scrollen (Seeker 05.12.): alles steht sofort
+document.querySelectorAll('main section, .orn').forEach(el=>el.classList.add('on'));
 
 // Die Hand: folgt Zeiger oder Finger; ohne Zeiger wandert sie langsam selbst durch den Saal.
 // Ihr Licht legt die Wandinschrift frei, lässt den Staub kreisen und neigt das Siegel.
