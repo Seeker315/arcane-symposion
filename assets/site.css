@@ -140,20 +140,57 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
  background:radial-gradient(ellipse 58% 62% at 50% -8%,rgba(118,108,224,.24) 0%,rgba(40,36,92,.10) 48%,transparent 76%) no-repeat}
 .motes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .top,main,footer{position:relative;z-index:1}
-.seal-wrap{position:relative;width:260px;height:260px;margin:0 auto 26px;display:grid;place-items:center}
-.seal-wrap .ring{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-@media(max-width:480px){.seal-wrap{width:220px;height:220px}}
+.seal-wrap{position:relative;width:320px;height:320px;margin:0 auto 22px;display:grid;place-items:center;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.seal-wrap .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring .ink{fill:none;stroke:#ffe096;stroke-opacity:.42;stroke-width:.8}
+.ring .ink.faint{stroke-opacity:.26}
+.ring .g,.ring .nd{fill:none;stroke:#ffe096;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.78}
+.ring .fill{fill:#ffe096;stroke:none;fill-opacity:.78}
+.ring .nd{fill:var(--bg);stroke-opacity:.9}
+.outer,.inner{transform-box:fill-box;transform-origin:center}
+.sigil{background:radial-gradient(circle at 50% 50%,#0d0c22,var(--bg) 72%);transform:translateZ(46px) rotate(45deg)}
+@media(max-width:480px){.seal-wrap{width:260px;height:260px}.sigil{width:116px;height:116px}.sigil svg{width:86px;height:84px}}
+
+/* Die Wandinschrift: nur dort sichtbar, wo das Licht der Hand hinfällt */
+.walls{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42;
+ background:url(inscription.svg) 0 calc(var(--sy,0px) * -.12)/1400px 1000px;
+ -webkit-mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,62%) var(--my,30%),#000 0,rgba(0,0,0,.55) 30%,transparent 100%),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06));
+ mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,62%) var(--my,30%),#000 0,rgba(0,0,0,.55) 30%,transparent 100%),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))}
+
+/* Ein Wirken beim Klick: ein Kreis blüht auf und verlischt */
+.bloom{position:fixed;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none;z-index:3;overflow:visible}
+.bloom *{fill:none;stroke:#ffe096;stroke-width:1}
+
+/* Überschriften bekommen eine eingeritzte Linie, Einträge eine Goldader beim Überfahren */
+.split>header h2::after{content:"";display:block;width:64px;height:1px;margin-top:16px;background:linear-gradient(90deg,rgba(var(--gold),.85),rgba(var(--gold),0))}
+.entry,.inst{position:relative}
+.entry::after,.inst::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,rgba(var(--gold),.95),rgba(var(--gold),.25) 55%,rgba(var(--gold),0));transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.entry:hover::after,.inst:hover::after{transform:none}
+.inst .go{transition:color .3s,letter-spacing .6s cubic-bezier(.16,1,.3,1)}
+.inst:hover .go{color:rgb(var(--gold));letter-spacing:.3em}
 .btn{position:relative;overflow:hidden}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(var(--gold),.16) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
 .btn:hover::after{transform:translateX(120%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
 
+@media (prefers-reduced-motion:reduce){.walls{-webkit-mask-image:radial-gradient(circle 420px at 62% 22%,rgba(0,0,0,.5),transparent),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06));mask-image:radial-gradient(circle 420px at 62% 22%,rgba(0,0,0,.5),transparent),linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.06))}}
+
 @media (prefers-reduced-motion:no-preference){
  body::before{animation:cone 11s ease-in-out infinite alternate}
  @keyframes cone{from{opacity:.78;transform:scaleX(.97)}to{opacity:1;transform:scaleX(1.03)}}
- .seal-wrap .ring{animation:turn 240s linear infinite,ringin 2.6s cubic-bezier(.16,1,.3,1) both}
+ .outer{animation:turn 240s linear infinite}
+ .inner{animation:turn 170s linear infinite reverse}
  @keyframes turn{to{transform:rotate(360deg)}}
- @keyframes ringin{from{opacity:0;filter:blur(6px)}to{opacity:.9;filter:none}}
- .sigil{animation:sealin 2.2s .35s cubic-bezier(.16,1,.3,1) both,breathe 7s 2.6s ease-in-out infinite}
+ /* Der Kreis zeichnet sich selbst, dann wird die Schrift ringsum gesetzt */
+ .ring .ink{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s var(--d,0s) cubic-bezier(.16,1,.3,1) forwards}
+ @keyframes draw{to{stroke-dashoffset:0}}
+ .ring .g{opacity:0;animation:glyph 1.2s calc(.5s + var(--i) * .045s) cubic-bezier(.16,1,.3,1) forwards}
+ @keyframes glyph{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+ .ring .nd{opacity:0;animation:glyph 1s 1.5s cubic-bezier(.16,1,.3,1) forwards}
+ .bloom{animation:bloom 1.1s cubic-bezier(.16,1,.3,1) forwards}
+ @keyframes bloom{from{opacity:1;transform:translate(var(--x),var(--y)) scale(.25) rotate(-30deg)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.15) rotate(15deg)}}
+ .js .split>header h2::after{transform:scaleX(0);transform-origin:left;transition:transform 1.6s .3s cubic-bezier(.16,1,.3,1)}
+ .js .on>header h2::after{transform:none}
+ .sigil{animation:sealin 2.2s .9s cubic-bezier(.16,1,.3,1) both,breathe 7s 2.6s ease-in-out infinite}
  @keyframes sealin{from{clip-path:inset(50% 0 50% 0);filter:brightness(.2) blur(6px)}to{clip-path:inset(0);filter:none}}
  @keyframes breathe{0%,100%{box-shadow:0 20px 60px -12px rgba(var(--violet),.35),0 0 34px rgba(var(--gold),.07) inset}50%{box-shadow:0 22px 80px -8px rgba(var(--violet),.55),0 0 46px rgba(var(--gold),.16) inset}}
  .sigil svg{animation:kindle 7s 2.6s ease-in-out infinite}
@@ -169,7 +206,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
  .js .orn::before{transform-origin:right}.js .orn::after{transform-origin:left}
  .js .orn i{opacity:0;transition:opacity 1s .2s}
  .js .orn.on::before,.js .orn.on::after{transform:none}.js .orn.on i{opacity:1}
- .hero .voice,.hero .btn,.hero>p{animation:rise 1.8s 1.3s cubic-bezier(.16,1,.3,1) both}
- .hero .btn{animation-delay:1.7s}
+ .hero .voice,.hero .btn,.hero>p{animation:rise 1.8s 1.7s cubic-bezier(.16,1,.3,1) both}
+ .hero .btn{animation-delay:2s}
  @keyframes rise{from{opacity:0;filter:blur(4px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
 }
+
