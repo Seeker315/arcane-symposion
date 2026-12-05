@@ -16,9 +16,9 @@ AELT = "https://seeker315.github.io/aeltharyn"
 DRIVE_GT = "https://drive.google.com/file/d/1OaZ_FRNrJwYB1bRKFwbzDlx5xZFZvl07/view"
 DRIVE_SS = "https://drive.google.com/file/d/1B_tLDK62ZnaPobY9Mwptr5u-EirUbgNt/view"
 
-NAV = [("gatherings/", "Gatherings"), ("proceedings/", "Proceedings"), ("rheography/", "Rheography"),
-       ("library/", "Library"), ("about/", "About")]
-FOOTER = NAV + [("about/#rules", "Rules"), ("about/#contact", "Contact")]
+NAV = [("gatherings/", "Gatherings"), ("about/", "About")]
+MORE = [("proceedings/", "Proceedings"), ("rheography/", "Rheography"), ("library/", "Library")]
+FOOTER = [NAV[0]] + MORE + [NAV[1], ("about/#rules", "Rules"), ("about/#contact", "Contact")]
 
 SEAL = '<svg aria-hidden="true" viewBox="6 4 88 84"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="13" r="12.4" fill="#000"/></mask></defs><circle fill="#dbe3f7" cx="50" cy="20" r="14.5" mask="url(#m)"/><g class="bowl" fill="#b49cff"><path d="M21,47.5 H79 C77.5,59 65.5,67 50,67 C34.5,67 22.5,59 21,47.5 Z"/><path d="M46.6,66 H53.4 L52.4,77 H47.6 Z"/><path d="M36,84 C38,78.5 44,76.5 50,76.5 C56,76.5 62,78.5 64,84 Z"/></g><g class="bowl-h" fill="none" stroke="#b49cff" stroke-width="2.8" stroke-linecap="round"><path d="M24.5,53 C15,55.5 9,51 10.5,45.5 C11.8,41 17.5,41 18.2,45.2"/><path d="M75.5,53 C85,55.5 91,51 89.5,45.5 C88.2,41 82.5,41 81.8,45.2"/></g></svg>'
 
@@ -32,6 +32,11 @@ def page(slug, title, desc, body, script="", css=None):
     nav = "".join(
         f'<li><a href="{up}{href}"{" aria-current=page" if slug.startswith(href) and href else ""}>{label}</a></li>'
         for href, label in NAV)
+    cur = lambda h: " aria-current=page" if slug.startswith(h) else ""
+    in_more = any(slug.startswith(h) for h, _ in MORE)
+    more = "".join(f'<li><a href="{up}{h}"{cur(h)}>{l}</a></li>' for h, l in MORE)
+    nav += (f'<li class="more"><details><summary{" class=cur" if in_more else ""}>More<i aria-hidden="true"></i></summary>'
+            f'<ul class="drop">{more}</ul></details></li>')
     css_link = f'\n<link rel="stylesheet" href="{up}assets/pages/{css}.css?v={v(f"assets/pages/{css}.css")}">' if css else ""
     foot = " · ".join(f'<a href="{up}{h}">{l}</a>' for h, l in FOOTER)
     full = "The Arcane Symposion" if not slug else f"{title} · The Arcane Symposion"
@@ -65,6 +70,10 @@ def page(slug, title, desc, body, script="", css=None):
 <div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>
 </footer>
 {script}
+<script>(()=>{{const d=document.querySelector('nav .more details');if(!d)return;
+document.addEventListener('click',ev=>{{if(d.open&&!d.contains(ev.target))d.open=false}});
+d.addEventListener('keydown',ev=>{{if(ev.key==='Escape'&&d.open){{d.open=false;d.querySelector('summary').focus()}}}});
+d.addEventListener('focusout',ev=>{{if(d.open&&!d.contains(ev.relatedTarget))d.open=false}});}})();</script>
 <script src="{up}assets/arcane.js?v={v("assets/arcane.js")}" defer></script>
 <script src="{up}assets/sound.js?v={v("assets/sound.js")}" defer></script>
 </body>
