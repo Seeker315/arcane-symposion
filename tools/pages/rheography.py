@@ -9,6 +9,12 @@ f.src='projection/?show';f.title='The Projection';f.allow='fullscreen; autoplay'
 st.classList.add('on');st.replaceChildren(f);f.focus()})})();</script>"""
 
 
+# Eigene Link-Vorschau (Bild aus tools/og/card.html, Karte R). Stand der Lesungen hier und im Bild nachziehen.
+OG = {"image": "assets/og-rheography.jpg",
+      "alt": "A globe of the Eastern Kingdoms and Kalimdor with the estimated ley lines between the Sunwell, Dalaran and Karazhan.",
+      "desc": "Whether the ley lines may be known before they are found. Five readings from three regions so far, Kalimdor not yet read. Every reading sharpens the estimate."}
+
+
 def rheography():
     body = f"""
 <section class="hero rh-hero"><h1>The Leyline Rheography Project</h1>
@@ -62,7 +68,7 @@ def rheography():
 """
     return page("rheography/", "The Leyline Rheography Project",
                 "Whether the ley lines may be known before they are found: the projection, the board of readings and the sealed register of the Leyline Rheography Project, and how to add a reading.",
-                body, script=STAGE_JS, css="rheography")
+                body, script=STAGE_JS, css="rheography", og=OG)
 
 
 def files():

@@ -59,7 +59,12 @@ OG_INVITE = ("An open circle for arcane debate on WoW Forever EU. "
              "Every lawful practitioner of the Alliance is invited to take a seat.")
 
 
-def page(slug, title, desc, body, script="", css=None):
+def page(slug, title, desc, body, script="", css=None, og=None):
+    """og: eigene Link-Vorschau, dict mit image (Pfad unter assets/), alt und desc; sonst die der Startseite."""
+    og = og or {}
+    og_img = og.get("image", "assets/og.jpg")
+    og_alt = og.get("alt", "The Arcane Symposion: an open circle for arcane debate on WoW Forever EU, Alliance.")
+    og_desc = og.get("desc", OG_INVITE if not slug else desc)
     depth = slug.count("/")
     up = "../" * depth
     css_link = f'\n<link rel="stylesheet" href="{up}assets/pages/{css}.css?v={v(f"assets/pages/{css}.css")}">' if css else ""
@@ -72,14 +77,14 @@ def page(slug, title, desc, body, script="", css=None):
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
-<meta property="og:description" content="{e(OG_INVITE if not slug else desc)}">
+<meta property="og:description" content="{e(og_desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Arcane Symposion">
 <meta property="og:url" content="{SITE}/{slug}">
-<meta property="og:image" content="{SITE}/assets/og.jpg?v={v("assets/og.jpg")}">
+<meta property="og:image" content="{SITE}/{og_img}?v={v(og_img)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Arcane Symposion: an open circle for arcane debate on WoW Forever EU, Alliance.">
+<meta property="og:image:alt" content="{e(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#030307">
 <link rel="icon" href="{up}favicon.svg?v={v("favicon.svg")}" type="image/svg+xml">
