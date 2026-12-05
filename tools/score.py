@@ -75,6 +75,25 @@ def ring(size=1216, view=304, r0=124.0):
     return (S.shape[0] - Y0) * u, Y0 * u       # Ausdehnung nach innen und außen, in Einheiten
 
 
+def line_mask(A):
+    """Die ganze Linie einer Formel, auch wo sie eine Stufe macht: alles, was mit den Linienzeilen
+    zusammenhängt (Flutfüllung). So wächst sie beim Schreiben ohne Lücke, die erst später gefüllt wird."""
+    from PIL import ImageDraw
+    cnt = (A > .5).sum(axis=1)
+    rows = np.nonzero(cnt > .45 * cnt.max())[0]
+    B = Image.fromarray(np.where(A > .25, 255, 0).astype(np.uint8)).copy()
+    for y in rows:   # nur aus langen waagrechten Strichen säen, nicht aus Zeichen, die zufällig in der Zeile liegen
+        on = np.concatenate([[0], (A[y] > .5).astype(int), [0]])
+        st, en = np.nonzero(np.diff(on) == 1)[0], np.nonzero(np.diff(on) == -1)[0]
+        for a, b in zip(st, en):
+            if b - a >= 60 and B.getpixel((int(a), int(y))) == 255:
+                ImageDraw.floodfill(B, (int(a), int(y)), 128)
+    M = (np.asarray(B) == 128)
+    # weicher Rand: Nachbarn der Linie mitnehmen, damit die Kanten nicht ausfransen
+    M = M | np.roll(M, 1, 0) | np.roll(M, -1, 0) | np.roll(M, 1, 1) | np.roll(M, -1, 1)
+    return M.astype(np.float32)
+
+
 def walls(w=1600, h=1150, k=2):
     """Wandinschrift: wenige große Formeln, wie Zeilen an einer Saalwand. Nahtlos kachelbar."""
     T = np.zeros((h * k, w * k), np.float32)
@@ -85,10 +104,7 @@ def walls(w=1600, h=1150, k=2):
         a = Image.fromarray((alpha(name) * 255).astype(np.uint8))
         a = a.resize((int(a.width * sc * k / 1), int(a.height * sc * k / 1)), Image.LANCZOS)
         A = np.asarray(a).astype(np.float32) / 255
-        cnt = (A > .5).sum(axis=1)
-        rows = cnt > .45 * cnt.max()
-        rows = rows | np.roll(rows, 1) | np.roll(rows, -1)
-        AL = A * rows[:, None]
+        AL = A * line_mask(A)
         for dx in (-w, 0, w):
             for dy in (-h, 0, h):
                 X0, Y0 = (x + dx) * k, (y + dy) * k
