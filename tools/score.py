@@ -170,7 +170,7 @@ def glyph_ring(size=1216, view=304, r0=124.0, h_units=17.0):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    glyph_ring()
+    glyph_ring(r0=126.0, h_units=14.0)
     walls()
     funke()
     for f in sorted(OUT.iterdir()):
