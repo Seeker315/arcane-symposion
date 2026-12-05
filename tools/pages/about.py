@@ -52,9 +52,7 @@ def about():
 <section class="split" id="contact">
 <header><h2>Reaching the Convener</h2></header>
 <div class="measure">
-<p>The Convener is Magister Ael'tharyn Leywielder, who keeps the Symposion's calendar, its rules and, when required, its peace.</p>
-<p>Write to the Magister with questions; with an evening you would like to hold with us, or to invite us to (rule V); with a work of your own you wish to place before the Symposion; and with any dispute (rule VII).</p>
-<p>The Magister answers every letter but does not go looking for them. Those who wait to be addressed first have so far waited in vain.</p>
+<p>The Convener is Magister Ael'tharyn Leywielder. Write to the Magister with a question, an evening you would like to hold with us, or a work you wish to place before the Symposion. Every letter is answered, though none is gone looking for.</p>
 <p class="ooc">Whisper Aeltharyn Leywielder in game, without the apostrophe, or join our Discord and ask there. There is no e-mail address and no form.</p>
 <p class="join"><a class="btn" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a></p>
 </div>
