@@ -42,12 +42,7 @@ def library():
 <div class="measure">
 <p>Write it in character: a treatise, a field report, a letter to the Symposion. Send it in, and the Convener will give it a place on the shelf. Footnotes are welcome; so are dissenting ones.</p>
 <p class="ooc">(( Share it in #publications on our <a href="{e(DISCORD)}" rel="noopener">Discord</a>, as a PDF or a link. ))</p>
-<p class="ooc">(( If AI tools helped with prose, layout or illustrations, say so in the work's credits, as ours do. ))</p>
 </div>
-</section>
-<section class="split quiet-sec">
-<header><h2>Out of character</h2></header>
-<div><p class="ooc measure">(( Each work's text, theory and setting are its author's own. Where AI tools helped with prose, layout or illustrations, the work's credits say so. ))</p></div>
 </section>
 """
     return page("library/", "Library", DESC, body, css="library")
