@@ -61,6 +61,7 @@ const S={
  hover:f=>{tone(f*2,{a:.06,d:.5,peak:.035,send:.8});tone(f*2,{a:.06,d:.5,peak:.03,detune:7,send:.8,pan:.3})},
  click:f=>{const t=ac.currentTime;[[1,.16,2.6],[2.756,.06,1.4],[5.404,.03,.7],[8.933,.012,.35]].forEach(([r,p,d],i)=>{
   tone(f*r,{t,peak:p,d,pan:i%2?.25:-.25});tone(f*r,{t,peak:p*.6,d,detune:4+i*2,pan:i%2?-.2:.2})})},
+ tap:f=>{const t=ac.currentTime;[[1,.12,.45],[2.756,.04,.3],[5.404,.02,.18]].forEach(([r,p,d],i)=>tone(f*r,{t,peak:p,d,send:.25,pan:i%2?.2:-.2}))},
  arrive:f=>{const t=ac.currentTime;tone(f,{t,a:.08,peak:.06,d:2.2,send:.9});tone(f*1.5,{t:t+.1,a:.1,peak:.04,d:2.4,send:.9,pan:.3});tone(f*2,{t:t+.2,a:.12,peak:.03,d:2.6,send:.9,pan:-.3})},
  on:f=>{const t=ac.currentTime;tone(f,{t,peak:.1,d:1.6});tone(f*1.5,{t:t+.14,peak:.09,d:2});tone(f*2,{t:t+.28,peak:.06,d:2.4})},
  off:f=>{const t=ac.currentTime;tone(f*2,{t,peak:.07,d:.9});tone(f*1.5,{t:t+.12,peak:.06,d:.7});tone(f,{t:t+.24,peak:.05,d:.5,send:.2})}};
@@ -82,11 +83,22 @@ document.addEventListener('focusin',e=>{if(!on)return;const el=e.target.closest(
 // Erste Geste weckt den Klang (Browser erlauben Ton erst danach)
 const first=()=>{if(on)wake()};
 addEventListener('pointerdown',first,{passive:true,capture:true});addEventListener('keydown',first,{capture:true});
+// Führt ein Klick auf eine andere Seite, klingt hier nur ein kurzer Anschlag, der vor dem Seitenwechsel
+// verklingt; der volle Nachklang kommt erst auf der neuen Seite, wenn sie wirklich da ist.
+function leaves(e,el){if(el.tagName!=='A'||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return false;
+ if(el.target&&el.target!=='_self'||el.hasAttribute('download'))return false;
+ const h=el.getAttribute('href')||'';if(!h||h[0]==='#')return false;
+ return !(el.origin===location.origin&&el.pathname===location.pathname&&el.search===location.search&&el.hash)}
 document.addEventListener('click',e=>{if(!on)return;const el=e.target.closest(SEL);if(!el||el.matches(':disabled')||e.target.closest('.snd'))return;
- const f=noteOf(el);if(wake())play('click',f);else ac.resume().then(()=>play('click',f)).catch(()=>{});
- if(el.tagName==='A'&&el.origin===location.origin){try{sessionStorage.setItem(KEY+'-arrive',String(noteOf(el)))}catch(_){}}});
-// Ankommen auf der neuen Seite: leiser Nachklang, falls der Browser Ton schon zulässt
-if(on){let f=null;try{f=+sessionStorage.getItem(KEY+'-arrive');sessionStorage.removeItem(KEY+'-arrive')}catch(_){}
- if(f&&!matchMedia('(prefers-reduced-motion: reduce)').matches){wake();ac.resume().then(()=>play('arrive',f/2)).catch(()=>{})}}
+ const f=noteOf(el),go=leaves(e,el),k=go?'tap':'click';
+ if(wake())play(k,f);else ac.resume().then(()=>play(k,f)).catch(()=>{});
+ if(go&&el.origin===location.origin){try{sessionStorage.setItem(KEY+'-arrive',JSON.stringify({f,t:Date.now()}))}catch(_){}}});
+// Ankommen: erst wenn die neue Seite gezeigt wird, nur kurz nach dem Klick, der hierher geführt hat
+function arrive(){let a=null;try{a=JSON.parse(sessionStorage.getItem(KEY+'-arrive'));sessionStorage.removeItem(KEY+'-arrive')}catch(_){}
+ if(!on||!a||!a.f||Date.now()-a.t>6000||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ wake();ac.resume().then(()=>play('arrive',a.f/2)).catch(()=>{})}
+addEventListener('pageshow',e=>{if(ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(LEVEL,ac.currentTime)}arrive()});
+// Beim Verlassen nicht abhacken, sondern in 80 ms ausblenden
+addEventListener('pagehide',()=>{if(ac&&ac.state==='running')master.gain.setTargetAtTime(0,ac.currentTime,.025)});
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else if(on)ac.resume().catch(()=>{})});
 })();
