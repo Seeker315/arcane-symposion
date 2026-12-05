@@ -1,12 +1,13 @@
 // Kristallklang (On Sound and Silence: "glass and crystal ring long and pure").
-// Standardmäßig still. Ein Schalter unten rechts weckt den Ton; die Wahl wird gemerkt.
+// Standardmäßig an (Seeker 05.12.); Browser lassen Ton erst nach dem ersten Klick oder Tastendruck zu.
+// Der Schalter unten rechts stellt ihn ab; die Wahl wird gemerkt.
 // Jedes Element hat seinen eigenen Ton ("every ringing body has a proper note"),
 // bestimmt aus seinem Namen, immer auf derselben Leiter D E Fis A H in reiner Stimmung.
 (()=>{
 const KEY='symposion-sound';
 const store={get(){try{return localStorage.getItem(KEY)}catch(e){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}}};
 const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-let on=store.get()==='on',ac=null,master,dry,verb;
+let on=store.get()!=='off',ac=null,master,dry,verb;
 const LEVEL=.32;
 
 // ---- Schalter
@@ -68,7 +69,7 @@ btn.addEventListener('click',()=>{on=!on;store.set(on?'on':'off');label();wake()
 const SEL='.top a,footer a,.btn,.inst,.rh-still,main button';
 const last=new WeakMap();let lastAny=0;
 function hover(el){const now=performance.now();if(now-(last.get(el)||0)<150||now-lastAny<50)return;last.set(el,now);lastAny=now;const f=noteOf(el);
- if(ac&&ac.state==='running')play('hover',f);else{wake();ac.resume().then(()=>play('hover',f)).catch(()=>{})}}
+ if(ac&&ac.state==='running')play('hover',f);else if(!navigator.userActivation||navigator.userActivation.hasBeenActive){wake();ac.resume().then(()=>play('hover',f)).catch(()=>{})}}
 document.addEventListener('pointerover',e=>{if(!on||e.pointerType==='touch')return;const el=e.target.closest(SEL);
  if(el&&!(e.relatedTarget&&el.contains(e.relatedTarget)))hover(el)},{passive:true});
 document.addEventListener('focusin',e=>{if(!on)return;const el=e.target.closest(SEL);if(el&&el.matches(':focus-visible'))hover(el)});
@@ -76,7 +77,7 @@ document.addEventListener('focusin',e=>{if(!on)return;const el=e.target.closest(
 const first=()=>{if(on)wake()};
 addEventListener('pointerdown',first,{passive:true,capture:true});addEventListener('keydown',first,{capture:true});
 document.addEventListener('click',e=>{if(!on)return;const el=e.target.closest(SEL);if(!el||e.target.closest('.snd'))return;
- wake();play('click',noteOf(el));
+ const f=noteOf(el);if(wake())play('click',f);else ac.resume().then(()=>play('click',f)).catch(()=>{});
  if(el.tagName==='A'&&el.origin===location.origin){try{sessionStorage.setItem(KEY+'-arrive',String(noteOf(el)))}catch(_){}}});
 // Ankommen auf der neuen Seite: leiser Nachklang, falls der Browser Ton schon zulässt
 if(on){let f=null;try{f=+sessionStorage.getItem(KEY+'-arrive');sessionStorage.removeItem(KEY+'-arrive')}catch(_){}
