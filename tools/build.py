@@ -72,6 +72,7 @@ def page(slug, title, desc, body, script=""):
 </footer>
 {script}
 <script src="{up}assets/arcane.js" defer></script>
+<script src="{up}assets/magic.js" defer></script>
 </body>
 </html>
 """
