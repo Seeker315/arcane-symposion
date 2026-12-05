@@ -44,11 +44,19 @@ def header(up, slug):
             f'<nav aria-label="Main"><ul><li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join Discord</a></li>{nav}</ul></nav>\n</header>')
 
 
+def footer(up, cls=""):
+    """Fuß mit Seitenverzeichnis, für jede Seite gleich (auch die Rheography-Seiten, dort mit class sitefoot)."""
+    foot = " · ".join(f'<a href="{up}{h}">{l}</a>' for h, l in FOOTER)
+    c = f' class="{cls}"' if cls else ""
+    return (f'<footer{c}>\n<nav class="footnav" aria-label="Footer">{foot}</nav>\n'
+            '<div class="line">The Arcane Symposion · WoW Forever EU · Alliance</div>\n'
+            '<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>\n</footer>')
+
+
 def page(slug, title, desc, body, script="", css=None):
     depth = slug.count("/")
     up = "../" * depth
     css_link = f'\n<link rel="stylesheet" href="{up}assets/pages/{css}.css?v={v(f"assets/pages/{css}.css")}">' if css else ""
-    foot = " · ".join(f'<a href="{up}{h}">{l}</a>' for h, l in FOOTER)
     full = "The Arcane Symposion" if not slug else f"{title} · The Arcane Symposion"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -74,11 +82,7 @@ def page(slug, title, desc, body, script="", css=None):
 <main>
 {body}
 </main>
-<footer>
-<nav class="footnav" aria-label="Footer">{foot}</nav>
-<div class="line">The Arcane Symposion · WoW Forever EU · Alliance</div>
-<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>
-</footer>
+{footer(up)}
 {script}
 {MORE_JS}
 <script src="{up}assets/arcane.js?v={v("assets/arcane.js")}" defer></script>

@@ -16,13 +16,13 @@
 @font-face{font-family:"Cormorant Garamond";src:url(../../../assets/fonts/CormorantGaramond-Italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 </style>
 <style>
-:root{--bg:#07081a;--ink:#e9e3d2;--soft:#a9a6b8;--dim:#6f6d86;--gold:255,224,150;--rose:246,130,120;--new:150,226,210;--blue:176,196,236;--rule:rgba(226,210,170,.16)}
+:root{--bg:#07081a;--ink:#e3e6f2;--soft:#a9a6b8;--dim:#6f6d86;--gold:172,206,255;--rose:246,130,120;--new:150,226,210;--blue:176,196,236;--rule:rgba(196,206,240,.16)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#15163a 0%,#07081a 60%) fixed;overflow-x:clip}
 .wrap{max-width:760px;margin:0 auto;padding:40px max(4vw,16px) 40px;text-align:center}
 .kicker{font:600 12px/1 Cinzel,serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(var(--blue),.85)}
-h1{font:600 clamp(30px,5.4vw,50px)/1.05 Cinzel,serif;margin:10px 0 10px;letter-spacing:.02em;color:#f3ead2;text-shadow:0 0 28px rgba(150,140,255,.25)}
+h1{font:600 clamp(30px,5.4vw,50px)/1.05 Cinzel,serif;margin:10px 0 10px;letter-spacing:.02em;color:#f3f5fc;text-shadow:0 0 28px rgba(150,140,255,.25)}
 .lede{max-width:56ch;margin:0 auto;color:var(--soft);font-size:19px}
 .seal{width:110px;height:110px;margin:30px auto 18px;border-radius:50%;border:1px solid rgba(var(--gold),.45);display:grid;place-items:center;font:600 34px Cinzel,serif;color:rgba(var(--gold),.9);box-shadow:0 0 40px rgba(var(--gold),.12) inset,0 0 30px rgba(150,140,255,.15);transition:opacity .8s,transform .8s}
 .seal.open{opacity:0;transform:scale(1.3)}
@@ -37,9 +37,9 @@ input:focus{outline:none;border-color:rgba(var(--gold),.6)}
 .reveal{display:block;margin:10px auto 0;padding:4px 8px;border:0;background:none;font:italic 15px 'Cormorant Garamond',Georgia,serif;letter-spacing:0;text-transform:none;color:var(--dim);border-bottom:1px solid var(--rule)}
 .reveal:hover{color:var(--soft)}
 .pwg{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:12px!important;gap:1px;pointer-events:none;overflow:hidden;padding:0 10px}
-.pwg .sp{display:inline-block;overflow:hidden;transition:width .35s ease;filter:drop-shadow(0 0 5px rgba(255,224,150,.35))}
+.pwg .sp{display:inline-block;overflow:hidden;transition:width .35s ease;filter:drop-shadow(0 0 5px rgba(172,206,255,.35))}
 .pwg .sp img{max-width:none;display:block;animation:none}
-.pwg img{height:16px;filter:drop-shadow(0 0 4px rgba(255,224,150,.4));animation:gIn .35s ease both}
+.pwg img{height:16px;filter:drop-shadow(0 0 4px rgba(172,206,255,.4));animation:gIn .35s ease both}
 .pwg i{display:inline-block;width:1px;height:20px;background:rgba(var(--gold),.8);margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes gIn{from{opacity:0;transform:translateY(3px) scale(.8)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
@@ -51,7 +51,7 @@ table.on{opacity:1}
 th{font:600 11px Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--blue),.85);padding:8px 6px;border-bottom:1px solid var(--rule)}
 td{padding:9px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
 td small{display:block;color:var(--dim);font-style:italic;font-size:14px}
-td.c{font-variant-numeric:tabular-nums;white-space:nowrap;color:#f3ead2}
+td.c{font-variant-numeric:tabular-nums;white-space:nowrap;color:#f3f5fc}
 .k{white-space:nowrap}.k i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .note{margin-top:22px;color:var(--soft);font-size:16px;font-style:italic}
 a{color:rgb(var(--blue))}
@@ -70,36 +70,36 @@ td.it{font-size:15px;color:var(--soft)}
 
 /* The Arcane Symposion: narrow head, gold focus, square corners */
 *,*::before,*::after{border-radius:0!important}
-:focus-visible{outline:1px solid rgb(255,224,150)!important;outline-offset:4px}
+:focus-visible{outline:1px solid rgb(172,206,255)!important;outline-offset:4px}
 .sitebar{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:12px 16px;line-height:1.2;position:relative;z-index:7}
-.sitebar .home{font:600 11px/1.2 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(255,224,150);text-decoration:none;align-self:flex-start}
-.sitebar .home:hover{color:#ffefc6}
-.sitebar .crumb{font:15px/1.25 'Cormorant Garamond',Georgia,serif;color:#8a8799}
-.sitebar .crumb a{color:#b7b1c2;text-decoration:none;border-bottom:1px solid rgba(226,210,170,.25)}
-.sitebar .crumb a:hover{color:#f6edd5;border-color:rgba(255,224,150,.6)}
-.sitebar .crumb span{color:#ece4cf}
+.sitebar .home{font:600 11px/1.2 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(172,206,255);text-decoration:none;align-self:flex-start}
+.sitebar .home:hover{color:#c9b8ff}
+.sitebar .crumb{font:15px/1.25 'Cormorant Garamond',Georgia,serif;color:#8b8eab}
+.sitebar .crumb a{color:#b3b7d0;text-decoration:none;border-bottom:1px solid rgba(196,206,240,.25)}
+.sitebar .crumb a:hover{color:#f3f5fc;border-color:rgba(172,206,255,.6)}
+.sitebar .crumb span{color:#e3e6f2}
 
 /* Matched to the Board: the night of the site, gold accent */
-:root{--bg:#030307;--ink:#e6ebe8;--soft:#b7b1c2;--dim:#8a8799;--rule:rgba(226,210,170,.16)}
+:root{--bg:#030307;--ink:#e6ebe8;--soft:#b3b7d0;--dim:#8b8eab;--rule:rgba(196,206,240,.16)}
 html,body{background:#030307}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 38% 70% at 50% -8%,rgba(150,140,255,.16),rgba(120,110,220,.05) 55%,transparent 75%)}
 .sitebar{text-align:left}
 .wrap{position:relative;z-index:1;padding-top:16px}
 .wrap>.kicker{display:none}
-h1{font:500 clamp(32px,5.2vw,56px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#efe6cf;text-shadow:0 0 22px rgba(226,205,150,.35),0 0 2px rgba(255,255,255,.5);margin:12px 0 14px}
+h1{font:500 clamp(32px,5.2vw,56px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#f3f5fc;text-shadow:0 0 22px rgba(172,206,255,.35),0 0 2px rgba(255,255,255,.5);margin:12px 0 14px}
 .lede{font:italic 500 clamp(18px,1.9vw,22px)/1.4 'Cormorant Garamond',Georgia,serif;color:#efe9ff}
 .seal{width:78px;height:78px;margin:44px auto 34px;transform:rotate(45deg)}
 .seal svg{transform:rotate(-45deg)}
 .seal.open{transform:rotate(45deg) scale(1.3)}
 input{background:rgba(3,3,7,.6)}
-input:focus-visible{border-color:rgba(255,224,150,.6)}
+input:focus-visible{border-color:rgba(172,206,255,.6)}
 button{background:rgba(3,3,7,.6)}
 .tabs[hidden],.sort[hidden]{display:none}
-th{color:rgba(255,224,150,.78)}
-a{color:rgb(255,224,150)}
+th{color:rgba(172,206,255,.78)}
+a{color:rgb(172,206,255)}
 .k i{width:8px;height:8px;transform:rotate(45deg)}
 </style>
-<!--topcss--><link rel="stylesheet" href="../../../assets/header.css?v=4c2e61eb"><!--/topcss-->
+<!--topcss--><link rel="stylesheet" href="../../../assets/header.css?v=4c2e61eb"><link rel="stylesheet" href="../../../assets/rheography-pages.css?v=f5b1da43"><!--/topcss-->
 </head>
 <body>
 <!--top--><header class="top">
@@ -114,7 +114,7 @@ d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.op
 <div class="kicker">The Leyline Rheography Project</div>
 <h1>The Sealed Register</h1>
 <p class="lede">Here lie the exact places where the lines were read. They are kept for those who came to the colloquium; speak the word you were given there, and the register opens.</p>
-<div class="seal" id="seal"><svg viewBox="-18 -24 36 62" width="40" height="68" aria-hidden="true" style="filter:drop-shadow(0 0 6px rgba(255,224,150,.35))"><g transform="translate(0,0) scale(1)"><path d="M-15.2,-5 A16,16 0 1,0 15.2,-5 A15.2,15.2 0 1,1 -15.2,-5 Z" fill="#ffe096"/><path d="M4.03,-12.95 A7.6,7.6 0 1,1 -4.03,-12.95" fill="none" stroke="#ffe096" stroke-width="2.6" stroke-linecap="round"/><path d="M-4.6,14 C-4,22 -1,29 0,36 C1,29 4,22 4.6,14 Z" fill="#ffe096"/></g></svg></div>
+<div class="seal" id="seal"><svg viewBox="-18 -24 36 62" width="40" height="68" aria-hidden="true" style="filter:drop-shadow(0 3px 10px rgba(150,200,255,.45))"><g transform="translate(0,0) scale(1)"><path d="M-15.2,-5 A16,16 0 1,0 15.2,-5 A15.2,15.2 0 1,1 -15.2,-5 Z" fill="#b49cff"/><path d="M4.03,-12.95 A7.6,7.6 0 1,1 -4.03,-12.95" fill="none" stroke="#dbe3f7" stroke-width="2.6" stroke-linecap="round"/><path d="M-4.6,14 C-4,22 -1,29 0,36 C1,29 4,22 4.6,14 Z" fill="#b49cff"/></g></svg></div>
 <form id="f"><span class="pwbox"><input id="pw" type="password" autocomplete="off" placeholder="the word" aria-label="the word"><span class="pwg" id="pwg" aria-hidden="true"></span></span><button>Open</button></form>
 <button type="button" class="reveal" id="reveal" aria-pressed="false">Show the letters</button>
 <div class="msg" id="msg"></div>
@@ -122,8 +122,14 @@ d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.op
 <div class="sort" id="sort" hidden>Sort by <button data-s="cont" aria-pressed="true">Continent</button><button data-s="zone" aria-pressed="false">Zone</button></div>
 <table id="t" hidden><thead><tr><th>Continent</th><th>Zone</th><th>Reading</th><th class="hide">Taken</th><th id="lastcol">Against the estimate</th></tr></thead><tbody></tbody></table>
 <p class="note" id="note" hidden>Coordinates as the map of each region shows them. Go there, read the line yourself, and bring back what you find: every confirmed point makes the estimate less of a guess.</p>
-<footer><a href="../">Back to the Board of Readings</a><br>Magister Ael'tharyn Leywielder · The Leyline Rheography Project</footer>
+<p class="back"><a class="btn quiet" href="../">Back to the Board of Readings</a></p>
+<p class="sign">Magister Ael'tharyn Leywielder · The Leyline Rheography Project</p>
 </div>
+<!--foot--><footer class="sitefoot">
+<nav class="footnav" aria-label="Footer"><a href="../../../gatherings/">Gatherings</a> · <a href="../../../proceedings/">Proceedings</a> · <a href="../../../rheography/">Rheography</a> · <a href="../../../library/">Library</a> · <a href="../../../about/">About</a> · <a href="../../../about/#rules">Rules</a> · <a href="../../../about/#contact">Contact</a></nav>
+<div class="line">The Arcane Symposion · WoW Forever EU · Alliance</div>
+<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>
+</footer><!--/foot-->
 <script>
 // Nur Chiffrat: AES-GCM, Schluessel per PBKDF2 aus dem Wort, das beim Kolloquium genannt wird. Das Wort steht nirgends im Repository.
 const SEALED={"v":1,"iter":310000,"salt":"FKvppTqg826OjtD+OfhXOA==","iv":"dvdoF/9m6A8cqgAG","ct":"KRC8Ts0/liMR3fjeM87dN4dYXVjKzwS+UvHMxkDC3p9R1EgjVz00lR4JeZsR93StcMRoNwHzsYlwyRVylNoQdV1pSu1vqSrL5P+R+FA1O/wUKhdaFPHFJs0fhYL/tr5s2S7fmaF2sOSZn3PWsRMngQp9VeKNQ2GsUrMbRcnqCWgjBRB9dL/KEW8jc34Bb/m7k33StDTzGqvAP4fnYQkDWH5v75+e4U+QrM5gmE2YwDURoqbUZIKLHDuSOkj73/f/ogUGcpiy4CA8J/WSSxOl1UBPHKZBEoPIbARGA6jNAfiGSzmho/rpvjk7cpJEp/h/tRT9+H6/z0/AxkWsn5NzoZb9W7vq5eX9q0ORqXAMxdRlmmTGUumCK5XApM7J6spvIHbcUmW1HfH3x+ETUXntdkfwanDs7nUIdfz3hn75Q/TuOyVcRCmDEyTDMKK1o/5PIV3k3wNGpDgr7FurtD6GAbQ2u9KYbKCLn8Pt8QiAN3QN/8NtJSE5fHF5EDrwvOnhW2y9SA6R9zqMcaTlqEBl9Cu90MwWICtR+cbNDaG24wCh9IkLBFLTQ1b4qPV9zdTQyqb1sFpAwqveJ8W1FJJg1y3OP5CTHTi3wk7CT04liCgfVs1GQGBcDEUIBsMGdwcl08Ln/MFwLPstHRU4l6MMf+KUv5akPyBY3D+eKSmIeFFd68iYSUWmZ35ETcGqb7b5VcLFzC3bFG6JnnOELPrVFJ+7eMVxVMVoaK46OGcsTXF3Zd+0KF9oaiELOtAE6kd5YytoO4b7Lnp0kuV8eHRQG1VvCYmV93XREbANBSCv8tRM6gxx84WFG8SFc4DHltWHwPJRtc2pTWn2nOZPRaUxbXLLDmKqvtpADB9O9xg4EsOuWF3usevr3rMCZcg4GeicX1doHg=="};
@@ -161,6 +167,6 @@ document.getElementById('f').addEventListener('submit',async e=>{e.preventDefaul
   const sl=document.getElementById('seal');sl.classList.add('open');setTimeout(()=>sl.style.display='none',800);document.getElementById('f').style.display='none';document.getElementById('reveal').style.display='none';msg.textContent='';const t=document.getElementById('t');t.hidden=false;document.getElementById('sort').hidden=false;document.getElementById('tabs').hidden=false;document.getElementById('note').hidden=false;requestAnimationFrame(()=>t.classList.add('on'))}
  catch(_){msg.className='msg bad';msg.textContent='The seal does not answer to that word.'}});
 </script>
-<script src="../../../assets/sound.js?v=c05db986" data-toggle="hidden" defer></script>
+<script src="../../../assets/sound.js?v=c05db986" defer></script>
 </body>
 </html>

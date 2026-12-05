@@ -137,9 +137,9 @@ body.proj .fig canvas{height:calc(100% - var(--cb) - min(9vh,64px)*1.75 - 92px)!
 #vcta{display:none;margin:16px auto 0;pointer-events:auto}
 body.fin #vcta{display:block;animation:ctaIn 1.6s ease both}
 @keyframes ctaIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-#vcta a.cta{display:inline-block;font:600 13px/1 'Cinzel','Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#ffe096;text-decoration:none;border:1px solid rgba(255,224,150,.5);border-radius:0;padding:12px 20px;background:rgba(10,10,30,.7);box-shadow:0 0 24px rgba(255,224,150,.12)}
+#vcta a.cta{display:inline-block;font:600 13px/1 'Cinzel','Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#acceff;text-decoration:none;border:1px solid rgba(172,206,255,.5);border-radius:0;padding:12px 20px;background:rgba(10,10,30,.7);box-shadow:0 0 24px rgba(172,206,255,.12)}
 #vcta .fmt{margin:0 0 14px;font:15px/1.4 'Cormorant Garamond',Georgia,serif;color:#b9b2d8;text-shadow:0 0 8px #000}#vcta .fmt b{font-weight:500;color:#efe9ff;letter-spacing:.04em}
-#vcta a.cta:hover{background:rgba(255,224,150,.12)}
+#vcta a.cta:hover{background:rgba(172,206,255,.12)}
 #vcta small{display:block;margin-top:9px;font:italic 15px/1.4 'Cormorant Garamond',Georgia,serif;color:#b9b2d8;text-shadow:0 0 8px #000}
 #vcta small a{color:#c9d6f2}
 #theory{position:absolute;left:12px;bottom:9px;max-width:34vw;z-index:4;font:italic 13px 'Cormorant Garamond',Georgia,serif;color:rgba(176,196,236,.55);pointer-events:auto;transition:opacity 1.2s}
@@ -155,8 +155,8 @@ body.pre #foot{opacity:0}
 #pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(150,170,240,.3),rgba(186,206,246,.85));box-shadow:0 0 6px rgba(170,195,240,.5)}
 #ptime{right:12px;bottom:7px;font:12px 'Cormorant Garamond',Georgia,serif;color:rgba(176,196,236,.5);letter-spacing:.06em}
 #title{left:0;right:0;top:5vh;text-align:center;transition:opacity 1.6s}
-#title .t1{font:500 clamp(30px,5.2vw,64px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#efe6cf;text-shadow:0 0 22px rgba(226,205,150,.35),0 0 2px rgba(255,255,255,.5)}
-#title .t2{margin-top:10px;font:500 clamp(12px,1.3vw,16px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(214,196,150,.7)}
+#title .t1{font:500 clamp(30px,5.2vw,64px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#f3f5fc;text-shadow:0 0 22px rgba(172,206,255,.35),0 0 2px rgba(255,255,255,.5)}
+#title .t2{margin-top:10px;font:500 clamp(12px,1.3vw,16px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(179,183,208,.7)}
 #title.out{opacity:0}
 #cbar{width:min(260px,60vw);height:3px;margin:2px auto 11px;background:rgba(176,196,236,.24);border-radius:2px;overflow:hidden;transition:opacity .6s}#cbar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,rgba(160,182,240,.85),rgba(222,232,255,1));box-shadow:0 0 8px rgba(180,205,250,.9)}#voice.out #cbar{opacity:0}
 #glyphs{bottom:30px!important}
@@ -164,14 +164,14 @@ body.pre #foot{opacity:0}
 
 /* The Arcane Symposion: narrow head, gold focus, square corners */
 *,*::before,*::after{border-radius:0!important}
-:focus-visible{outline:1px solid rgb(255,224,150)!important;outline-offset:4px}
+:focus-visible{outline:1px solid rgb(172,206,255)!important;outline-offset:4px}
 .sitebar{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:12px 16px;line-height:1.2;position:relative;z-index:7}
-.sitebar .home{font:600 11px/1.2 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(255,224,150);text-decoration:none;align-self:flex-start}
-.sitebar .home:hover{color:#ffefc6}
-.sitebar .crumb{font:15px/1.25 'Cormorant Garamond',Georgia,serif;color:#8a8799}
-.sitebar .crumb a{color:#b7b1c2;text-decoration:none;border-bottom:1px solid rgba(226,210,170,.25)}
-.sitebar .crumb a:hover{color:#f6edd5;border-color:rgba(255,224,150,.6)}
-.sitebar .crumb span{color:#ece4cf}
+.sitebar .home{font:600 11px/1.2 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(172,206,255);text-decoration:none;align-self:flex-start}
+.sitebar .home:hover{color:#c9b8ff}
+.sitebar .crumb{font:15px/1.25 'Cormorant Garamond',Georgia,serif;color:#8b8eab}
+.sitebar .crumb a{color:#b3b7d0;text-decoration:none;border-bottom:1px solid rgba(196,206,240,.25)}
+.sitebar .crumb a:hover{color:#f3f5fc;border-color:rgba(172,206,255,.6)}
+.sitebar .crumb span{color:#e3e6f2}
 
 .sitebar{position:absolute;top:0;left:0;pointer-events:none;text-shadow:0 0 8px #000,0 0 2px #000}
 .sitebar a{pointer-events:auto}
@@ -179,28 +179,28 @@ body.show .sitebar{display:none}
 body.proj.play .wrap{padding-top:64px}
 @media (max-width:640px){.sitebar{padding:10px 12px;max-width:170px}.sitebar .home{font-size:10px;letter-spacing:.16em}.sitebar .crumb{font-size:14px}}
 /* UI accent: the gold of the site; violet stays as light in the picture */
-:root{--acc:rgb(255,224,150);--bg:#030307}
+:root{--acc:rgb(172,206,255);--bg:#030307}
 body{font-size:18px}
-.dbar{background:rgba(255,224,150,.15)}#dbarI{background:rgb(255,224,150)}
-.dsm{border-color:rgba(255,224,150,.4);color:#ece4cf}
-.dsm[aria-pressed=true]{background:rgb(255,224,150);color:#030307;border-color:rgb(255,224,150)}
-.dk{letter-spacing:.04em;text-transform:none;font-style:italic;font-size:16px;color:rgba(255,224,150,.8)}
-#glyphs button{border-color:rgba(255,224,150,.35);background:rgba(3,3,7,.6);color:#ece4cf}
-#glyphs button:hover{border-color:rgba(255,224,150,.7)}
-#glyphs button[aria-pressed=true]{background:rgba(255,224,150,.85);color:#030307}
-#chapters{border-color:rgba(255,224,150,.3);background:rgba(3,3,7,.94)}
-#chapters button{color:#ece4cf}
-#chapters button b{color:rgba(255,224,150,.75)}
-#chapters button:hover,#chapters button:focus-visible{background:rgba(255,224,150,.1)}
-#chapters button[aria-current=true]{background:rgba(255,224,150,.2)}
-#hint{color:rgba(255,224,150,.75)}
+.dbar{background:rgba(172,206,255,.15)}#dbarI{background:rgb(172,206,255)}
+.dsm{border-color:rgba(172,206,255,.4);color:#e3e6f2}
+.dsm[aria-pressed=true]{background:rgb(172,206,255);color:#030307;border-color:rgb(172,206,255)}
+.dk{letter-spacing:.04em;text-transform:none;font-style:italic;font-size:16px;color:rgba(172,206,255,.8)}
+#glyphs button{border-color:rgba(172,206,255,.35);background:rgba(3,3,7,.6);color:#e3e6f2}
+#glyphs button:hover{border-color:rgba(172,206,255,.7)}
+#glyphs button[aria-pressed=true]{background:rgba(172,206,255,.85);color:#030307}
+#chapters{border-color:rgba(172,206,255,.3);background:rgba(3,3,7,.94)}
+#chapters button{color:#e3e6f2}
+#chapters button b{color:rgba(172,206,255,.75)}
+#chapters button:hover,#chapters button:focus-visible{background:rgba(172,206,255,.1)}
+#chapters button[aria-current=true]{background:rgba(172,206,255,.2)}
+#hint{color:rgba(172,206,255,.75)}
 #ooc{color:rgba(183,177,194,.55)}
-#cbar{background:rgba(255,224,150,.18)}#cbar i{background:rgba(255,224,150,.85);box-shadow:0 0 6px rgba(255,224,150,.45)}
-#pbar{background:rgba(255,224,150,.12)}#pbar i{background:rgba(255,224,150,.7);box-shadow:0 0 6px rgba(255,224,150,.35)}
-#foot a{color:rgba(255,224,150,.8);border-bottom-color:rgba(255,224,150,.35)}#foot a:hover{color:#ffefc6}
-#vcta small a{color:rgb(255,224,150)}
+#cbar{background:rgba(172,206,255,.18)}#cbar i{background:rgba(172,206,255,.85);box-shadow:0 0 6px rgba(172,206,255,.45)}
+#pbar{background:rgba(172,206,255,.12)}#pbar i{background:rgba(172,206,255,.7);box-shadow:0 0 6px rgba(172,206,255,.35)}
+#foot a{color:rgba(172,206,255,.8);border-bottom-color:rgba(172,206,255,.35)}#foot a:hover{color:#c9b8ff}
+#vcta small a{color:rgb(172,206,255)}
 </style>
-<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=4c2e61eb"><!--/topcss-->
+<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=4c2e61eb"><link rel="stylesheet" href="../../assets/rheography-pages.css?v=f5b1da43"><!--/topcss-->
 </head>
 <body class="proj ui">
 <!--top--><header class="top">
@@ -244,12 +244,12 @@ d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.op
 <ellipse class="pulse" cx="20" cy="27" rx="5.2" ry="15" fill="url(#kC)"/>
 <ellipse class="pulse2" cx="20" cy="6" rx="3.5" ry="4" fill="url(#kC)"/>
 <g fill="#ffffff"><path class="tw1" d="M23.2 12 l.5 1.6 1.6 .5 -1.6 .5 -.5 1.6 -.5 -1.6 -1.6 -.5 1.6 -.5z"/><path class="tw2" d="M15.6 34 l.35 1.1 1.1 .35 -1.1 .35 -.35 1.1 -.35 -1.1 -1.1 -.35 1.1 -.35z"/><path class="tw3" d="M31.4 44 l.3 .9 .9 .3 -.9 .3 -.3 .9 -.3 -.9 -.9 -.3 .9 -.3z"/></g></svg>
-<div id="voice" aria-live="polite"><div id="vk"></div><div id="cbar"><i></i></div><p id="vs"></p><p id="vl"></p><div id="vcta"><p class="fmt">For your letter, out of character, the two numbers your map shows: <b>Zone (( 12.3, 45.6 ))</b></p><a class="cta" href="../board/">You may track our progress here</a><small>(( Use the word given in character to open <a href="../board/siegel/">the exact coordinates of the ley lines</a>. ))</small></div></div>
+<div id="voice" aria-live="polite"><div id="vk"></div><div id="cbar"><i></i></div><p id="vs"></p><p id="vl"></p><div id="vcta"><p class="fmt ooc">For your letter, out of character: the two numbers your map shows, as in <b>Zone 12.3, 45.6</b></p><a class="cta" href="../board/">You may track our progress here</a><p class="ooc">Use the word given in character to open <a href="../board/siegel/">the exact coordinates of the ley lines</a>.</p></div></div>
 <div id="hint"></div>
 <div id="title" hidden><div class="t1">The Leyline Rheography Project</div><div class="t2">Magister Ael'tharyn Leywielder</div></div>
 <div id="foot">Magister Ael'tharyn Leywielder <span>·</span> The Leyline Rheography Project <span>·</span> <a href="../../library/#treatises">based on A General Theory of the Arcane</a></div>
 <div id="pbar"><i></i></div><div id="ptime"></div>
-<div id="ooc">(( Set down in character by Ael'tharyn Leywielder. ))</div>
+<div id="ooc">Set down in character by Ael'tharyn Leywielder.</div>
 <div id="chapters" role="menu" aria-label="Chapters" hidden></div>
 <div id="glyphs" role="toolbar" aria-label="Projection controls">
 <button id="gMenu" aria-label="Chapters" aria-expanded="false" title="Chapters (M)">&#9776;</button>
@@ -750,7 +750,7 @@ function drawGlobe(dt){if(!dPaused)GLB.t+=dt*pace;g.setTransform(DPR,0,0,DPR,0,0
  g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.globalCompositeOperation='lighter';
  for(const[ox,oy,rr,c,a,sp]of[[-.35,.25,.7,'110,80,200',.10,.05],[.3,-.2,.6,'60,140,170',.07,.07],[.1,.45,.5,'150,90,190',.06,.04]]){const x=cx+R*(ox+.08*Math.sin(GLB.t*sp)),y=cy+R*(oy+.06*Math.cos(GLB.t*sp*1.3)),n=g.createRadialGradient(x,y,0,x,y,R*rr);n.addColorStop(0,`rgba(${c},${a})`);n.addColorStop(1,`rgba(${c},0)`);g.fillStyle=n;g.fillRect(cx-R,cy-R,2*R,2*R)}
  g.restore();g.globalCompositeOperation='source-over';
- g.strokeStyle='rgba(226,210,170,.22)';g.lineWidth=.8;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke()
+ g.strokeStyle='rgba(196,206,240,.22)';g.lineWidth=.8;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke()
  g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();
  // Laender
  for(const poly of GLAND){const pts=poly.map(P);if(pts.every(q=>q[2]<0))continue;g.beginPath();pts.forEach((q,i)=>{let x=q[0],y=q[1];if(q[2]<0){const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1;x=cx+dx/l*R;y=cy+dy/l*R}i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.fillStyle='rgba(38,35,60,.78)';g.fill();g.strokeStyle='rgba(232,212,160,.10)';g.lineWidth=7;g.stroke();g.strokeStyle='rgba(238,222,180,.6)';g.lineWidth=1;g.stroke()}
@@ -770,7 +770,7 @@ function drawGlobe(dt){if(!dPaused)GLB.t+=dt*pace;g.setTransform(DPR,0,0,DPR,0,0
  // Knoten nacheinander
  for(let i=0;i<GNODES.length;i++){const f=Math.max(0,Math.min(1,GLB.nodes-i));if(f<=0)break;const o=GNODES[i],q=P(o.v);if(q[2]<=0)continue;
   const a=f*Math.min(1,q[2]*2.2),str=o.s===2?1:o.s===1?.75:.42,pp=1+.25*pu*Math.sin(GLB.t*3+i);
-  const col=o.s===0?'190,180,235':'255,224,150',major=['The Sunwell','Dalaran','Karazhan'].includes(o.n);
+  const col=o.s===0?'190,180,235':'172,206,255',major=['The Sunwell','Dalaran','Karazhan'].includes(o.n);
   if(o.k==='stones'){for(let j=0;j<5;j++){const ang=-.9+j*.45,v=gll(o.lo+3.2*Math.sin(ang),o.la-1.6*Math.cos(ang)),r=P(v);if(r[2]<=0)continue;glow(r[0],r[1],4,col,.25*a);g.fillStyle=`rgba(${col},${(.5*a).toFixed(2)})`;g.beginPath();g.moveTo(r[0],r[1]-1.8);g.lineTo(r[0]+1.2,r[1]);g.lineTo(r[0],r[1]+1.8);g.lineTo(r[0]-1.2,r[1]);g.fill()}continue}
   {const sm=major?1:o.d==='n'?.3:.5;glow(q[0],q[1],20*str*pp*sm,col,.32*a*str*sm);glow(q[0],q[1],5*pp,'255,250,235',.55*a*str*sm)}
   if(o.k==='broken'){g.strokeStyle=`rgba(${col},${(.9*a).toFixed(2)})`;g.lineWidth=1.4;g.beginPath();g.arc(q[0],q[1],8,.3,2.6);g.stroke();g.beginPath();g.arc(q[0],q[1],8,3.2,5.9);g.stroke()}
@@ -793,7 +793,7 @@ function drawGlobe(dt){if(!dPaused)GLB.t+=dt*pace;g.setTransform(DPR,0,0,DPR,0,0
   g.globalCompositeOperation='lighter'}
  // Legende
  if((GLB.cand>0||GLB.est>0)&&PRE<=0){g.globalCompositeOperation='source-over';g.font="italic 14px 'Cormorant Garamond',Georgia,serif";g.textAlign='left';const lx=16,ly=24;
-  const it=[['255,224,150','Known knot',0],['150,226,210','Highborne ruin',1],['240,196,160','Mage tower',1],['186,200,250','Moonwell (a question)',1],['220,186,240','Stone circle',1]];if(GLB.est>0)it.push(['232,230,255','Calculated course',2]);
+  const it=[['172,206,255','Known knot',0],['150,226,210','Highborne ruin',1],['240,196,160','Mage tower',1],['186,200,250','Moonwell (a question)',1],['220,186,240','Stone circle',1]];if(GLB.est>0)it.push(['232,230,255','Calculated course',2]);
   it.forEach(([c,t,k],i)=>{const y=ly+i*18;g.fillStyle=`rgba(${c},.9)`;g.strokeStyle=`rgba(${c},.9)`;g.lineWidth=.9;if(k===0){g.beginPath();g.arc(lx+5,y-4,4.5,0,7);g.stroke();g.beginPath();g.arc(lx+5,y-4,1.6,0,7);g.fill()}else if(k===1){g.beginPath();g.arc(lx+5,y-4,4,0,7);g.stroke()}else{g.lineWidth=1.5;g.beginPath();g.moveTo(lx-1,y-4);g.lineTo(lx+12,y-4);g.stroke()}g.fillStyle='rgba(222,214,196,.78)';g.fillText(t,lx+20,y)})}
  g.globalCompositeOperation='source-over';g.globalAlpha=1}
 

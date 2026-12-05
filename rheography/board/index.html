@@ -16,13 +16,13 @@
 @font-face{font-family:"Cormorant Garamond";src:url(../../assets/fonts/CormorantGaramond-Italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 </style>
 <style>
-:root{--bg:#07081a;--ink:#e9e3d2;--soft:#a9a6b8;--dim:#6f6d86;--gold:255,224,150;--rose:246,130,120;--est:186,180,255;--new:150,226,210;--blue:176,196,236;--rule:rgba(226,210,170,.16)}
+:root{--bg:#07081a;--ink:#e3e6f2;--soft:#a9a6b8;--dim:#6f6d86;--gold:172,206,255;--rose:246,130,120;--est:186,180,255;--new:150,226,210;--blue:176,196,236;--rule:rgba(196,206,240,.16)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#15163a 0%,#07081a 60%) fixed;overflow-x:clip}
 .wrap{max-width:1120px;margin:0 auto;padding:28px max(4vw,16px) 40px}
 .kicker{font:600 12px/1 Cinzel,serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(var(--blue),.85)}
-h1{font:600 clamp(30px,5.4vw,54px)/1.05 Cinzel,serif;margin:10px 0 6px;letter-spacing:.02em;color:#f3ead2;text-shadow:0 0 28px rgba(150,140,255,.25)}
+h1{font:600 clamp(30px,5.4vw,54px)/1.05 Cinzel,serif;margin:10px 0 6px;letter-spacing:.02em;color:#f3f5fc;text-shadow:0 0 28px rgba(150,140,255,.25)}
 h2{font:600 15px/1.2 Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(var(--blue),.9);margin:0 0 12px}
 .lede{max-width:64ch;color:var(--soft);font-size:19px;margin:0}
 .sample{margin:18px 0 0;padding:10px 14px;border:1px dashed rgba(var(--rose),.5);border-radius:0;color:rgba(var(--rose),.95);font-style:italic;font-size:16px;max-width:64ch}
@@ -72,8 +72,8 @@ body{background:#030405;font:17px/1.55 'Cormorant Garamond',Georgia,serif}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 38% 70% at 50% -8%,rgba(150,140,255,.16),rgba(120,110,220,.05) 55%,transparent 75%),conic-gradient(from 160deg at 50% -10%,transparent 0deg,rgba(170,160,255,.05) 8deg,transparent 14deg,rgba(170,160,255,.04) 22deg,transparent 30deg,rgba(170,160,255,.05) 38deg,transparent 44deg)}
 .wrap{position:relative;z-index:1}
 header,.wrap>.kicker,.wrap>h1,.wrap>.lede{text-align:center}
-.kicker{font:500 clamp(12px,1.3vw,15px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;color:rgba(214,196,150,.75)}
-h1{font:500 clamp(32px,5.2vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#efe6cf;text-shadow:0 0 22px rgba(226,205,150,.35),0 0 2px rgba(255,255,255,.5);margin:12px 0 14px}
+.kicker{font:500 clamp(12px,1.3vw,15px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;color:rgba(179,183,208,.75)}
+h1{font:500 clamp(32px,5.2vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#f3f5fc;text-shadow:0 0 22px rgba(172,206,255,.35),0 0 2px rgba(255,255,255,.5);margin:12px 0 14px}
 .lede{margin:0 auto;max-width:56ch;font:italic 500 clamp(18px,1.9vw,22px)/1.4 'Cormorant Garamond',Georgia,serif;color:#efe9ff;text-shadow:0 0 14px rgba(169,147,255,.6),0 0 2px rgba(255,255,255,.4)}
 h2,.cont{font:500 13px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#a99bd9}
 
@@ -111,32 +111,32 @@ footer{font:500 12px/1.6 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em
 
 /* The Arcane Symposion: narrow head, gold focus, square corners */
 *,*::before,*::after{border-radius:0!important}
-:focus-visible{outline:1px solid rgb(255,224,150)!important;outline-offset:4px}
+:focus-visible{outline:1px solid rgb(172,206,255)!important;outline-offset:4px}
 .sitebar{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:12px 16px;line-height:1.2;position:relative;z-index:7}
-.sitebar .home{font:600 11px/1.2 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(255,224,150);text-decoration:none;align-self:flex-start}
-.sitebar .home:hover{color:#ffefc6}
-.sitebar .crumb{font:15px/1.25 'Cormorant Garamond',Georgia,serif;color:#8a8799}
-.sitebar .crumb a{color:#b7b1c2;text-decoration:none;border-bottom:1px solid rgba(226,210,170,.25)}
-.sitebar .crumb a:hover{color:#f6edd5;border-color:rgba(255,224,150,.6)}
-.sitebar .crumb span{color:#ece4cf}
+.sitebar .home{font:600 11px/1.2 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(172,206,255);text-decoration:none;align-self:flex-start}
+.sitebar .home:hover{color:#c9b8ff}
+.sitebar .crumb{font:15px/1.25 'Cormorant Garamond',Georgia,serif;color:#8b8eab}
+.sitebar .crumb a{color:#b3b7d0;text-decoration:none;border-bottom:1px solid rgba(196,206,240,.25)}
+.sitebar .crumb a:hover{color:#f3f5fc;border-color:rgba(172,206,255,.6)}
+.sitebar .crumb span{color:#e3e6f2}
 
 /* Site palette: the gold of the Symposion as accent */
-:root{--bg:#030307;--soft:#b7b1c2;--dim:#8a8799;--rule:rgba(226,210,170,.16)}
+:root{--bg:#030307;--soft:#b3b7d0;--dim:#8b8eab;--rule:rgba(196,206,240,.16)}
 html,body{background:#030307}
 body{font-size:18px}
 .wrap{padding-top:12px}
 .wrap>.kicker{display:none}
-h2,.cont{color:rgba(255,224,150,.78)}
-summary{color:rgba(255,224,150,.78)}
-.rp{color:rgb(255,224,150);border-bottom-color:rgba(255,224,150,.4)}
-.globe button{color:#ece4cf;border-color:rgba(255,224,150,.35)}
+h2,.cont{color:rgba(172,206,255,.78)}
+summary{color:rgba(172,206,255,.78)}
+.rp{color:rgb(172,206,255);border-bottom-color:rgba(172,206,255,.4)}
+.globe button{color:#e3e6f2;border-color:rgba(172,206,255,.35)}
 .tabs button{background:rgba(3,3,7,.6)}
-.zones li:hover,.zones li.on{background:rgba(255,224,150,.06)}
+.zones li:hover,.zones li.on{background:rgba(172,206,255,.06)}
 .dot{width:8px;height:8px;transform:rotate(45deg);margin:0 1px}
 .dot.u{transform:none}
 .legend i{height:3px}
 </style>
-<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=4c2e61eb"><!--/topcss-->
+<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=4c2e61eb"><link rel="stylesheet" href="../../assets/rheography-pages.css?v=f5b1da43"><!--/topcss-->
 </head>
 <body>
 <!--top--><header class="top">
@@ -163,7 +163,7 @@ d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.op
    <span><i style="background:rgb(var(--rose))"></i>Estimate moved</span>
    <span><i style="background:rgb(var(--new))"></i>Beyond the estimate</span>
   </div>
-  <div class="sealbtn"><a href="siegel/">To the sealed register</a><small>Exact readings, kept under seal. (( The word was given in character at Colloquium I. ))</small></div>
+  <div class="sealbtn"><a href="siegel/">To the sealed register</a><small>Exact readings, kept under seal.</small><p class="ooc">The word was given in character at Colloquium I.</p></div>
  </div>
  <div>
   <h2 id="ptitle">Points gathered</h2>
@@ -188,8 +188,13 @@ d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.op
  <!-- Namensliste fuer die Praesentation entfernt (Seeker 04.12.) -->
 </div>
 
-<footer>Magister Ael'tharyn Leywielder · The Leyline Rheography Project</footer>
+<p class="sign">Magister Ael'tharyn Leywielder · The Leyline Rheography Project</p>
 </div>
+<!--foot--><footer class="sitefoot">
+<nav class="footnav" aria-label="Footer"><a href="../../gatherings/">Gatherings</a> · <a href="../../proceedings/">Proceedings</a> · <a href="../../rheography/">Rheography</a> · <a href="../../library/">Library</a> · <a href="../../about/">About</a> · <a href="../../about/#rules">Rules</a> · <a href="../../about/#contact">Contact</a></nav>
+<div class="line">The Arcane Symposion · WoW Forever EU · Alliance</div>
+<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>
+</footer><!--/foot-->
 
 <script>
 var GLB={on:0,vis:0,mael:0,nodes:0,pulse:0,t:0,cand:0,est:0,candT:{}};
@@ -261,7 +266,7 @@ function frame(now){const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now
  g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=ease(t/1.5);
  {const h=g.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.08);h.addColorStop(0,'rgba(150,130,240,.16)');h.addColorStop(1,'rgba(120,100,220,0)');g.fillStyle=h;g.beginPath();g.arc(cx,cy,R*1.08,0,7);g.fill()}
  let gr=g.createRadialGradient(cx-R*.28,cy-R*.32,R*.05,cx,cy,R);gr.addColorStop(0,'#1a1838');gr.addColorStop(.55,'#0b0c1e');gr.addColorStop(1,'#04040b');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
- g.strokeStyle='rgba(226,210,170,.22)';g.lineWidth=.8;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+ g.strokeStyle='rgba(196,206,240,.22)';g.lineWidth=.8;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
  g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();
  for(const poly of GLAND){const pts=poly.map(P);if(pts.every(q=>q[2]<0))continue;g.beginPath();pts.forEach((q,i)=>{let x=q[0],y=q[1];if(q[2]<0){const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1;x=cx+dx/l*R;y=cy+dy/l*R}i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.fillStyle='rgba(38,35,60,.8)';g.fill();g.strokeStyle='rgba(238,222,180,.5)';g.lineWidth=1;g.stroke()}
  g.globalCompositeOperation='lighter';g.lineCap='round';g.lineJoin='round';
@@ -276,7 +281,7 @@ function frame(now){const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now
  for(const L of LINES){const m=Math.max(0,Math.ceil(L.n*grow));if(m<2)continue;const fl=.82+.18*Math.sin(t*2.3+L.ph);
   // Status je Punkt nach Ankunft der Lesung
   const ds=[],P2=[],K=[];for(let i=0;i<m;i++){const z=L.zi[i]>=0?Z[L.zi[i]]:null,k=z?ease((t-z.at)/1.4):0;K.push(k);ds.push(k>0?L.st[i]:0);P2.push(L.st[i]===2?lerpN(L.b[i],L.pts[i],k):L.b[i])}
-  let cur=[],cs=ds[0],ck=K[0];const flush=()=>{if(cur.length>1){const col=cs===1?'255,224,150':cs===2?'246,130,120':'186,180,255';const est=(L.s?.55:.28)*fl;if(!cs){let sg=[];for(const p of cur){const q=P(p);if(q[2]>0.02)sg.push([q[0],q[1],q[2],p.u||0]);else{if(sg.length>1)fuzzLine(g,sg,['150,140,255','165,160,255','220,215,255'],est*1.25);sg=[]}}if(sg.length>1)fuzzLine(g,sg,['150,140,255','165,160,255','220,215,255'],est*1.25)}else stroke(cur,col,Math.max(est,ck*(.85+.15*Math.sin(t*3+L.ph))),null,ck>.5,1.6)}};
+  let cur=[],cs=ds[0],ck=K[0];const flush=()=>{if(cur.length>1){const col=cs===1?'172,206,255':cs===2?'246,130,120':'186,180,255';const est=(L.s?.55:.28)*fl;if(!cs){let sg=[];for(const p of cur){const q=P(p);if(q[2]>0.02)sg.push([q[0],q[1],q[2],p.u||0]);else{if(sg.length>1)fuzzLine(g,sg,['150,140,255','165,160,255','220,215,255'],est*1.25);sg=[]}}if(sg.length>1)fuzzLine(g,sg,['150,140,255','165,160,255','220,215,255'],est*1.25)}else stroke(cur,col,Math.max(est,ck*(.85+.15*Math.sin(t*3+L.ph))),null,ck>.5,1.6)}};
   for(let i=0;i<m;i++){if(ds[i]!==cs){cur.push(P2[i]);flush();cur=[P2[i-1]||P2[i]];cs=ds[i];ck=K[i]}else ck=Math.max(ck,K[i]);cur.push(P2[i])}flush();
   const sh=[];for(let i=0;i<m;i++)if(L.st[i]===2&&K[i]>0)sh.push(L.b[i]);if(sh.length>1)stroke(sh,'186,180,255',.4*Math.min(...K.filter((k,i)=>L.st[i]===2&&k>0)),[3,5])}
  for(const N of NEW){const k=ease((t-N.at)/1.6);if(k<=0)continue;const n=N.p.length-1,m=Math.max(1,Math.ceil(n*k)),Q=N.p.map(P);g.lineCap='butt';
@@ -285,11 +290,11 @@ function frame(now){const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now
  // Lichtfunken wandern die Linien entlang
  for(const[sg,col,base,sp]of motes){const n=sg.length;for(let j=0;j<2;j++){const u=((t*.06*sp+j/2+n*.137+sg[0][0]*.001)%1),f=u*(n-1),i=Math.floor(f),q=sg[i],r=sg[Math.min(n-1,i+1)],w=f-i;if(!q)continue;glow(q[0]+(r[0]-q[0])*w,q[1]+(r[1]-q[1])*w,sp>1?8:6,col==='186,180,255'?'235,232,255':col,.5*Math.min(1,base*1.6))}}
  // grosse Knoten: nur Schein, nur drei Namen
- for(const o of GNODES){const q=P(o.v);if(q[2]<=0)continue;const a=Math.min(1,q[2]*2.2)*ease(t/2.5),s=(o.s===2?1:o.s===1?.6:.35)*(1+.18*Math.sin(t*1.7+o.lo)),gk=0;glow(q[0],q[1],16*s,'255,224,150',.3*a*s);glow(q[0],q[1],4,'255,250,235',.5*a*s)}
+ for(const o of GNODES){const q=P(o.v);if(q[2]<=0)continue;const a=Math.min(1,q[2]*2.2)*ease(t/2.5),s=(o.s===2?1:o.s===1?.6:.35)*(1+.18*Math.sin(t*1.7+o.lo)),gk=0;glow(q[0],q[1],16*s,'172,206,255',.3*a*s);glow(q[0],q[1],4,'255,250,235',.5*a*s)}
  g.restore();g.globalCompositeOperation='source-over';g.globalAlpha=1;
  const lab=(x,y,tx,a,col)=>{g.font="italic 15px 'Cormorant Garamond',Georgia,serif";const tw=g.measureText(tx).width,right=x+12+tw>W-4;g.textAlign=right?'right':'left';x=right?x-12:x+12;g.fillStyle=`rgba(0,0,0,${(a*.7).toFixed(2)})`;g.fillText(tx,x+1,y+5);g.fillStyle=`rgba(${col},${a.toFixed(2)})`;g.fillText(tx,x,y+4)};
  if(MODE!=='ley'){const col=MODE==='herb'?'170,222,140':MODE==='ruin'?'240,196,160':'206,176,255';for(const z of Z){const k=SIGN_Z[MODE][z.n];if(!k)continue;const q=P(z.v);if(q[2]<=0.05)continue;const a=Math.min(1,q[2]*2.2),rr=(5+2*k.length)*Math.min(1.6,zm);glow(q[0],q[1],rr*3,col,.18*a);g.strokeStyle=`rgba(${col},${(.75*a).toFixed(2)})`;g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.arc(q[0],q[1],rr,0,7);g.stroke();g.setLineDash([])}}
- for(const o of GNODES){if(!['The Sunwell','Dalaran','Karazhan'].includes(o.n))continue;const q=P(o.v);if(q[2]>0.05)lab(q[0],q[1],o.n,.85*Math.min(1,q[2]*2.2),'255,224,150')}
+ for(const o of GNODES){if(!['The Sunwell','Dalaran','Karazhan'].includes(o.n))continue;const q=P(o.v);if(q[2]>0.05)lab(q[0],q[1],o.n,.85*Math.min(1,q[2]*2.2),'172,206,255')}
  if(focus){const q=P(focus.v);if(q[2]>0.05){g.font="italic 500 17px 'Cormorant Garamond',Georgia,serif";g.textAlign='center';g.fillStyle='rgba(0,0,0,.6)';g.fillText(focus.n,q[0]+1,q[1]-R*Math.sin(RZ)-7);g.fillStyle='rgba(239,233,255,.95)';g.fillText(focus.n,q[0],q[1]-R*Math.sin(RZ)-8)}}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
@@ -332,6 +337,6 @@ document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.cl
  focus=null;tz=1;whole.hidden=true});
 if(document.getElementById('names'))document.getElementById('names').innerHTML=NAMES.map(([n,k])=>`<li>${n} <em>· ${k}</em></li>`).join('');
 </script>
-<script src="../../assets/sound.js?v=c05db986" data-toggle="hidden" defer></script>
+<script src="../../assets/sound.js?v=c05db986" defer></script>
 </body>
 </html>
