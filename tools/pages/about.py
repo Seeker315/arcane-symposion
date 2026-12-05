@@ -7,7 +7,7 @@ RULES = [
     ("Write only your own character.", "No one else's character is yours to move, wound, or decide for. Ask before your story touches someone else's."),
     ("No advertising without leave.", "Guild recruitment, other servers, and promotions require permission first. Event invitations from friends of the Symposion are generally welcome, provided one asks."),
     ("Discord's own laws apply.", "The Discord Community Guidelines and Terms of Service hold here as everywhere. The Symposion has no authority to suspend them, and no wish to."),
-    ("On disputes.", "Concerns go to the Convener by direct message, not into public channels. The Convener's decision is final, and is reached, as far as possible, with fairness and without haste."),
+    ("On disputes.", "Concerns go to the Convener in private, not into public channels. The Convener's decision is final, and is reached, as far as possible, with fairness and without haste."),
 ]
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
@@ -69,7 +69,8 @@ def about():
 <div class="measure">
 <p>The Convener is Magister Ael'tharyn Leywielder, who keeps the Symposion's calendar, its rules and, when required, its peace.</p>
 <p>Write to the Magister with questions; with an evening you would like to hold with us, or to invite us to (rule V); with a work of your own you wish to place before the Symposion; and with any dispute (rule VII).</p>
-<p class="ooc">(( By direct message on Discord, or by whisper in game to Aeltharyn Leywielder, without the apostrophe. There is no e-mail address and no form. ))</p>
+<p class="ooc">(( Whisper Aeltharyn Leywielder in game, without the apostrophe, or join our Discord and ask there. There is no e-mail address and no form. ))</p>
+<p class="join"><a class="btn" href="{e(DISCORD)}" rel="noopener">Join us on Discord</a></p>
 <p>The Magister answers every letter but does not go looking for them. Those who wait to be addressed first have so far waited in vain.</p>
 </div>
 </section>

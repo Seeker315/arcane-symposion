@@ -1,9 +1,15 @@
 """Gemeinsame Teile aller Seiten: Kopf, Menü, Fuß, Hilfen.
 Jede Seite liegt in tools/pages/<name>.py und liefert files() -> {pfad: html}.
 Seitenspezifisches CSS gehört nach assets/pages/<name>.css (page(..., css="<name>"))."""
-import html, pathlib
+import hashlib, html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def v(rel):
+    """Cache-Schutz: kurzer Inhalts-Hash als ?v= an Asset-Pfaden."""
+    f = ROOT / rel
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
 
 DISCORD = "https://discord.gg/AWpTPvu4r5"
 AELT = "https://seeker315.github.io/aeltharyn"
@@ -26,7 +32,7 @@ def page(slug, title, desc, body, script="", css=None):
     nav = "".join(
         f'<li><a href="{up}{href}"{" aria-current=page" if slug.startswith(href) and href else ""}>{label}</a></li>'
         for href, label in NAV)
-    css_link = f'\n<link rel="stylesheet" href="{up}assets/pages/{css}.css">' if css else ""
+    css_link = f'\n<link rel="stylesheet" href="{up}assets/pages/{css}.css?v={v(f"assets/pages/{css}.css")}">' if css else ""
     foot = " · ".join(f'<a href="{up}{h}">{l}</a>' for h, l in FOOTER)
     full = "The Arcane Symposion" if not slug else f"{title} · The Arcane Symposion"
     return f"""<!DOCTYPE html>
@@ -41,7 +47,7 @@ def page(slug, title, desc, body, script="", css=None):
 <meta name="theme-color" content="#030307">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/site.css">{css_link}
+<link rel="stylesheet" href="{up}assets/site.css?v={v("assets/site.css")}">{css_link}
 </head>
 <body>
 <div class="walls" aria-hidden="true"></div>
@@ -59,7 +65,7 @@ def page(slug, title, desc, body, script="", css=None):
 <div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>
 </footer>
 {script}
-<script src="{up}assets/arcane.js" defer></script>
+<script src="{up}assets/arcane.js?v={v("assets/arcane.js")}" defer></script>
 </body>
 </html>
 """
