@@ -1,20 +1,28 @@
 from common import *
 
 
+# Vorschau der Projektion: Klick spielt sie an Ort und Stelle ab (iframe, erst beim Klick geladen).
+# Am Handy und ohne Skript führt der Link einfach zur Projektion.
+STAGE_JS = """<script>(()=>{const st=document.getElementById('stage');if(!st)return;const a=st.querySelector('.rh-play');
+a.addEventListener('click',ev=>{if(innerWidth<700)return;ev.preventDefault();const f=document.createElement('iframe');
+f.src='projection/?show';f.title='The Projection';f.allow='fullscreen; autoplay';f.setAttribute('allowfullscreen','');
+st.classList.add('on');st.replaceChildren(f);f.focus()})})();</script>"""
+
+
 def rheography():
     body = f"""
 <section class="hero rh-hero"><h1>The Leyline Rheography Project</h1>
 <p class="voice">Whether the ley lines may be known before they are found.</p>
 <p class="rh-by">Presented by Magister Ael'tharyn Leywielder at Colloquium I, Dalaran, 4 December 2026, hosted by the Silver Covenant.</p></section>
 {ORN}
-<section class="split" id="projection">
+<section class="rh-proj" id="projection">
 <header><h2>The Projection</h2><p>The argument of the colloquium, in moving pictures.</p></header>
-<div>
-<a class="rh-still" href="projection/"><img src="assets/projection-still.webp" width="1280" height="720" loading="lazy" alt="The Weave as a lattice of light, folded and spread above a violet crystal, with the words of the fourth chapter beneath it"></a>
-<p class="measure">The Projection shows how the Weave takes shape from a single working, why it folds, and why a ley line is a consequence that can be reckoned rather than a mystery to be stumbled upon. It runs of itself, chapter by chapter, and hands the Weave to you at the end.</p>
-<div class="rh-acts"><a class="btn" href="projection/">Watch the projection</a></div>
-<p class="ooc">About four minutes. Best on a large screen and in full screen: press F once it runs. <a href="projection/?show">Presenter mode</a> hides the controls, as shown at the colloquium.</p>
+<div class="rh-stage" id="stage">
+<a class="rh-play" href="projection/" aria-label="Play the projection here"><img src="assets/projection-still.webp?v={v("rheography/assets/projection-still.webp")}" width="1280" height="720" loading="lazy" alt="The Weave as a lattice of light, folded and spread above a violet crystal, with the words of the fourth chapter beneath it"><span class="rh-playbtn" aria-hidden="true"><i></i></span></a>
 </div>
+<p class="measure">The Projection shows how the Weave takes shape from a single working, why it folds, and why a ley line is a consequence that can be reckoned rather than a mystery to be stumbled upon. It runs of itself, chapter by chapter, and hands the Weave to you at the end.</p>
+<div class="rh-acts"><a class="btn" href="projection/" target="_blank" rel="noopener">Show the projection in full window</a></div>
+<p class="ooc">About four minutes. Best on a large screen and in full screen: press F once it runs. <a href="projection/?show" target="_blank" rel="noopener">Presenter mode</a> hides the controls, as shown at the colloquium.</p>
 </section>
 <section class="split" id="board">
 <header><h2>The Board of Readings</h2><p>The estimate against the ground.</p></header>
@@ -52,7 +60,7 @@ def rheography():
 """
     return page("rheography/", "The Leyline Rheography Project",
                 "Whether the ley lines may be known before they are found: the projection, the board of readings and the sealed register of the Leyline Rheography Project, and how to add a reading.",
-                body, css="rheography")
+                body, script=STAGE_JS, css="rheography")
 
 
 def files():
