@@ -40,10 +40,10 @@ ACCOUNTS = [
 </ul>
 <h2>IV. What follows</h2>
 <ul class="points">
-<li>Everyone is asked to note the ley lines they cross on their journeys, and ruins, herbs and ores that seem to follow them. How to send a reading is under <a href="../../rheography/">Rheography</a>.</li>
-<li>The records are to be kept in Dalaran, by the Magi of Dalaran with the Covenant beside them. The colloquium will decide who may consult them before the first readings come in.</li>
-<li>The exact readings are sealed. The word that opens them was given to those at the table.</li>
-<li>The Lord-Steward hoped the evening would be one of the first steps toward a larger cooperation. So does the Convener.</li>
+<li><b>Readings wanted.</b> Everyone is asked to note the ley lines they cross on their journeys, and ruins, herbs and ores that seem to follow them. How to send a reading is under <a href="../../rheography/">Rheography</a>.</li>
+<li><b>The records.</b> They are to be kept in Dalaran by the Magi of Dalaran with the Covenant beside them. The colloquium will decide who may consult them before the first readings come in.</li>
+<li><b>The exact readings are sealed.</b> The word that opens them was given to those at the table.</li>
+<li><b>A larger cooperation.</b> The Lord-Steward hoped the evening would be one of the first steps toward a larger cooperation. So does the Convener.</li>
 </ul>
 <p class="voice">Thanks are owed to the Lord-Steward for his house and his patience, and to everyone at the table, for an evening that went further than anyone dared hope. The question will keep until the next table. The lines will keep longer.</p>
 """),
@@ -70,16 +70,16 @@ ACCOUNTS = [
 <h2>II. Later in the evening: mana</h2>
 <p>Once the circle had grown smaller, we turned to mana.</p>
 <ul class="points">
-<li>Is it nourishment, conductance, fuel or focus? Each had its defender.</li>
-<li>Manastone and soulstone as vessels, and whether there could be such a thing as an arcane soulstone.</li>
-<li>A proposed experiment: conjure water at the coast and on a mountain, and compare. The results are awaited with interest, as is the name of whoever volunteers.</li>
+<li><b>What mana is.</b> Nourishment, conductance, fuel or focus? Each had its defender.</li>
+<li><b>Vessels.</b> Manastone and soulstone as vessels, and whether there could be such a thing as an arcane soulstone.</li>
+<li><b>An experiment.</b> Conjure water at the coast and on a mountain, and compare. The results are awaited with interest, as is the name of whoever volunteers.</li>
 </ul>
 <h2>III. What follows</h2>
 <ul class="points">
-<li>Those who attended are choosing the question and the place of the next gathering.</li>
-<li>On the place, they are already overwhelmingly in favour of Dalaran, which switched towards Stormwind recently.</li>
-<li>From now on, every gathering takes up one question.</li>
-<li>Anyone is welcome, to argue or to listen.</li>
+<li><b>The next question.</b> Those who attended are choosing the question and the place of the next gathering.</li>
+<li><b>The next place.</b> On the place, they are already overwhelmingly in favour of Dalaran, which switched towards Stormwind recently.</li>
+<li><b>One question per evening.</b> From now on, every gathering takes up one question.</li>
+<li><b>Open to all.</b> Anyone is welcome, to argue or to listen.</li>
 </ul>
 <p class="voice">We reached no conclusion, nor did we look for one, for as a first gathering it befits that we collect as many views as we can, so that we may know better which way to navigate. If we ever agree on everything, either we have found the truth or we have stopped looking, and it is not hard to guess which is more likely.</p>
 """),
