@@ -200,7 +200,7 @@ body{font-size:18px}
 #foot a{color:rgba(172,206,255,.8);border-bottom-color:rgba(172,206,255,.35)}#foot a:hover{color:#c9b8ff}
 #vcta small a{color:rgb(172,206,255)}
 </style>
-<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=2520a022"><link rel="stylesheet" href="../../assets/rheography-pages.css?v=a5218e2f"><!--/topcss-->
+<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=2520a022"><link rel="stylesheet" href="../../assets/rheography-pages.css?v=c4f3e18c"><!--/topcss-->
 </head>
 <body class="proj ui">
 <!--top--><header class="top">
@@ -741,7 +741,7 @@ GFIB.length=0; // Weave-Faeden auf der Kugel abgeschaltet (wirkten wie Kratzer, 
 GNODES.forEach(o=>{if(!['The Sunwell','Dalaran','Karazhan'].includes(o.n))o.d='n'});
 const GMAEL=gll(-0.54,1.44);
 function drawGlobe(dt){if(!dPaused)GLB.t+=dt*pace;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';
- GLB.pf=(GLB.pf||0)+((PRE>0?1:0)-(GLB.pf||0))*.04;const vis=GLB.vis;if(vis<=0.001)return;const R=Math.min(W,H)*.42*(.92+.08*vis)*(1-.2*GLB.pf),cx=W/2,cy=H/2+R*.24*GLB.pf,L=(2+36*Math.sin(GLB.t*.11))*Math.PI/180,T=6*Math.PI/180,cL=Math.cos(L),sL=Math.sin(L),cT=Math.cos(T),sT=Math.sin(T);
+ GLB.pf=(GLB.pf||0)+((PRE>0?1:0)-(GLB.pf||0))*.04;const vis=GLB.vis;if(vis<=0.001)return;const R0g=Math.min(W,H)*.42*(.92+.08*vis);let tb=0;if(GLB.pf>.001){const te=$('#title');if(te&&!te.hidden){const r=te.getBoundingClientRect(),c=g.canvas.getBoundingClientRect();tb=Math.max(0,r.bottom-c.top)}}/* Im Vorspiel steht die Kugel ganz unter Titel und Untertitel, auch im kleinen Fenster (Seeker 05.12.) */const top=tb?tb+22:0,Rfit=tb?Math.max(40,(H-top-8)/2.12):R0g,Rb=R0g*(1-.2*GLB.pf),R=tb?Math.min(Rb,Rfit*GLB.pf+Rb*(1-GLB.pf)):Rb,cx=W/2,cy=tb?(H/2+R*.24)*(1-GLB.pf)+(top+R*1.06)*GLB.pf:H/2+R*.24*GLB.pf,L=(2+36*Math.sin(GLB.t*.11))*Math.PI/180,T=6*Math.PI/180,cL=Math.cos(L),sL=Math.sin(L),cT=Math.cos(T),sT=Math.sin(T);
  const P=v=>{const x=v[0]*cL-v[2]*sL,z1=v[0]*sL+v[2]*cL,y=v[1]*cT-z1*sT,z=v[1]*sT+z1*cT;return[cx+x*R,cy-y*R,z]};
  g.globalAlpha=vis;
  // Kugel und Rand

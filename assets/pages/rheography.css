@@ -32,3 +32,9 @@
 
 #foundations a,#board a:not(.btn),#projection .measure a{color:rgb(var(--gold))}
 @media(max-width:480px){.rh-acts .btn{line-height:1.6;padding-block:10px;text-align:center;justify-content:center}}
+
+/* Unter der Projektion: Text mittig, Knopf mittig darunter (Seeker 05.12.) */
+.rh-under{text-align:center}
+.rh-under .measure{margin:0 auto}
+.rh-under .rh-acts{justify-content:center}
+.rh-under .ooc{display:inline-block;text-align:left;max-width:60ch;margin:4px auto 0}
