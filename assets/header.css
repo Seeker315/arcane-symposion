@@ -1,0 +1,47 @@
+/* Kopf und Menü des Arcane Symposion, auf allen Seiten gleich.
+   Wird von site.css-Seiten und den Rheography-Seiten (Projektion, Board, Register) geladen.
+   Die Werte unter .top spiegeln :root aus site.css, damit der Kopf auch ohne site.css gleich aussieht. */
+.top{--display:Cinzel,"Trajan Pro",serif;--ivory:#f3f5fc;--soft:#b3b7d0;--gold:172,206,255;--violet:172,146,255;--lilac:#c9b8ff;
+ position:relative;z-index:30;box-sizing:border-box}
+.top *{box-sizing:border-box}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto;padding:22px max(4vw,16px)}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 14px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--ivory)}
+.mark svg{width:30px;height:30px;flex:none}
+.bowl{fill:var(--bowl,#b49cff)}.bowl-h{stroke:var(--bowl,#b49cff)}
+nav ul{display:flex;gap:4px clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
+nav a{font:500 12px/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:8px 0;display:block;transition:color .3s,text-shadow .3s}
+nav a:hover{color:var(--lilac)}
+nav a[aria-current=page]{color:var(--lilac);text-shadow:0 0 14px rgba(var(--violet),.55)}
+@media(max-width:960px){.top{flex-direction:column;gap:6px;padding-block:14px}nav ul{justify-content:center;gap:4px 16px}nav a{padding:7px 0;letter-spacing:.18em}}
+nav a.navjoin{color:rgb(var(--gold))}
+@media(min-width:961px){nav ul{flex-wrap:nowrap}nav a,.mark{white-space:nowrap}}
+@media(min-width:961px) and (max-width:1240px){nav a{letter-spacing:.12em}nav ul{gap:4px clamp(12px,1.8vw,30px)}.top{gap:14px}}
+nav a.navjoin:hover{color:var(--lilac);text-shadow:0 0 14px rgba(var(--violet),.55)}
+nav .more{position:relative}
+nav summary{list-style:none;cursor:pointer;font:500 12px/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);padding:8px 0;display:flex;align-items:center;gap:9px;white-space:nowrap;transition:color .3s,text-shadow .3s}
+nav summary::-webkit-details-marker{display:none}
+nav summary:hover,nav details[open] summary{color:var(--lilac)}
+nav summary.cur{color:var(--lilac);text-shadow:0 0 14px rgba(var(--violet),.55)}
+nav summary i{width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
+nav details[open] summary i{transform:translateY(1px) rotate(-135deg)}
+nav .drop{position:absolute;right:-18px;top:calc(100% + 10px);z-index:20;display:flex;flex-direction:column;gap:0;min-width:200px;padding:8px 18px;background:rgba(6,6,16,.96);border:1px solid rgba(var(--gold),.28);box-shadow:0 18px 40px -12px rgba(0,0,0,.9),0 10px 30px -14px rgba(var(--violet),.45)}
+nav .drop a{padding:11px 0;letter-spacing:.2em}
+nav .drop li+li{border-top:1px solid rgba(var(--gold),.12)}
+@media(max-width:960px){nav .drop{right:50%;transform:translateX(50%)}nav summary{padding:7px 0;letter-spacing:.18em}}
+.top{z-index:30}
+
+/* Eine gemeinsame Mittellinie: Siegel, Schriftzug, alle Menüpunkte und More */
+nav ul{align-items:center}
+nav li{display:flex;align-items:center;margin:0;padding:0}
+nav details{display:block}
+nav a,nav summary{line-height:14px;padding-block:8px}
+nav summary i{flex:none}
+.mark{line-height:14px}
+@media(min-width:961px) and (max-width:1240px){nav summary{letter-spacing:.12em}}
+body.show .top{display:none}
+/* Seitenstile (Listen, Aufklapper) dürfen den Kopf nicht verschieben */
+.top nav ul,.top nav li,.top nav details{margin:0}
+.top nav summary{font-style:normal}
+/* Schmale Telefone: alle vier Punkte in einer Zeile */
+@media(max-width:520px){.top nav ul{flex-wrap:nowrap;gap:4px 14px}.top nav a,.top nav summary{font-size:11px;letter-spacing:.1em;white-space:nowrap}.top nav summary{gap:6px}}
+@media(max-width:350px){.top nav ul{gap:4px 9px}.top nav a,.top nav summary{letter-spacing:.06em}}

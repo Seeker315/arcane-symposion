@@ -26,17 +26,27 @@ ORN = '<div class="orn" aria-hidden="true"><i></i></div>'
 e = html.escape
 
 
-def page(slug, title, desc, body, script="", css=None):
-    depth = slug.count("/")
-    up = "../" * depth
-    nav = "".join(
-        f'<li><a href="{up}{href}"{" aria-current=page" if slug.startswith(href) and href else ""}>{label}</a></li>'
-        for href, label in NAV)
+MORE_JS = """<script>(()=>{const d=document.querySelector('nav .more details');if(!d)return;
+document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=false});
+d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
+d.addEventListener('focusout',ev=>{if(d.open&&!d.contains(ev.relatedTarget))d.open=false});})();</script>"""
+
+
+def header(up, slug):
+    """Kopf mit Siegel und Menü, für jede Seite gleich (auch die Rheography-Seiten)."""
     cur = lambda h: " aria-current=page" if slug.startswith(h) else ""
+    nav = "".join(f'<li><a href="{up}{h}"{cur(h)}>{l}</a></li>' for h, l in NAV)
     in_more = any(slug.startswith(h) for h, _ in MORE)
     more = "".join(f'<li><a href="{up}{h}"{cur(h)}>{l}</a></li>' for h, l in MORE)
     nav += (f'<li class="more"><details><summary{" class=cur" if in_more else ""}>More<i aria-hidden="true"></i></summary>'
             f'<ul class="drop">{more}</ul></details></li>')
+    return (f'<header class="top">\n<a class="mark" href="{up}">{SEAL}The Arcane Symposion</a>\n'
+            f'<nav aria-label="Main"><ul><li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join Discord</a></li>{nav}</ul></nav>\n</header>')
+
+
+def page(slug, title, desc, body, script="", css=None):
+    depth = slug.count("/")
+    up = "../" * depth
     css_link = f'\n<link rel="stylesheet" href="{up}assets/pages/{css}.css?v={v(f"assets/pages/{css}.css")}">' if css else ""
     foot = " · ".join(f'<a href="{up}{h}">{l}</a>' for h, l in FOOTER)
     full = "The Arcane Symposion" if not slug else f"{title} · The Arcane Symposion"
@@ -52,15 +62,13 @@ def page(slug, title, desc, body, script="", css=None):
 <meta name="theme-color" content="#030307">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/site.css?v={v("assets/site.css")}">{css_link}
+<link rel="stylesheet" href="{up}assets/site.css?v={v("assets/site.css")}">
+<link rel="stylesheet" href="{up}assets/header.css?v={v("assets/header.css")}">{css_link}
 </head>
 <body data-page="{slug.strip("/").split("/")[0] or "home"}">
 <div class="walls" aria-hidden="true"></div>
 <canvas class="motes" aria-hidden="true"></canvas>
-<header class="top">
-<a class="mark" href="{up}">{SEAL}The Arcane Symposion</a>
-<nav aria-label="Main"><ul><li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join Discord</a></li>{nav}</ul></nav>
-</header>
+{header(up, slug)}
 <main>
 {body}
 </main>
@@ -70,10 +78,7 @@ def page(slug, title, desc, body, script="", css=None):
 <div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>
 </footer>
 {script}
-<script>(()=>{{const d=document.querySelector('nav .more details');if(!d)return;
-document.addEventListener('click',ev=>{{if(d.open&&!d.contains(ev.target))d.open=false}});
-d.addEventListener('keydown',ev=>{{if(ev.key==='Escape'&&d.open){{d.open=false;d.querySelector('summary').focus()}}}});
-d.addEventListener('focusout',ev=>{{if(d.open&&!d.contains(ev.relatedTarget))d.open=false}});}})();</script>
+{MORE_JS}
 <script src="{up}assets/arcane.js?v={v("assets/arcane.js")}" defer></script>
 <script src="{up}assets/sound.js?v={v("assets/sound.js")}" defer></script>
 </body>
