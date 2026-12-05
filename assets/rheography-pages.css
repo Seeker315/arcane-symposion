@@ -103,3 +103,11 @@ footer.sitefoot a{color:inherit}
 
 /* Register am Handy: Tabelle passt in die Breite */
 @media(max-width:560px){th{font-size:10px!important;letter-spacing:.08em!important}td.k,.k{white-space:normal!important}}
+
+/* Projektion: Fußzeile weicht der Zeitanzeige aus, auch im eingebetteten Fenster */
+#foot{padding:0 84px}
+@media(max-width:1240px){#foot{font-size:10px!important;letter-spacing:.12em!important}}
+
+/* Der Hinweis zum Vorführmodus überdeckte im Vorspiel den Titel (Seeker 05.12.) */
+body.pre #hint{display:none!important}
+#foot a{white-space:nowrap}

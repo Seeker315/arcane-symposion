@@ -20,9 +20,11 @@ def rheography():
 <div class="rh-stage" id="stage">
 <a class="rh-play" href="projection/" aria-label="Play the projection here"><img src="assets/projection-still.webp?v={v("rheography/assets/projection-still.webp")}" width="1280" height="720" loading="lazy" alt="The Weave as a lattice of light, folded and spread above a violet crystal, with the words of the fourth chapter beneath it"><span class="rh-playbtn" aria-hidden="true"><i></i></span></a>
 </div>
+<div class="rh-under">
 <p class="measure">The Projection shows how the Weave takes shape from a single working, why it folds, and why a ley line is a consequence that can be reckoned rather than a mystery to be stumbled upon. It runs of itself, chapter by chapter, and hands the Weave to you at the end.</p>
 <div class="rh-acts"><a class="btn" href="projection/" target="_blank" rel="noopener">Show the projection in full window</a></div>
-<p class="ooc">About four minutes. Best on a large screen and in full screen: press F once it runs. <a href="projection/?show" target="_blank" rel="noopener">Presenter mode</a> hides the controls, as shown at the colloquium.</p>
+<p class="ooc">About four minutes. Press F once it runs for full screen.</p>
+</div>
 </section>
 <section class="split" id="board">
 <header><h2>The Board of Readings</h2><p>The estimate against the ground.</p></header>
