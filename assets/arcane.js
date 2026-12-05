@@ -20,7 +20,7 @@ else els.forEach(el=>el.classList.add('on'));
 // Ihr Licht legt die Wandinschrift frei, lässt den Staub kreisen und neigt das Siegel.
 const root=document.documentElement,cv=document.querySelector('.motes');
 if(!cv||still)return;
-const cx=cv.getContext('2d');let W,H,D,P=[],R=[],S=[],t0=performance.now(),run=true;
+const cx=cv.getContext('2d');let W,H,D,P=[],S=[],t0=performance.now(),run=true;
 const GOLD='186,212,255',VIO='184,152,255',BLUE='150,200,255'; // arkane Variante: GOLD trägt Silberblau
 const hand={x:0,y:0,tx:0,ty:0,last:-1e9,glow:0};
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
@@ -34,25 +34,16 @@ addEventListener('pointermove',e=>{hand.tx=e.clientX;hand.ty=e.clientY;hand.last
 addEventListener('pointerdown',e=>{if(e.button)return;hand.tx=hand.x=e.clientX;hand.ty=hand.y=e.clientY;hand.last=performance.now();cast(e.clientX,e.clientY)},{passive:true});
 addEventListener('scroll',()=>root.style.setProperty('--sy',scrollY+'px'),{passive:true});
 
-// Ein kleines Wirken: Kreis mit Stern blüht auf, Funken stieben
-const NS='http://www.w3.org/2000/svg';
-function cast(x,y){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-60 -60 120 120');s.setAttribute('class','bloom');s.setAttribute('aria-hidden','true');
+// Ein kleines Wirken: der Funke der Hausschrift (freie Kraft) blüht auf, Funken stieben
+function cast(x,y){const s=document.createElement('i');s.className='bloom';s.setAttribute('aria-hidden','true');
  s.style.setProperty('--x',x+'px');s.style.setProperty('--y',y+'px');
- s.innerHTML='<circle r="52" stroke-opacity=".7"/><circle r="44" stroke-opacity=".35" stroke-dasharray="1 4"/><polygon points="0,-44 44,0 0,44 -44,0" stroke-opacity=".6"/><polygon points="31,-31 31,31 -31,31 -31,-31" stroke-opacity=".4"/>';
  document.body.appendChild(s);setTimeout(()=>s.remove(),1200);
- for(let i=0;i<16;i++){const a=Math.random()*6.283,v=40+Math.random()*120;S.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,dur:.6+Math.random()*.7})}}
+ for(let i=0;i<12;i++){const a=Math.random()*6.283,v=40+Math.random()*110;S.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,dur:.6+Math.random()*.7})}}
 
 // Siegel neigt sich zur Hand
 const seal=document.querySelector('.seal-wrap');
 
-// Zeichen, die kurz aufglimmen: Sichel, Raute, Strich mit Punkt, Bogen
-const SHAPES=[
- c=>{c.arc(0,0,6,.2*Math.PI,.8*Math.PI);},
- c=>{c.moveTo(0,-6);c.lineTo(4,0);c.lineTo(0,6);c.lineTo(-4,0);c.closePath()},
- c=>{c.moveTo(-6,3);c.quadraticCurveTo(0,-7,6,3);c.moveTo(0,6);c.arc(0,6,.8,0,7)},
- c=>{c.moveTo(-5,-5);c.lineTo(0,5);c.lineTo(5,-5);c.moveTo(-2,-1);c.lineTo(2,-1)}];
-function rune(){return{x:W*(.15+Math.random()*.7),y:H*(.08+Math.random()*.6),k:Math.floor(Math.random()*SHAPES.length),life:0,dur:5+Math.random()*4,rot:(Math.random()-.5)*.6,sc:1+Math.random()*1.2}}
-let nextRune=2,lastVar='';
+let lastVar='';
 
 function f(now){if(!run)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const T=now/1000;
  // ohne Zeiger wandert die Hand
@@ -79,11 +70,6 @@ function f(now){if(!run)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;const
  S=S.filter(s=>(s.life+=dt)<s.dur);
  for(const s of S){s.vx*=1-dt*3;s.vy*=1-dt*3;s.vy-=dt*20;s.x+=s.vx*dt;s.y+=s.vy*dt;const al=(1-s.life/s.dur)*.9;
   const g=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,5);g.addColorStop(0,`rgba(${VIO},${al})`);g.addColorStop(1,`rgba(${VIO},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(s.x,s.y,5,0,7);cx.fill()}
- nextRune-=dt;if(nextRune<=0&&R.length<3){R.push(rune());nextRune=3+Math.random()*4}
- R=R.filter(r=>(r.life+=dt)<r.dur);
- for(const r of R){const u=r.life/r.dur,al=Math.sin(u*Math.PI)*.22;
-  cx.save();cx.translate(r.x,r.y-u*14);cx.rotate(r.rot);cx.scale(r.sc,r.sc);cx.strokeStyle=`rgba(${GOLD},${al})`;cx.lineWidth=1/r.sc;
-  cx.shadowColor=`rgba(${GOLD},${al*2})`;cx.shadowBlur=8;cx.beginPath();SHAPES[r.k](cx);cx.stroke();cx.restore()}
  cx.globalCompositeOperation='source-over';requestAnimationFrame(f)}
 requestAnimationFrame(f);
 })();

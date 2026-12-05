@@ -1,0 +1,177 @@
+"""Bilder aus der echten Hausschrift, für Glyphenring ums Siegel, Wandinschrift und Wirken.
+Quelle: tools/score-src/*.png, gesetzt vom Leywielder-Tablett (Seeker315/aeltharyn, partiturCanvas)
+aus den Formeln der bekannten Zauber. Keine plain hand, keine erfundenen Zeichen.
+Aufruf: python3 tools/score.py  (schreibt assets/score/ring.png, walls.png, funke.png)"""
+import math, pathlib
+import numpy as np
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "tools" / "score-src"
+OUT = ROOT / "assets" / "score"
+INK = (255, 255, 255)   # nur Maske: die Farbe kommt aus dem CSS (--ink-ring, --ink-walls, --ink-spark)
+
+
+def alpha(name):
+    return np.asarray(Image.open(SRC / f"{name}.png").convert("RGBA"))[:, :, 3].astype(np.float32) / 255
+
+
+def line_row(a):
+    """Zeile der Linie: dort liegt am meisten Tinte nebeneinander."""
+    return int(np.argmax((a > .5).sum(axis=1)))
+
+
+def gold(a):
+    h, w = a.shape
+    img = np.zeros((h, w, 4), np.uint8)
+    img[:, :, 0], img[:, :, 1], img[:, :, 2] = INK
+    img[:, :, 3] = np.clip(a * 255, 0, 255).astype(np.uint8)
+    return Image.fromarray(img, "RGBA")
+
+
+def sample(a, x, y):
+    """bilinear, außerhalb = 0"""
+    h, w = a.shape
+    x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
+    fx, fy = x - x0, y - y0
+    out = np.zeros_like(x, dtype=np.float32)
+    for dx, dy, wgt in ((0, 0, (1 - fx) * (1 - fy)), (1, 0, fx * (1 - fy)), (0, 1, (1 - fx) * fy), (1, 1, fx * fy)):
+        xi, yi = x0 + dx, y0 + dy
+        ok = (xi >= 0) & (xi < w) & (yi >= 0) & (yi < h)
+        v = np.zeros_like(out)
+        v[ok] = a[yi[ok], xi[ok]]
+        out += v * wgt
+    return out
+
+
+def strip(names, gap):
+    """Partituren hintereinander, alle Linien auf einer Höhe."""
+    parts = [alpha(n) for n in names]
+    rows = [line_row(a) for a in parts]
+    up = max(rows)
+    down = max(a.shape[0] - r for a, r in zip(parts, rows))
+    W = sum(a.shape[1] for a in parts) + gap * len(parts)
+    S = np.zeros((up + down, W), np.float32)
+    x = gap // 2
+    for a, r in zip(parts, rows):
+        S[up - r:up - r + a.shape[0], x:x + a.shape[1]] = np.maximum(S[up - r:up - r + a.shape[0], x:x + a.shape[1]], a)
+        x += a.shape[1] + gap
+    return S, up
+
+
+def ring(size=1216, view=304, r0=124.0):
+    """Fünf Zauber rings um das Siegel geschrieben, oben nach außen, im Uhrzeigersinn zu lesen."""
+    S, Y0 = strip(["Arcane_Missiles", "Conjure_Water", "Frostbolt", "Fireball", "Frost_Nova"], gap=140)
+    u = 2 * math.pi * r0 / S.shape[1]          # Einheiten des Kreises je Pixel der Partitur
+    px = view / size
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    X, Y = (xx + .5) * px - view / 2, (yy + .5) * px - view / 2
+    r = np.hypot(X, Y)
+    th = np.mod(np.arctan2(X, -Y), 2 * math.pi)   # 0 oben, im Uhrzeigersinn
+    sx = th / (2 * math.pi) * S.shape[1]
+    sy = Y0 + (r0 - r) / u
+    a = sample(S, sx, sy)
+    gold(a).save(OUT / "ring.png", optimize=True)
+    return (S.shape[0] - Y0) * u, Y0 * u       # Ausdehnung nach innen und außen, in Einheiten
+
+
+def walls(w=1600, h=1150, k=2):
+    """Wandinschrift: wenige große Formeln, wie Zeilen an einer Saalwand. Nahtlos kachelbar."""
+    T = np.zeros((h * k, w * k), np.float32)
+    place = [("Arcane_Missiles", 120, 150, .44), ("Conjure_Water", 860, 330, .38), ("Blizzard", 60, 560, .40),
+             ("Reading", 1080, 760, .42), ("Frost_Nova", 330, 930, .36), ("Candle", 980, 40, .34)]
+    for name, x, y, sc in place:
+        a = Image.fromarray((alpha(name) * 255).astype(np.uint8))
+        a = a.resize((int(a.width * sc * k / 1), int(a.height * sc * k / 1)), Image.LANCZOS)
+        A = np.asarray(a).astype(np.float32) / 255
+        for dx in (-w, 0, w):
+            for dy in (-h, 0, h):
+                X0, Y0 = (x + dx) * k, (y + dy) * k
+                xs, ys = max(0, X0), max(0, Y0)
+                xe, ye = min(T.shape[1], X0 + A.shape[1]), min(T.shape[0], Y0 + A.shape[0])
+                if xe > xs and ye > ys:
+                    T[ys:ye, xs:xe] = np.maximum(T[ys:ye, xs:xe], A[ys - Y0:ye - Y0, xs - X0:xe - X0])
+    gold(T).save(OUT / "walls.png", optimize=True)
+
+
+def funke():
+    gold(alpha("glyph_funke")).save(OUT / "funke.png", optimize=True)
+
+
+DOTS = {0: [], 1: [(61, 35)], 2: [(51, 34), (71, 34)], 3: [(43, 32), (61, 35), (79, 32)],
+        4: [(36, 30), (53, 35), (70, 35), (87, 30)]}   # wie im Tablett (leyCondition)
+
+
+def bowl(n):
+    """Schale der Hausschrift mit n Punkten: wie gesammelt (0 locker bis 4 ganz)."""
+    a = alpha("glyph_bowl").copy()
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    for x, y in DOTS[n]:
+        a = np.maximum(a, np.clip(6.5 - np.hypot(xx - (x - 4), yy - (y - 4)), 0, 1))
+    return a
+
+
+def compose(parts, w, h):
+    """Zeichen übereinanderlegen wie im Tablett: parts = [(name oder Feld, x, y)]."""
+    C = np.zeros((h, w), np.float32)
+    for g, x, y in parts:
+        a = alpha(g) if isinstance(g, str) else g
+        ys, xs = max(0, y), max(0, x)
+        ye, xe = min(h, y + a.shape[0]), min(w, x + a.shape[1])
+        C[ys:ye, xs:xe] = np.maximum(C[ys:ye, xs:xe], a[ys - y:ye - y, xs - x:xe - x])
+    return C
+
+
+def warm(n):
+    """Schale mit Wärmestrich darüber (˄), wie leyCondition: Strich über der Mitte der Schale."""
+    return compose([(bowl(n), 0, 99), ("glyph_RISE", 62 - 18, 0)], 124, 167)
+
+
+def cool(n):
+    """Schale mit Haken darunter (˅)."""
+    return compose([(bowl(n), 0, 0), ("glyph_HANG", 62 - 13, 72)], 124, 159)
+
+
+def stage(ticks):
+    """Stufenstrich mit Kerben darüber (Schläge), wie leyStage."""
+    return compose([("glyph_STROKE", 0, 56)] + [("glyph_TICK", 35 + i * 28, 4) for i in range(ticks)], 223, 110)
+
+
+# Glyphenring nach dem Discord-Icon des Symposion, im Uhrzeigersinn ab oben
+ICON_RING = [(lambda: warm(0), 1.15), (lambda: alpha("glyph_TAIL"), .9), (lambda: alpha("glyph_B05"), 1.1),
+             (lambda: stage(3), 1.05), (lambda: cool(1), 1.1), (lambda: alpha("glyph_B04"), 1.0),
+             (lambda: alpha("glyph_A12"), 1.0), (lambda: alpha("glyph_A08"), .95), (lambda: warm(1), 1.15),
+             (lambda: alpha("glyph_B06"), 1.0), (lambda: alpha("glyph_A07"), .9), (lambda: stage(3), 1.05),
+             (lambda: warm(3), 1.15), (lambda: alpha("glyph_B03"), 1.0), (lambda: alpha("glyph_A13"), 1.0),
+             (lambda: alpha("glyph_B07"), 1.0)]
+
+
+def glyph_ring(size=1216, view=304, r0=124.0, h_units=17.0):
+    """Glyphenring wie das Siegel im Discord-Icon: sechzehn Zeichen der Hausschrift in gleichem Abstand,
+    oben nach außen gestellt. Kein Schriftband, kein plain hand."""
+    px = size / view
+    canvas = np.zeros((size, size), np.float32)
+    n = len(ICON_RING)
+    for i, (make, rel) in enumerate(ICON_RING):
+        a = make()
+        im = Image.fromarray((a * 255).astype(np.uint8))
+        longest = max(im.width, im.height)
+        sc = h_units * rel * px / longest
+        im = im.resize((max(1, round(im.width * sc)), max(1, round(im.height * sc))), Image.LANCZOS)
+        ang = i * 360 / n
+        rot = im.rotate(-ang, resample=Image.BICUBIC, expand=True)
+        cx = size / 2 + r0 * px * math.sin(math.radians(ang))
+        cy = size / 2 - r0 * px * math.cos(math.radians(ang))
+        x0, y0 = round(cx - rot.width / 2), round(cy - rot.height / 2)
+        A = np.asarray(rot).astype(np.float32) / 255
+        canvas[y0:y0 + A.shape[0], x0:x0 + A.shape[1]] = np.maximum(canvas[y0:y0 + A.shape[0], x0:x0 + A.shape[1]], A)
+    gold(canvas).save(OUT / "ring.png", optimize=True)
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    glyph_ring()
+    walls()
+    funke()
+    for f in sorted(OUT.iterdir()):
+        print(f.name, f.stat().st_size)
