@@ -85,3 +85,16 @@ def page(slug, title, desc, body, script="", css=None):
 </html>
 """
 
+
+
+PANO_W = [800, 1400, 2200]
+
+
+def pano(name, alt, caption="", up="", pos="50% 50%", cls=""):
+    """Ingame-Panorama (assets/img/<name>-<w>.webp, aus tools/pano.py). Am Handy zugeschnitten auf pos."""
+    src = ", ".join(f"{up}assets/img/{name}-{w}.webp {w}w" for w in PANO_W)
+    cap = f"<figcaption>{caption}</figcaption>" if caption else ""
+    return (f'<figure class="pano{" " + cls if cls else ""}"><div class="frame">'
+            f'<img src="{up}assets/img/{name}-1400.webp" srcset="{src}" sizes="(min-width:1200px) 1160px, 100vw" '
+            f'width="5120" height="1440" loading="lazy" decoding="async" alt="{e(alt)}" style="object-position:{pos}">'
+            f'</div>{cap}</figure>')
