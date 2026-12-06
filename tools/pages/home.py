@@ -5,12 +5,13 @@ from pages.proceedings import ACCOUNTS
 
 
 def latest_account():
-    """Teaser des neuesten Berichts; ACCOUNTS wird neueste zuerst geführt."""
+    """Die drei neuesten Berichte; ACCOUNTS wird neueste zuerst geführt."""
     if not ACCOUNTS:
         return '<p class="soft">The first account is still being written.</p>'
-    a = ACCOUNTS[0]
-    return (f'<div class="ledger"><article class="entry"><div class="when"><span>{e(a["date"])}</span><small>The latest account</small></div>'
-            f'<div><h3><a href="proceedings/{e(a["slug"])}/">{e(a["title"])}</a></h3><p>{e(a["sub"])}.</p></div></article></div>')
+    return '<div class="ledger">' + "".join(
+        f'<article class="entry"><div class="when"><span>{e(a["date"])}</span><small>{e(a["kind"])}</small></div>'
+        f'<div><h3><a href="proceedings/{e(a["slug"])}/">{e(a["title"])}</a></h3><p>{e(a["sub"])}.</p></div></article>'
+        for a in ACCOUNTS[:3]) + '</div>'
 
 
 def home():
