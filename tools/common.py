@@ -56,12 +56,12 @@ try{localStorage.setItem('ai-note-seen','1')}catch(_){}b.classList.remove('in');
 
 def ai_note(up, cls):
     """KI-Hinweis, gut sichtbar: im Fuß jeder Seite und oben auf der Rheography-Seite."""
-    return f'<p class="ai-note {cls}">{e(AI_LINE)} <a href="{up}craft/#ai">Read more</a></p>'
+    return f'<p class="ai-note {cls}">{e(AI_LINE)} <a href="{up}craft/#ai">How we use it</a></p>'
 
 
 def ai_banner(up):
     return (f'<aside class="ai-banner" id="ai-banner" aria-label="Use of AI" hidden><p>{e(AI_LINE)}</p>'
-            f'<div class="ai-acts"><a href="{up}craft/#ai">Read more</a><button type="button">Understood</button></div></aside>\n'
+            f'<div class="ai-acts"><a href="{up}craft/#ai">How we use it</a><button type="button">Understood</button></div></aside>\n'
             + AI_BANNER_JS)
 
 
