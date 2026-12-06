@@ -19,7 +19,8 @@ def rheography():
     body = f"""
 <section class="hero rh-hero"><h1>The Leyline Rheography Project</h1>
 <p class="voice">Whether the ley lines may be known before they are found.</p>
-<p class="rh-by">Presented by Magister Ael'tharyn Leywielder at Colloquium I, Dalaran, 4 December 2026, hosted by the Silver Covenant.</p></section>
+<p class="rh-by">Presented by Magister Ael'tharyn Leywielder at Colloquium I, Dalaran, 4 December 2026, hosted by the Silver Covenant.</p>
+{ai_note("../", "rh-ai")}</section>
 {ORN}
 <section class="rh-proj" id="projection">
 <header><h2>The Projection</h2><p>The argument of the colloquium, in moving pictures.</p></header>
