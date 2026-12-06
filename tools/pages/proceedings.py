@@ -3,6 +3,53 @@ from common import *
 # Newest first. The home page takes the first entry as its teaser; entries with
 # draft=True are still to be read by the author before merge.
 ACCOUNTS = [
+    dict(slug="symposion-ii", title="Arcane Symposion II: Fifty Voices, Three Powers",
+         sub="An account of the second Arcane Symposion, held in the Wizard's Sanctum of Stormwind",
+         date="5 December 2026", iso="2026-12-05", kind="Symposion II",
+         place="The Wizard's Sanctum, Mage Quarter, Stormwind",
+         author="Magister Ael'tharyn Leywielder",
+         credit="Account by Ael'tharyn Leywielder, drawn from the evening itself",
+         body="""
+<p class="voice">Some fifty came or spoke over the evening, ten more than at the first Symposion, and about twenty-five stepped into the circle to argue. The circle did not always keep its shape, though most of the arguments held up well enough.</p>
+<dl class="facts"><dt>The question</dt><dd>The Light, the fel, and the arcane. One power seen from three sides, or three powers that only seem to touch?</dd><dt>Who came</dt><dd>Priests, paladins, magi and arcanists, a warlock, a few soldiers and scholars, and some who were simply curious.</dd></dl>
+<h2>I. Is the Light good?</h2>
+<ul class="points">
+<li><b>Opposites.</b> The first voice held the Light and the fel to be exact opposites, since the Light was born to protect and the fel to corrupt. The reply came quickly. If they were opposites, they would lie on one scale, and so in a sense be the same.</li>
+<li><b>Good in itself.</b> A paladin argued that the Light is not good on its own. It answers those who believe their cause is righteous, which is a different matter.</li>
+<li><b>The uncomfortable question.</b> A priest asked what it says about the Light that a man consumed by hatred can still wield it. And which is more dangerous: a warlock who knows the evil he is capable of, or a priest utterly convinced he can do no wrong? The Scarlet Crusade came up. The Lord-Steward of the Silver Covenant reminded us that there is no single Crusade, only chapters under one banner, and that some of the Forsaken wield the Light as well.</li>
+<li><b>What it feels like.</b> The same priest feels the Light pass through him rather than come from him, yet it asks faith, concentration and a sincere wish to ease suffering. A gnome who studied the arcane sciences in Gnomeregan before turning to the Light called the arcane a rush: lightning one cannot stop, only give a circuit to run through. A priestess asked why her mouth goes dry after a night of healing, just as a mage's does. So prayer, it seems, needs some technique too. Here a scribe in the circle asked for a pause to write it all down. It was granted, and we mean to allow such pauses in future.</li>
+<li><b>The wrong question.</b> A young apprentice held that it does not much matter whether they are one or three, and that the better question is why we think of them differently. An archmage was not ready to set the question of their nature aside. If two spells leave the same mark, he still wants to know what each drew upon and what it cost.</li>
+</ul>
+<h2>II. The fel</h2>
+<ul class="points">
+<li><b>Temptation or nature.</b> The priest drew a line between them. In his view the arcane corrupts by temptation, while the fel corrupts by its very nature. An arcanist of our own kin held that the fel withers life around it whatever the skill or the intention of its wielder, and that to equate it with the arcane is an insult to our art.</li>
+<li><b>A warlock speaks.</b> A warlock among us asked to be heard. The fel, she said, is a tool that wants more care, and its students would handle it better in halls like this one, with proper books and teachers, than in cellars. Some laughed. Others asked that she be allowed to finish, and she did. The priest answered with two questions. Can its wielder always refuse the price? If not, who is wielding whom? And can schooling remove the price, or only teach us to pay it more neatly? And who pays?</li>
+<li><b>What it leaves behind.</b> A soldier among us has fought it. A man slain in the snow leaves a trail of blood and a family to grieve. A scrap of fel-touched cloth left on the grass leaves death itself. He has friends who went to Hyjal and came back alive, but changed. Asked whether the fel costs more than its wielder, he said: "It costs the whole world." The hall was quiet for a while afterwards.</li>
+<li><b>Fire and the blade.</b> Others held that the arcane has done worse, with the Sundering as the obvious example, and that a fire can scorch a valley too. The talk kept returning to the wielder's morals, and one of our own pointed this out.</li>
+<li><b>Balance.</b> If the elements check one another, might the Light, the fel and the arcane be parts of one balance? The priest: evil creates nothing, it only corrupts what already exists. The priestess: then shadow belongs on that list. Nobody took it up, so shadow will need an evening of its own.</li>
+</ul>
+<h2>III. The arcane, at last</h2>
+<ul class="points">
+<li><b>Silence.</b> Asked about our own art, the magi among us had the least to say of anyone.</li>
+<li><b>Addiction.</b> The old laws were recited: the arcane is powerful, corrupting, addictive, and draws the notice of the Twisting Nether to its wielder. The archmage: some come to crave the sensation, others grow so used to solving everything with a spell that they forget they have a choice. A gnome held that humans and gnomes are not addicted at all. Elves, in her view, are simply made differently, and gnomes have had the same trouble with technology. A young arcanist asked whether we might be taking the lack of symptoms as proof that nothing is wrong.</li>
+<li><b>And the Light?</b> Ael'tharyn asked, unkindly, a priest who loses faith loses the power. Is that not a dependency too? The arcanist: is a craftsman who loses an arm addicted to his work? Someone answered that the craftsman mourns his work but does not lie awake craving the hammer. One of our kin said that you do not miss a hammer the way you miss the air in your lungs. The young arcanist raised the matter of time. A people shaped by magic over millennia cannot simply be set beside peoples who came to it much later.</li>
+<li><b>Crossing over.</b> Could a priest wield the fel, or a warlock the Light? Nobody in the circle had tried. The priest thought a warlock might, given sincere faith. An old wizard knew of no warlock who ever returned to a former discipline.</li>
+</ul>
+<h2>IV. A thesis, and an objection</h2>
+<ul class="points">
+<li><b>The thesis, as proposed by Magister Ael'tharyn Leywielder.</b> The arcane travels. It carries a thing from where it is to where it should be, and the caster pays for every step. The Light does not travel. It makes a thing what it was meant to be, all at once, and so asks faith rather than training. The fel goes across where there is no road, and leaves a scar where the arcane leaves a path. Three powers, then, working on one world, which is why they meet and why the meeting so often hurts.</li>
+<li><b>Nothing to calculate?</b> The priestess stepped in at once. The priest followed: it took him years to learn to tend a simple wound. Of two priests of equal faith, a novice and a veteran, who would hand a wounded child to either without a second thought? "Faith allows us to call upon the Light. Knowledge teaches us how to serve others through it. And wisdom, I hope, teaches us when to exercise restraint."</li>
+<li><b>Left open.</b> The objection came late, and the hour ran out before it could be argued through. Whether training is the heart of the Light or only its craft, and whether there are things that weigh more than either, remains to be settled. The thesis is contested and will be taken up again.</li>
+<li><b>To take home.</b> If faith and training both open the door, does the power choose the wielder, or is it the other way round?</li>
+</ul>
+<h2>V. What follows</h2>
+<ul class="points">
+<li><b>The next gathering.</b> Its date and its form are put to a vote on our <a href="https://discord.gg/AWpTPvu4r5" rel="noopener">Discord</a>.</li>
+<li><b>Owed.</b> An evening on shadow.</li>
+<li><b>For the record.</b> Notes were taken on behalf of an absent gnome mage, with a pen he had over-engineered. We hope they reach him.</li>
+</ul>
+<p class="voice">We came with three powers and a neat answer, and went home with the powers, the answer and a good objection to it. If the circle ever agrees too quickly again, someone in it will say so, and we shall be glad of them.</p>
+"""),
     dict(slug="colloquium-i", title="Colloquium I: A Writing of Currents",
          sub="An account of the first colloquium, on the Leyline Rheography Project, held in Dalaran as guests of the Silver Covenant",
          date="4 December 2026", iso="2026-12-04", kind="Colloquium I",
