@@ -10,13 +10,13 @@ POINTS = [
 
 
 AI_DOES = [
-    ("What AI does here.", "It builds and maintains this website and the Rheography map, sorts submitted readings, helps with the organising, and helps draft the records of our evenings from anonymised chat logs."),
-    ("What stays with the circle.", "The roleplay, the debates and every reading. Each reading comes from a player who walked there. AI speaks for no one and invents nothing that was said, and every record is checked and edited by hand."),
+    ("What AI does here.", "It builds and maintains this website and the Rheography map, sorts submitted readings, and helps with the organising."),
+    ("What stays with the circle.", "The roleplay, the debates and every reading. Each reading comes from a player who walked there. AI speaks for no one and invents nothing that was said."),
 ]
 
 
 def craft():
-    ai_pts = "".join(f"<li><b>{e(t)}</b> {e(x)}</li>" for t, x in AI_DOES).replace("anonymised chat logs", "<i>anonymised chat logs</i>")
+    ai_pts = "".join(f"<li><b>{e(t)}</b> {e(x)}</li>" for t, x in AI_DOES)
     pts = "".join(f"<li><b>{e(t)}</b> {e(x)}</li>" for t, x in POINTS)
     body = f"""
 <section class="hero" style="padding-bottom:0"><h1>On Craft and Its Tools</h1></section>
@@ -24,7 +24,7 @@ def craft():
 <section class="split" id="ai">
 <header><h2>How we use AI</h2><p>What makes a circle like this possible.</p></header>
 <div class="measure">
-<p class="ooc">The Symposion is a volunteer effort. The Convener has a full time job and spends free evenings on the circle. Claude, an AI model, takes on the building work, so that those evenings can go into the roleplay and the debates. That is how a small circle comes to have a website, a living ley line map and a record of every evening.</p>
+<p class="ooc">The Symposion is a volunteer effort. The Convener has a full time job and spends free evenings on the circle. Claude, an AI model, takes on the building work, so that those evenings can go into the roleplay and the debates. That is how a small circle comes to have a website and a living ley line map.</p>
 <ul class="points ooc-points">{ai_pts}</ul>
 <p class="ooc">If you would rather your words stay out of it, tell the Convener and they will. Questions or concerns? Talk to Aeltharyn Leywielder in game or on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p>
 </div>
