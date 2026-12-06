@@ -22,7 +22,8 @@ GATHERINGS = [
     dict(kind="Symposion", title="Symposion II: The Light, the Fel, and the Arcane",
          start="2026-12-05T20:00:00+01:00", place="The Wizard's Sanctum, Mage Quarter, Stormwind",
          access="Open to all",
-         text="One power, or three? An open debate for mages, priests, warlocks and every curious mind. Students of the fel are welcome as lawful guests of the city. Discuss the art, do not demonstrate it."),
+         text="One power, or three? Priests, magi, a warlock and two druids argued it out, and the neat answer did not survive the evening.",
+         account="proceedings/symposion-ii/"),
 ]
 
 
@@ -77,8 +78,8 @@ def coming_block(up="", limit=None, now=None):
     has = bool(coming(now))
     return (f'<div class="coming" data-coming{f" data-max={limit}" if limit else ""}>'
             f'<div class="ledger"{"" if has else " hidden"}>{items}</div>'
-            f'<div class="empty"{" hidden" if has else ""}><p>The next question is being chosen.</p>'
-            f'<p class="ooc">The vote runs on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p></div></div>')
+            f'<div class="empty"{" hidden" if has else ""}><p>The next gathering is being chosen: its day, its form and its question.</p>'
+            f'<p class="ooc">We vote on it together on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p></div></div>')
 
 
 # Nachträgliche Korrektur im Browser: seit dem Build vergangene Termine wandern zu
