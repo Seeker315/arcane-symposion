@@ -4,9 +4,10 @@ from common import *
 # draft=True are still to be read by the author before merge.
 ACCOUNTS = [
     dict(slug="symposion-ii", title="Arcane Symposion II: Fifty Voices, Three Powers",
+         og_q="The Light, the fel and the arcane. One power, or three?",
          sub="An account of the second Arcane Symposion, held in the Wizard's Sanctum of Stormwind",
          date="5 December 2026", iso="2026-12-05", kind="Symposion II",
-         image=dict(name="symposion-ii-circle", size=(1910, 949), pos="50% 70%",
+         image=dict(name="symposion-ii-circle", size=(1910, 949), pos="50% 70%", og_pos="50% 60%",
                     alt="Guests in robes and armour stand in a wide circle on the stone floor of the Wizard's Sanctum, before the great green portal in its violet-runed ring."),
          place="The Wizard's Sanctum, Mage Quarter, Stormwind",
          author="Magister Ael'tharyn Leywielder",
@@ -53,6 +54,7 @@ ACCOUNTS = [
 <p class="voice">We came with three powers and a neat answer, and went home with the powers, the answer and a good objection to it. If the circle ever agrees too quickly again, someone in it will say so, and we shall be glad of them.</p>
 """),
     dict(slug="colloquium-i", title="Colloquium I: A Writing of Currents",
+         og_q="May the ley lines be known before they are found?",
          sub="An account of the first colloquium, on the Leyline Rheography Project, held in Dalaran as guests of the Silver Covenant",
          date="4 December 2026", iso="2026-12-04", kind="Colloquium I",
          image=dict(name="colloquium-i-cafe", size=(1640, 1010), pos="50% 50%",
@@ -99,9 +101,10 @@ ACCOUNTS = [
 <p class="voice">Thanks are owed to the Lord-Steward for his house and his patience, and to everyone at the table, for an evening that went further than anyone dared hope. The question will keep until the next table. The lines will keep longer.</p>
 """),
     dict(slug="symposion-i", title="Arcane Symposion I: Forty Voices, One Question",
+         og_q="What is arcane magic?",
          sub="An account of the first Arcane Symposion, held in the Wizard's Sanctum of Stormwind",
          date="27 November 2026", iso="2026-11-27", kind="Symposion I",
-         image=dict(name="symposion-i-circle", size=(5120, 1440), pos="40% 50%",
+         image=dict(name="symposion-i-circle", size=(5120, 1440), pos="40% 50%", og_pos="45% 50%",
                     alt="Some twenty figures in robes stand in a wide circle on the stone floor of the Wizard's Sanctum, before a swirling green portal, while one speaker stands in the light at its centre."),
          place="The Wizard's Sanctum, Mage Quarter, Stormwind",
          author="Magister Ael'tharyn Leywielder",
@@ -185,7 +188,11 @@ def account(a):
 <nav class="back" aria-label="Further"><a class="btn quiet" href="../">All proceedings</a> <a class="btn quiet" href="../../gatherings/">Gatherings</a></nav></div>
 </article>
 """
-    return page(f"proceedings/{a['slug']}/", a["title"], a["sub"], body, css="proceedings")
+    og = None
+    if a.get("og_q"):
+        og = dict(image=f"assets/og/{a['slug']}.jpg", alt=a["image"]["alt"] if a.get("image") else a["title"],
+                  desc=f'{a["sub"]}. The question: {a["og_q"]}')
+    return page(f"proceedings/{a['slug']}/", a["title"], a["sub"], body, css="proceedings", og=og)
 
 
 def files():
