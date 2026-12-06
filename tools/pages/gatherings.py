@@ -78,8 +78,8 @@ def coming_block(up="", limit=None, now=None):
     has = bool(coming(now))
     return (f'<div class="coming" data-coming{f" data-max={limit}" if limit else ""}>'
             f'<div class="ledger"{"" if has else " hidden"}>{items}</div>'
-            f'<div class="empty"{" hidden" if has else ""}><p>The next gathering is being chosen: its day, its form and its question.</p>'
-            f'<p class="ooc">We vote on it together on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p></div></div>')
+            f'<div class="empty"{" hidden" if has else ""}><p>Polls on the next events are starting on Discord.</p>'
+            f'<p class="ooc">Join our <a href="{e(DISCORD)}" rel="noopener">Discord</a> to vote.</p></div></div>')
 
 
 # Nachträgliche Korrektur im Browser: seit dem Build vergangene Termine wandern zu
