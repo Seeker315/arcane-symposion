@@ -11,7 +11,7 @@ ACCOUNTS = [
          credit="Account by Ael'tharyn Leywielder, drawn from the evening itself",
          body="""
 <p class="voice">Some fifty came or spoke over the evening, ten more than at the first Symposion, and some twenty-five stepped into the circle to argue. The circle did not always hold its shape. The arguments mostly did.</p>
-<dl class="facts"><dt>The question</dt><dd>The Light, the fel, and the arcane. One power seen from three sides, or three powers that only seem to touch?</dd><dt>Who came</dt><dd>Priests and paladins, magi and arcanists, a warlock, druids of the Kaldorei, soldiers, scholars and the curious.</dd></dl>
+<dl class="facts"><dt>The question</dt><dd>The Light, the fel, and the arcane. One power seen from three sides, or three powers that only seem to touch?</dd><dt>Who came</dt><dd>Priests and paladins, magi and arcanists, a warlock, soldiers, scholars and the curious.</dd></dl>
 <h2>I. Is the Light good?</h2>
 <ul class="points">
 <li><b>Opposites.</b> The first voice held the Light and the fel to be exact opposites, the one born to protect, the other to corrupt. The reply came quickly: if they were opposites, they would lie on one scale, and so in a sense be the same.</li>
@@ -42,19 +42,10 @@ ACCOUNTS = [
 <li><b>What stands.</b> The thesis did not survive intact, which was the best thing that could happen to it. What was left: faith may grant the Light, but training makes the healer. That may be the one thing all three powers share.</li>
 <li><b>To take home.</b> If faith and training both open the door, does the power choose the wielder, or the wielder the power?</li>
 </ul>
-<h2>V. Later in the evening: druids, and the word "I"</h2>
-<p>When the hall emptied, a smaller circle stayed.</p>
-<ul class="points">
-<li><b>Pulling on strings.</b> A druid of the Kaldorei told us that the arcane is outlawed among her people, while the druid's own arcane counts as a gift of Elune, a distinction she admits she struggles with. Her working she described as imagining life in all its forms and pulling on strings. As proposed by Ael'tharyn, the druid does not carry things where they would not go, but goes with them, as a pilot goes with the wind. That would be why it is felt rather than reckoned.</li>
-<li><b>Natural, holy, pure.</b> Another druid of the Kaldorei, who had watched in silence for an hour, asked whether the walls between the powers stand in the powers or in us, because each of us wants a name of our own. Natural, holy, pure: perhaps only polite words for "the right way". Is a ley line natural or forced? On the proposed account, both, like a river whose bed was dug deeper wherever we worked.</li>
-<li><b>Fairly struck.</b> When Ael'tharyn held that nothing but the arcane runs in the ley lines, the arcanist pointed out that he had refuted nothing, only failed to find it. Conceded.</li>
-<li><b>Shared roots.</b> Where does the farmer end and the plowshare begin? We are all of one ground, the druid held. Many trees with shared roots.</li>
-<li><b>The last question.</b> The druid left us a question once put to him by a philosopher of the Shen'dralar: what does the word "I" refer to? Ael'tharyn tried an answer: not the body, not the thoughts, but a motion that keeps itself going, as a flame keeps its shape by burning. The druid surrendered the matter to "more advanced thinkers", which we suspect was a joke at our expense.</li>
-</ul>
-<h2>VI. What follows</h2>
+<h2>V. What follows</h2>
 <ul class="points">
 <li><b>The next gathering.</b> Its date and its form are put to a vote on our <a href="https://discord.gg/AWpTPvu4r5" rel="noopener">Discord</a>.</li>
-<li><b>Owed.</b> An evening on shadow, and one on druids, Elune and the Light.</li>
+<li><b>Owed.</b> An evening on shadow.</li>
 <li><b>For the record.</b> Notes were taken on behalf of an absent gnome mage, with a pen he had over-engineered. We hope they reach him.</li>
 </ul>
 <p class="voice">We came with three powers and a neat answer, and left with the powers. That seems a fair trade. If the circle ever agrees too quickly again, someone in it will say so, and we shall be glad of them.</p>
