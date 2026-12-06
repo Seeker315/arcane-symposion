@@ -10,7 +10,7 @@ POINTS = [
 
 
 AI_DOES = [
-    ("What AI does here.", "It builds and maintains this website and the Rheography map, sorts submitted readings, and helps draft the records of our evenings from chat logs."),
+    ("What AI does here.", "It builds and maintains this website and the Rheography map, sorts submitted readings, helps with the organising, and helps draft the records of our evenings from chat logs. Names are taken out of the logs before they reach it."),
     ("What stays with the circle.", "The roleplay, the debates and every reading. Each reading comes from a player who walked there. AI speaks for no one and invents nothing that was said, and every record is checked and edited by hand."),
 ]
 
@@ -26,7 +26,7 @@ def craft():
 <div class="measure">
 <p class="ooc">The Symposion is a volunteer effort. The Convener has a full time job and spends free evenings on the circle. Claude, an AI model, takes on the building work, so that those evenings can go into the roleplay and the debates. That is how a small circle comes to have a website, a living ley line map and a record of every evening.</p>
 <ul class="points ooc-points">{ai_pts}</ul>
-<p class="ooc">Questions or concerns? Talk to Aeltharyn Leywielder in game or on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p>
+<p class="ooc">If you would rather your words stay out of it, tell the Convener and they will. Questions or concerns? Talk to Aeltharyn Leywielder in game or on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p>
 </div>
 </section>
 {ORN}
