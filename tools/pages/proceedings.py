@@ -6,6 +6,8 @@ ACCOUNTS = [
     dict(slug="symposion-ii", title="Arcane Symposion II: Fifty Voices, Three Powers",
          sub="An account of the second Arcane Symposion, held in the Wizard's Sanctum of Stormwind",
          date="5 December 2026", iso="2026-12-05", kind="Symposion II",
+         image=dict(name="symposion-ii-circle", size=(1910, 949), pos="50% 70%",
+                    alt="Guests in robes and armour stand in a wide circle on the stone floor of the Wizard's Sanctum, before the great green portal in its violet-runed ring."),
          place="The Wizard's Sanctum, Mage Quarter, Stormwind",
          author="Magister Ael'tharyn Leywielder",
          credit="Account by Ael'tharyn Leywielder, drawn from the evening itself",
@@ -53,6 +55,8 @@ ACCOUNTS = [
     dict(slug="colloquium-i", title="Colloquium I: A Writing of Currents",
          sub="An account of the first colloquium, on the Leyline Rheography Project, held in Dalaran as guests of the Silver Covenant",
          date="4 December 2026", iso="2026-12-04", kind="Colloquium I",
+         image=dict(name="colloquium-i-cafe", size=(1600, 700), pos="50% 50%",
+                    alt="Seen from above the stairs, guests sit at small tables around green carpets in a candlelit hall in Dalaran, while one speaker stands at the centre."),
          place="Dalaran",
          author="Magister Ael'tharyn Leywielder",
          credit="Account by Ael'tharyn Leywielder, drawn from the evening itself",
@@ -97,6 +101,8 @@ ACCOUNTS = [
     dict(slug="symposion-i", title="Arcane Symposion I: Forty Voices, One Question",
          sub="An account of the first Arcane Symposion, held in the Wizard's Sanctum of Stormwind",
          date="27 November 2026", iso="2026-11-27", kind="Symposion I",
+         image=dict(name="symposion-i-circle", size=(5120, 1440), pos="40% 50%",
+                    alt="Some twenty figures in robes stand in a wide circle on the stone floor of the Wizard's Sanctum, before a swirling green portal, while one speaker stands in the light at its centre."),
          place="The Wizard's Sanctum, Mage Quarter, Stormwind",
          author="Magister Ael'tharyn Leywielder",
          credit="Account by Ael'tharyn Leywielder, drawn from the evening itself",
@@ -165,8 +171,11 @@ def proceedings():
 
 def account(a):
     draft = "<!-- DRAFT: to be read by the author before merge -->\n" if a.get("draft") else ""
+    im = a.get("image")
+    fig = pano(im["name"], im["alt"], up="../../", pos=im["pos"], size=im["size"], eager=True, cls="account-pano") if im else ""
     body = f"""{draft}
 <article class="account">
+{fig}
 <header class="hero" style="padding-bottom:0"><h1>{e(a["title"])}</h1>
 <p class="voice">{e(a["sub"])}</p>
 <p class="meta"><time datetime="{a["iso"]}">{e(a["date"])}</time> · {e(a["place"])}</p></header>

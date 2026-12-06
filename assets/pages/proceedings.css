@@ -12,3 +12,6 @@
 .prose ul.points li{position:relative;padding:0 0 0 1.4em;margin:0 0 .9em}
 .prose ul.points li::before{content:"";position:absolute;left:.15em;top:.62em;width:6px;height:6px;transform:rotate(45deg);border:1px solid rgba(var(--gold),.8)}
 .prose ul.points b{color:var(--ivory);font-weight:600}
+.account-pano{margin:28px auto 0}
+.account-pano img{aspect-ratio:16/7}
+@media(max-width:720px){.account-pano img{aspect-ratio:4/3}}
