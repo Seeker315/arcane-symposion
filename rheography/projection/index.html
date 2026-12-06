@@ -205,7 +205,7 @@ body{font-size:18px}
 #foot a{color:rgba(172,206,255,.8);border-bottom-color:rgba(172,206,255,.35)}#foot a:hover{color:#c9b8ff}
 #vcta small a{color:rgb(172,206,255)}
 </style>
-<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=a3770a3e"><link rel="stylesheet" href="../../assets/rheography-pages.css?v=fe56c7eb"><!--/topcss-->
+<!--topcss--><link rel="stylesheet" href="../../assets/header.css?v=6ea9d312"><link rel="stylesheet" href="../../assets/rheography-pages.css?v=fe56c7eb"><!--/topcss-->
 </head>
 <body class="proj ui">
 <!--top--><header class="top">
@@ -216,7 +216,7 @@ body{font-size:18px}
 document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=false});
 d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 d.addEventListener('focusout',ev=>{const r=ev.relatedTarget;if(d.open&&r&&!d.contains(r))d.open=false});})();
-(()=>{const t=document.querySelector('.top');if(!t)return;const f=()=>t.classList.toggle('stuck',scrollY>8);f();addEventListener('scroll',f,{passive:true})})();</script><!--/top-->
+(()=>{const t=document.querySelector('.top');if(!t)return;let on=false;const f=()=>{const y=scrollY;if(!on&&y>24)on=true;else if(on&&y<4)on=false;t.classList.toggle('stuck',on)};f();addEventListener('scroll',f,{passive:true})})();</script><!--/top-->
 <script>(()=>{const t=document.querySelector('.top');if(!t)return;const f=()=>document.body.style.setProperty('--toph',t.offsetHeight+'px');f();addEventListener('resize',f)})();</script>
 <div class="wrap">
 <h1>How the Weave Comes to Be</h1>
