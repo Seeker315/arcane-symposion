@@ -17,8 +17,8 @@ DRIVE_GT = "https://drive.google.com/file/d/1OaZ_FRNrJwYB1bRKFwbzDlx5xZFZvl07/vi
 DRIVE_SS = "https://drive.google.com/file/d/1B_tLDK62ZnaPobY9Mwptr5u-EirUbgNt/view"
 
 NAV = [("gatherings/", "Gatherings"), ("about/", "About")]
-MORE = [("proceedings/", "Proceedings"), ("rheography/", "Rheography"), ("library/", "Library")]
-FOOTER = [NAV[0]] + MORE + [NAV[1], ("about/#rules", "Rules"), ("craft/", "On Craft"), ("about/#contact", "Contact")]
+MORE = [("proceedings/", "Proceedings"), ("rheography/", "Rheography"), ("library/", "Library"), ("craft/", "On Craft")]
+FOOTER = [NAV[0]] + MORE + [NAV[1], ("about/#rules", "Rules"), ("about/#contact", "Contact")]
 
 SEAL = '<svg aria-hidden="true" viewBox="6 4 88 84"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="13" r="12.4" fill="#000"/></mask></defs><circle fill="#dbe3f7" cx="50" cy="20" r="14.5" mask="url(#m)"/><g class="bowl" fill="#b49cff"><path d="M21,47.5 H79 C77.5,59 65.5,67 50,67 C34.5,67 22.5,59 21,47.5 Z"/><path d="M46.6,66 H53.4 L52.4,77 H47.6 Z"/><path d="M36,84 C38,78.5 44,76.5 50,76.5 C56,76.5 62,78.5 64,84 Z"/></g><g class="bowl-h" fill="none" stroke="#b49cff" stroke-width="2.8" stroke-linecap="round"><path d="M24.5,53 C15,55.5 9,51 10.5,45.5 C11.8,41 17.5,41 18.2,45.2"/><path d="M75.5,53 C85,55.5 91,51 89.5,45.5 C88.2,41 82.5,41 81.8,45.2"/></g></svg>'
 
@@ -45,13 +45,34 @@ def header(up, slug):
             f'<nav aria-label="Main"><ul><li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join Discord</a></li>{nav}</ul></nav>\n</header>')
 
 
+AI_LINE = "These halls were raised with the help of Claude, an AI model. What is said at the table is our own."
+
+# Banner beim ersten Besuch: fährt unten herein, "Understood" merkt sich der Browser (localStorage, kein Cookie).
+AI_BANNER_JS = """<script>(()=>{const b=document.getElementById('ai-banner');if(!b)return;let seen=false;
+try{seen=localStorage.getItem('ai-note-seen')==='1'}catch(_){}if(seen)return;b.hidden=false;
+setTimeout(()=>b.classList.add('in'),700);b.querySelector('button').addEventListener('click',()=>{
+try{localStorage.setItem('ai-note-seen','1')}catch(_){}b.classList.remove('in');setTimeout(()=>b.hidden=true,500)})})();</script>"""
+
+
+def ai_note(up, cls):
+    """KI-Hinweis, gut sichtbar: im Fuß jeder Seite und oben auf der Rheography-Seite."""
+    return f'<p class="ai-note {cls}">{e(AI_LINE)} <a href="{up}craft/#ai">Read more</a></p>'
+
+
+def ai_banner(up):
+    return (f'<aside class="ai-banner" id="ai-banner" aria-label="Use of AI" hidden><p>{e(AI_LINE)}</p>'
+            f'<div class="ai-acts"><a href="{up}craft/#ai">Read more</a><button type="button">Understood</button></div></aside>\n'
+            + AI_BANNER_JS)
+
+
 def footer(up, cls=""):
     """Fuß mit Seitenverzeichnis, für jede Seite gleich (auch die Rheography-Seiten, dort mit class sitefoot)."""
     foot = "".join(f'<a href="{up}{h}">{l}</a>' for h, l in FOOTER)
     c = f' class="{cls}"' if cls else ""
-    return (f'<footer{c}>\n<nav class="footnav" aria-label="Footer">{foot}</nav>\n'
+    return (f'<footer{c}>\n{ai_note(up, "ai-foot")}\n<nav class="footnav" aria-label="Footer">{foot}</nav>\n'
             '<div class="line"><span>The Arcane Symposion ·</span> <span>WoW Forever EU ·</span> <span>Alliance</span></div>\n'
-            '<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>\n</footer>')
+            '<div><i>A fan work, not affiliated with Blizzard Entertainment.</i></div>\n</footer>\n'
+            + ai_banner(up))
 
 
 SITE = "https://arcane-symposion.org"
