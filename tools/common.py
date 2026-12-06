@@ -45,7 +45,7 @@ def header(up, slug):
             f'<nav aria-label="Main"><ul><li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join Discord</a></li>{nav}</ul></nav>\n</header>')
 
 
-AI_LINE = "The Symposion is a volunteer effort next to a full time job. Claude, an AI model, takes on the building work so that the free evenings can go into the roleplay."
+AI_LINE = "These halls were raised with the help of Claude, an AI model. What is said at the table is our own."
 
 # Banner beim ersten Besuch: fährt unten herein, "Understood" merkt sich der Browser (localStorage, kein Cookie).
 AI_BANNER_JS = """<script>(()=>{const b=document.getElementById('ai-banner');if(!b)return;let seen=false;
