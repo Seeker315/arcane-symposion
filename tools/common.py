@@ -30,7 +30,7 @@ MORE_JS = """<script>(()=>{const d=document.querySelector('nav .more details');i
 document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=false});
 d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 d.addEventListener('focusout',ev=>{const r=ev.relatedTarget;if(d.open&&r&&!d.contains(r))d.open=false});})();
-(()=>{const t=document.querySelector('.top');if(!t)return;const f=()=>t.classList.toggle('stuck',scrollY>8);f();addEventListener('scroll',f,{passive:true})})();</script>"""
+(()=>{const t=document.querySelector('.top');if(!t)return;let on=false;const f=()=>{const y=scrollY;if(!on&&y>24)on=true;else if(on&&y<4)on=false;t.classList.toggle('stuck',on)};f();addEventListener('scroll',f,{passive:true})})();</script>"""
 
 
 def header(up, slug):

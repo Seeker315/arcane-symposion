@@ -47,9 +47,11 @@ body.show .top{display:none}
 @media(max-width:350px){.top nav ul{gap:4px 9px}.top nav a,.top nav summary{letter-spacing:.06em}}
 @media(max-width:520px){.top nav .drop{right:0;transform:none}}
 /* Kopf zieht beim Scrollen mit; Leiste über die volle Breite, erst sichtbar sobald gescrollt */
-.top{position:sticky;top:0;transition:padding .35s cubic-bezier(.16,1,.3,1)}
+.top{position:sticky;top:0;transition:padding .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1),gap .35s cubic-bezier(.16,1,.3,1)}
 .top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:rgba(3,3,7,.9);border-bottom:1px solid rgba(var(--gold),.14);box-shadow:0 10px 30px -18px rgba(0,0,0,.9);opacity:0;transition:opacity .35s;pointer-events:none}
 .top.stuck::before{opacity:1}
-.top.stuck{padding-block:12px}
-@media(max-width:960px){.top.stuck{padding-block:8px;gap:2px}}
+/* Beim Schrumpfen gleicht margin-bottom die gesparte Höhe aus: der Kopf nimmt im Fluss immer gleich viel Platz ein.
+   Sonst rückt der Inhalt nach oben, der Browser korrigiert die Scrollposition, die Klasse fällt wieder weg: Flackern. */
+.top.stuck{padding-block:12px;margin-bottom:20px}
+@media(max-width:960px){.top.stuck{padding-block:8px;gap:2px;margin-bottom:16px}}
 @media print{.top{position:static}}

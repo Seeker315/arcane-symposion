@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=73cedd15">
-<link rel="stylesheet" href="../assets/header.css?v=a3770a3e">
+<link rel="stylesheet" href="../assets/header.css?v=6ea9d312">
 <link rel="stylesheet" href="../assets/pages/gatherings.css?v=ec6439f6">
 </head>
 <body data-page="gatherings">
@@ -78,7 +78,7 @@ document.querySelectorAll('[data-coming]').forEach(C=>{const L=C.querySelector('
 document.addEventListener('click',ev=>{if(d.open&&!d.contains(ev.target))d.open=false});
 d.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 d.addEventListener('focusout',ev=>{const r=ev.relatedTarget;if(d.open&&r&&!d.contains(r))d.open=false});})();
-(()=>{const t=document.querySelector('.top');if(!t)return;const f=()=>t.classList.toggle('stuck',scrollY>8);f();addEventListener('scroll',f,{passive:true})})();</script>
+(()=>{const t=document.querySelector('.top');if(!t)return;let on=false;const f=()=>{const y=scrollY;if(!on&&y>24)on=true;else if(on&&y<4)on=false;t.classList.toggle('stuck',on)};f();addEventListener('scroll',f,{passive:true})})();</script>
 <script src="../assets/arcane.js?v=043569ea" defer></script>
 <script src="../assets/sound.js?v=fba8a8dd" defer></script>
 </body>
