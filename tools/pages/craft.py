@@ -26,7 +26,7 @@ def craft():
 <div class="measure">
 <p class="ooc">The Symposion is a volunteer effort. The Convener has a full time job and spends free evenings on the circle. Claude, an AI model, takes on the building work, so that those evenings can go into the roleplay and the debates. That is how a small circle comes to have a website and a living ley line map.</p>
 <ul class="points ooc-points">{ai_pts}</ul>
-<p class="ooc">If you would rather your words stay out of it, tell the Convener and they will. Questions or concerns? Talk to Aeltharyn Leywielder in game or on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p>
+<p class="ooc">If you would rather your reading not pass through AI, tell the Convener and it will be entered by hand. Questions or concerns? Talk to Aeltharyn Leywielder in game or on <a href="{e(DISCORD)}" rel="noopener">Discord</a>.</p>
 </div>
 </section>
 {ORN}
