@@ -35,11 +35,11 @@ ACCOUNTS = [
 <li><b>And the Light?</b> Ael'tharyn asked, unkindly: a priest who loses faith loses the power. Is that not a dependency too? The arcanist: is a craftsman who loses an arm addicted to his work? The answer offered was that the craftsman mourns his work, but does not lie awake craving the hammer. One of our kin put it best: you do not miss a hammer the way you miss the air in your lungs. The young arcanist added the matter of time, a people shaped by magic over millennia against those whose acquaintance with it is younger.</li>
 <li><b>Crossing over.</b> Could a priest wield the fel, or a warlock the Light? Asked whether anyone had tried, nobody had. The priest thought a warlock might, given sincere faith. An old wizard knew of no warlock who ever returned to a former discipline.</li>
 </ul>
-<h2>IV. A thesis, and its undoing</h2>
+<h2>IV. A thesis, and an objection</h2>
 <ul class="points">
 <li><b>The thesis, as proposed by Magister Ael'tharyn Leywielder.</b> The arcane travels. It carries a thing from where it is to where it should be, and the caster pays for every step. The Light does not travel. It makes a thing what it was meant to be, all at once, and so asks faith rather than training. The fel goes across where there is no road, and leaves a scar where the arcane leaves a path. Three powers, then, working on one world, which is why they meet and why the meeting so often hurts.</li>
 <li><b>Nothing to calculate?</b> The priestess stepped in at once. The priest followed: it took him years to tend a simple wound. Of two priests of equal faith, a novice and a veteran, who would hand either a wounded child without preference? "Faith allows us to call upon the Light. Knowledge teaches us how to serve others through it. And wisdom, I hope, teaches us when to exercise restraint."</li>
-<li><b>What stands.</b> The thesis did not survive intact, which was the best thing that could happen to it. What was left: faith may grant the Light, but training makes the healer. That may be the one thing all three powers share.</li>
+<li><b>Left open.</b> The objection came late, and the hour ran out before it could be argued through. Whether training is the heart of the Light or only its craft, and whether there are things that weigh more than either, remains to be settled. The thesis stands, contested, and will be taken up again.</li>
 <li><b>To take home.</b> If faith and training both open the door, does the power choose the wielder, or the wielder the power?</li>
 </ul>
 <h2>V. What follows</h2>
@@ -48,7 +48,7 @@ ACCOUNTS = [
 <li><b>Owed.</b> An evening on shadow.</li>
 <li><b>For the record.</b> Notes were taken on behalf of an absent gnome mage, with a pen he had over-engineered. We hope they reach him.</li>
 </ul>
-<p class="voice">We came with three powers and a neat answer, and left with the powers. That seems a fair trade. If the circle ever agrees too quickly again, someone in it will say so, and we shall be glad of them.</p>
+<p class="voice">We came with three powers and a neat answer, and left with the powers, the answer and a good objection to it. That seems a fair trade. If the circle ever agrees too quickly again, someone in it will say so, and we shall be glad of them.</p>
 """),
     dict(slug="colloquium-i", title="Colloquium I: A Writing of Currents",
          sub="An account of the first colloquium, on the Leyline Rheography Project, held in Dalaran as guests of the Silver Covenant",

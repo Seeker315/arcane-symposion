@@ -22,7 +22,7 @@ GATHERINGS = [
     dict(kind="Symposion", title="Symposion II: The Light, the Fel, and the Arcane",
          start="2026-12-05T20:00:00+01:00", place="The Wizard's Sanctum, Mage Quarter, Stormwind",
          access="Open to all",
-         text="One power, or three? Some fifty came, priests, paladins, magi and a warlock among them, and the neat answer did not survive the evening.",
+         text="One power, or three? Some fifty came, priests, paladins, magi and a warlock among them, and the neat answer met its first objection.",
          account="proceedings/symposion-ii/"),
 ]
 
