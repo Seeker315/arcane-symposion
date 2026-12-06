@@ -12,7 +12,7 @@ st.classList.add('on');st.replaceChildren(f);f.focus()})})();</script>"""
 # Eigene Link-Vorschau (Bild aus tools/og/card.html, Karte R). Stand der Lesungen hier und im Bild nachziehen.
 OG = {"image": "assets/og-rheography.jpg",
       "alt": "A globe of the Eastern Kingdoms and Kalimdor with the estimated ley lines between the Sunwell, Dalaran and Karazhan.",
-      "desc": "Whether the ley lines may be known before they are found. Five readings from three regions so far, Kalimdor not yet read. Every reading sharpens the estimate."}
+      "desc": "Whether the ley lines may be known before they are found. Seven readings from four regions so far, Kalimdor not yet read. Every reading sharpens the estimate."}
 
 
 def rheography():
@@ -36,7 +36,7 @@ def rheography():
 <section class="split" id="board">
 <header><h2>The Board of Readings</h2><p>The estimate against the ground.</p></header>
 <div>
-<p class="measure">The Board draws the estimated ley lines on a turning globe and marks each reading as it comes in. So far it holds five readings from three regions, all in the Eastern Kingdoms: Elwynn Forest, Duskwood and the Alterac Mountains. Kalimdor has not yet been read at all.</p>
+<p class="measure">The Board draws the estimated ley lines on a turning globe and marks each reading as it comes in. So far it holds seven readings from four regions, all in the Eastern Kingdoms: Elwynn Forest, Duskwood, the Alterac Mountains and the Redridge Mountains. Each stays a proposed location until a second reader finds the line at the same place. Kalimdor has not yet been read at all.</p>
 <div class="rh-acts"><a class="btn" href="board/">Open the board</a></div>
 </div>
 </section>
