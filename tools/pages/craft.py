@@ -10,7 +10,7 @@ POINTS = [
 
 
 AI_DOES = [
-    ("What AI does here.", "It builds and maintains this website and the Rheography map, sorts submitted readings, and helps draft the records of our evenings from anonymised logs."),
+    ("What AI does here.", "It builds and maintains this website and the Rheography map, sorts submitted readings, and helps draft the records of our evenings from chat logs."),
     ("What stays with the circle.", "The roleplay, the debates and every reading. Each reading comes from a player who walked there. AI speaks for no one and invents nothing that was said, and every record is checked and edited by hand."),
 ]
 
