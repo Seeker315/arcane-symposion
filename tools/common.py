@@ -45,7 +45,7 @@ def header(up, slug):
             f'<nav aria-label="Main"><ul><li><a class="navjoin" href="{e(DISCORD)}" rel="noopener">Join Discord</a></li>{nav}</ul></nav>\n</header>')
 
 
-AI_LINE = "AI makes the Symposion possible. It is run by one volunteer with a full time job, and the tools take on the building so that the free hours go into the roleplay."
+AI_LINE = "The Symposion is a volunteer effort next to a full time job. Claude, an AI model, takes on the building work so that the free evenings can go into the roleplay."
 
 # Banner beim ersten Besuch: fährt unten herein, "Understood" merkt sich der Browser (localStorage, kein Cookie).
 AI_BANNER_JS = """<script>(()=>{const b=document.getElementById('ai-banner');if(!b)return;let seen=false;
@@ -56,12 +56,12 @@ try{localStorage.setItem('ai-note-seen','1')}catch(_){}b.classList.remove('in');
 
 def ai_note(up, cls):
     """KI-Hinweis, gut sichtbar: im Fuß jeder Seite und oben auf der Rheography-Seite."""
-    return f'<p class="ai-note {cls}">{e(AI_LINE)} <a href="{up}craft/#ai">How we use it</a></p>'
+    return f'<p class="ai-note {cls}">{e(AI_LINE)} <a href="{up}craft/#ai">Read more</a></p>'
 
 
 def ai_banner(up):
     return (f'<aside class="ai-banner" id="ai-banner" aria-label="Use of AI" hidden><p>{e(AI_LINE)}</p>'
-            f'<div class="ai-acts"><a href="{up}craft/#ai">How we use it</a><button type="button">Understood</button></div></aside>\n'
+            f'<div class="ai-acts"><a href="{up}craft/#ai">Read more</a><button type="button">Understood</button></div></aside>\n'
             + AI_BANNER_JS)
 
 
