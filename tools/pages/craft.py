@@ -16,7 +16,7 @@ AI_DOES = [
 
 
 def craft():
-    ai_pts = "".join(f"<li><b>{e(t)}</b> {e(x)}</li>" for t, x in AI_DOES)
+    ai_pts = "".join(f"<li><b>{e(t)}</b> {e(x)}</li>" for t, x in AI_DOES).replace("anonymised chat logs", "<i>anonymised chat logs</i>")
     pts = "".join(f"<li><b>{e(t)}</b> {e(x)}</li>" for t, x in POINTS)
     body = f"""
 <section class="hero" style="padding-bottom:0"><h1>On Craft and Its Tools</h1></section>
