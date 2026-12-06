@@ -55,7 +55,7 @@ ACCOUNTS = [
     dict(slug="colloquium-i", title="Colloquium I: A Writing of Currents",
          sub="An account of the first colloquium, on the Leyline Rheography Project, held in Dalaran as guests of the Silver Covenant",
          date="4 December 2026", iso="2026-12-04", kind="Colloquium I",
-         image=dict(name="colloquium-i-cafe", size=(1644, 1010), pos="50% 50%",
+         image=dict(name="colloquium-i-cafe", size=(1640, 1010), pos="50% 50%",
                     alt="Seen from above the stairs, guests sit at small tables around green carpets in a candlelit hall in Dalaran, while one speaker stands at the centre."),
          place="Dalaran",
          author="Magister Ael'tharyn Leywielder",
